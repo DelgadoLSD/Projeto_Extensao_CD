@@ -136,7 +136,7 @@ Um dos três é o líder (sugestão: quem ficar com a frente A, por ser o ponto 
 
 ## 6. Forma de trabalho
 
-- **Branches e PRs:** Todo PR é revisado por **outro integrante do grupo** antes de entrar na `main`. Mudanças no formato de saída precisam também de aprovação de alguém do G3.
+- **Branches e PRs:** a branch do grupo é a `gp2`. Cada tarefa ganha uma branch própria criada a partir da `gp2`, com o prefixo `gp2-` (ex.: `gp2-mock`, `gp2-prompt-v2`, `gp2-conjunto-dev`). A tarefa volta para a `gp2` por PR, revisado por **outro integrante do grupo**. Quando houver uma versão estável, a `gp2` vai para a `main` por PR. Mudanças no formato de saída precisam também de aprovação de alguém do G3.
 - **Prompts versionados:** prompts ficam em arquivos próprios, com número de versão, e nunca são sobrescritos. Cada resultado registra qual versão gerou aquela saída.
 - **Formato de saída congelado:** depois de acordado (E1), o formato só muda com aviso aos outros grupos.
 - **Sem segredos no repositório:** chaves de API em `.env` (já ignorado); pesos de modelos fora do git.
