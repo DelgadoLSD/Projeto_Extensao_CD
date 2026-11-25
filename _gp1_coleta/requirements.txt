@@ -1,0 +1,9 @@
+# Bibliotecas usadas pelo código do Grupo 1.
+# Instalação, na raiz do repositório: pip install -r _gp1_coleta/requirements.txt
+requests
+feedparser
+beautifulsoup4
+lxml
+trafilatura>=2.0
+protego
+tzdata  # fusos horários no Windows (usado pelo zoneinfo)
