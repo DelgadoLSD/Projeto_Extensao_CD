@@ -1,6 +1,6 @@
 """Acesso aos sites respeitando o robots.txt e um intervalo mínimo entre requisições.
 
-Baseado em _gp1_coleta/sitemap/robots.py e extracao.py, escritos pela Mari na branch gp1-sitemap.
+Baseado no código que a Mari escreveu para o método sitemap (antigos sitemap/robots.py e extracao.py).
 Usa a biblioteca protego, que entende as regras com curinga (* e $) do robots.txt.
 """
 

@@ -4,18 +4,17 @@ Meta: uma função que sirva para os 10 sites do método, tratando:
 - sitemap simples (<urlset>) e arquivo de índice (<sitemapindex>);
 - datas com e sem fuso horário;
 - links que não são notícia.
+
+Teste rápido, na raiz do repositório:
+    python -m _gp1_coleta.sitemap.sitemap
 """
 
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from urllib.parse import urlsplit
-from zoneinfo import ZoneInfo  # no Windows: pip install tzdata
 
-import requests
-
-from robots import HEADERS, pode_acessar
-
-FUSO_PADRAO = ZoneInfo("America/Sao_Paulo")
+from _gp1_coleta.codigo_em_comum.acesso import baixar
+from _gp1_coleta.codigo_em_comum.noticia import FUSO_BRASILIA
 
 NS = {
     "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
@@ -33,7 +32,7 @@ def parse_data(texto):
     except ValueError:
         return None  # TODO: ver se algum site usa outro formato de data
     if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=FUSO_PADRAO)
+        dt = dt.replace(tzinfo=FUSO_BRASILIA)
     return dt
 
 
@@ -51,11 +50,11 @@ def eh_noticia(link, titulo):
 
 
 def _baixar_xml(url):
-    if not pode_acessar(url):
-        raise PermissionError(f"robots.txt não permite acessar {url}")
-    resp = requests.get(url, headers=HEADERS, timeout=20)
-    resp.raise_for_status()
-    return ET.fromstring(resp.content)
+    """Baixa o XML respeitando o robots.txt e o intervalo entre acessos (ver codigo_em_comum/acesso.py).
+
+    Levanta AcessoBloqueado se o robots.txt não permitir.
+    """
+    return ET.fromstring(baixar(url).content)
 
 
 def ler_sitemap(url, desde=None, profundidade=0):
@@ -105,7 +104,6 @@ def ler_sitemap(url, desde=None, profundidade=0):
 
 
 if __name__ == "__main__":
-    # Teste rápido: python sitemap.py
     lista = ler_sitemap("https://www.em.com.br/sitemap-news.xml")
     print(len(lista), "notícias")
     for n in lista[:5]:

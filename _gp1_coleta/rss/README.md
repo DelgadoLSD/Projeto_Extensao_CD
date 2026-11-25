@@ -1,6 +1,6 @@
 # Método RSS
 
-Responsável: Lucas. Mudanças nesta pasta devem ser combinadas com ele. O código usado por todos os métodos fica em [`../comum/`](../comum/).
+Responsável: Lucas. Mudanças nesta pasta devem ser combinadas com ele. O código usado por todos os métodos fica em [`../codigo_em_comum/`](../codigo_em_comum/).
 
 Coleta as notícias de sites que publicam feed RSS. O site piloto é o G1 Zona da Mata. A lista dos sites do método e o motivo das escolhas estão no README do grupo.
 

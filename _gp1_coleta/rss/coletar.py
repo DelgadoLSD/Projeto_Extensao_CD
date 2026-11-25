@@ -11,10 +11,10 @@ from collections import Counter
 
 import requests
 
-from _gp1_coleta.comum.acesso import AcessoBloqueado
-from _gp1_coleta.comum.armazenamento import carregar_vistos, salvar_coleta, salvar_vistos
-from _gp1_coleta.comum.extracao import avaliar_texto, extrair_texto
-from _gp1_coleta.comum.noticia import agora, gerar_id, montar_noticia
+from _gp1_coleta.codigo_em_comum.acesso import AcessoBloqueado
+from _gp1_coleta.codigo_em_comum.armazenamento import carregar_vistos, salvar_coleta, salvar_vistos
+from _gp1_coleta.codigo_em_comum.extracao import avaliar_texto, extrair_texto
+from _gp1_coleta.codigo_em_comum.noticia import agora, gerar_id, montar_noticia
 from _gp1_coleta.rss.feed import ler_feed
 from _gp1_coleta.rss.fontes import FONTES
 

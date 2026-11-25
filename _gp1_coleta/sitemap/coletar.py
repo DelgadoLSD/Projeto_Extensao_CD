@@ -1,46 +1,28 @@
 """Junta tudo: lê o sitemap, extrai o texto das notícias novas e salva um JSON.
 
-Uso (dentro da pasta sitemap/):
-    python coletar.py
-    python coletar.py https://www.otempo.com.br/sitemap-api/otempo/sitemap_news.xml "O Tempo"
+Uso, na raiz do repositório:
+    python -m _gp1_coleta.sitemap.coletar
+    python -m _gp1_coleta.sitemap.coletar https://www.otempo.com.br/sitemap-api/otempo/sitemap_news.xml "O Tempo"
 """
 
-import hashlib
-import json
 import sys
-from datetime import datetime, timedelta
-from pathlib import Path
+from datetime import timedelta
 
-from extracao import extrair
-from sitemap import FUSO_PADRAO, ler_sitemap
+from _gp1_coleta.codigo_em_comum.armazenamento import carregar_vistos, salvar_coleta, salvar_vistos
+from _gp1_coleta.codigo_em_comum.extracao import extrair_texto
+from _gp1_coleta.codigo_em_comum.noticia import agora, gerar_id, montar_noticia
+from _gp1_coleta.sitemap.sitemap import ler_sitemap
 
-DADOS = Path(__file__).resolve().parents[2] / "dados" / "sitemap"
-
+METODO = "sitemap"
 SITEMAP_PADRAO = "https://www.em.com.br/sitemap-news.xml"
 FONTE_PADRAO = "Estado de Minas"
 MARGEM = timedelta(hours=1)
 
 
-def gerar_id(link):
-    return hashlib.sha1(link.encode("utf-8")).hexdigest()
-
-
-def slug(nome):
-    return nome.lower().replace(" ", "_")
-
-
-def carregar_vistos(arquivo):
-    """ids já coletados em rodadas anteriores (evita coletar a mesma notícia duas vezes)."""
-    if arquivo.exists():
-        return set(json.loads(arquivo.read_text(encoding="utf-8")))
-    return set()
-
-
 def main(sitemap_url=SITEMAP_PADRAO, fonte=FONTE_PADRAO):
-    DADOS.mkdir(parents=True, exist_ok=True)
-    arquivo_vistos = DADOS / f"vistos_{slug(fonte)}.json"
-    vistos = carregar_vistos(arquivo_vistos)
-    agora = datetime.now(FUSO_PADRAO)
+    # ids já coletados em rodadas anteriores (evita coletar a mesma notícia duas vezes)
+    vistos = carregar_vistos(METODO, fonte)
+    quando = agora()
 
     # 1. Descobrir os links (o sitemap guarda ~2 dias; o filtro por id evita repetidas).
     #    TODO: usar `desde` = data da última coleta - MARGEM, quando houver coleta anterior.
@@ -51,28 +33,27 @@ def main(sitemap_url=SITEMAP_PADRAO, fonte=FONTE_PADRAO):
     # 2. Extrair o texto de cada nova e montar o formato combinado.
     saida = []
     for i, n in enumerate(novas, 1):
-        r = extrair(n["link"])
+        r = extrair_texto(n["link"])
         saida.append(
-            {
-                "id": gerar_id(n["link"]),
-                "link": n["link"],
-                "fonte": fonte,
-                "metodo_coleta": "sitemap",
-                "secao": n["secao"],
-                "titulo": n["titulo"],
-                "texto": r["texto"],
-                "data_publicacao": n["data_publicacao"].isoformat() if n["data_publicacao"] else None,
-                "data_coleta": agora.isoformat(),
-                "status_extracao": r["status_extracao"],
-                "erro": r["erro"],
-            }
+            montar_noticia(
+                link=n["link"],
+                fonte=fonte,
+                metodo_coleta=METODO,
+                secao=n["secao"],
+                titulo=n["titulo"],
+                texto=r["texto"],
+                data_publicacao=n["data_publicacao"],
+                data_coleta=quando,
+                status_extracao=r["status_extracao"],
+                erro=r["erro"],
+            )
         )
         print(f"  [{i}/{len(novas)}] {r['status_extracao']:8} {n['link']}")
 
     # 3. Salvar o resultado desta rodada e atualizar os ids já vistos.
-    arquivo = DADOS / f"{slug(fonte)}_{agora:%Y%m%d_%H%M}.json"
-    arquivo.write_text(json.dumps(saida, ensure_ascii=False, indent=2), encoding="utf-8")
-    arquivo_vistos.write_text(json.dumps(sorted(vistos | {s["id"] for s in saida})), encoding="utf-8")
+    #    Aqui todas as notícias processadas entram no registro, inclusive as que falharam.
+    arquivo = salvar_coleta(saida, METODO, fonte, quando)
+    salvar_vistos(METODO, fonte, vistos | {s["id"] for s in saida})
 
     # 4. Resumo da rodada (anotem estes números para o README da etapa).
     por_status = {}

@@ -2,17 +2,17 @@
 
 Funções usadas pelos três métodos de coleta (RSS, API do WordPress e sitemap). Esta pasta é de todos. Mudanças que alterem o nome, os parâmetros ou o retorno de uma função devem ser avisadas ao grupo antes, porque quebram o código dos outros métodos.
 
-O acesso aos sites e a extração partem do código que a Mari escreveu em `_gp1_coleta/sitemap/` (branch `gp1-sitemap`).
+O acesso aos sites e a extração partem do código que a Mari escreveu para o método sitemap.
 
 ## Como usar
 
 Rodar sempre a partir da raiz do repositório, com `python -m`, e importar pelo caminho completo:
 
 ```python
-from _gp1_coleta.comum.acesso import baixar, pode_acessar
-from _gp1_coleta.comum.extracao import extrair_texto, html_para_texto
-from _gp1_coleta.comum.noticia import agora, montar_noticia
-from _gp1_coleta.comum.armazenamento import carregar_vistos, salvar_coleta, salvar_vistos
+from _gp1_coleta.codigo_em_comum.acesso import baixar, pode_acessar
+from _gp1_coleta.codigo_em_comum.extracao import extrair_texto, html_para_texto
+from _gp1_coleta.codigo_em_comum.noticia import agora, montar_noticia
+from _gp1_coleta.codigo_em_comum.armazenamento import carregar_vistos, salvar_coleta, salvar_vistos
 ```
 
 As bibliotecas estão em [`../requirements.txt`](../requirements.txt).

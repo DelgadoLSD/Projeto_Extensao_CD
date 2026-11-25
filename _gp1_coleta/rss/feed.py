@@ -5,9 +5,9 @@ from datetime import datetime, timezone
 
 import feedparser
 
-from _gp1_coleta.comum.acesso import baixar
-from _gp1_coleta.comum.extracao import html_para_texto
-from _gp1_coleta.comum.noticia import FUSO_BRASILIA
+from _gp1_coleta.codigo_em_comum.acesso import baixar
+from _gp1_coleta.codigo_em_comum.extracao import html_para_texto
+from _gp1_coleta.codigo_em_comum.noticia import FUSO_BRASILIA
 
 
 def _data(item):

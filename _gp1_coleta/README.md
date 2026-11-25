@@ -158,13 +158,30 @@ Sem `with_metadata=True`, título e data vêm vazios.
 ```
 _gp1_coleta/
 ├── README.md          este arquivo
+├── requirements.txt   bibliotecas do grupo
+├── codigo_em_comum/   código compartilhado: acesso aos sites, extração, formato de saída e gravação
 ├── rss/               Lucas
 ├── api_wordpress/     Hugo
 ├── sitemap/           Mari e Fernando
-└── comum/             parte compartilhada, depois desta etapa (extração, formato, filtro)
+└── amostras/          amostras de notícias coletadas, para os outros grupos
 ```
 
-Seguindo o mesmo esquema do Grupo 2: cada tarefa ganha uma branch criada a partir da `gp1`, com o prefixo `gp1-` (`gp1-rss`, `gp1-api-wordpress`, `gp1-sitemap`), e volta para a `gp1` por pull request revisado por outro integrante. Quando houver uma versão estável, a `gp1` vai para a `main` por pull request.
+Todo o Grupo 1 trabalha na branch `gp1`, sem branches separadas por tarefa. No dia a dia:
+
+```
+git fetch
+git checkout gp1
+git pull
+(trabalhar e testar)
+git add <arquivos>
+git commit -m "mensagem"
+git pull
+git push
+```
+
+- Cada um mexe só na pasta do seu método. Mudanças na `codigo_em_comum/` devem ser avisadas ao grupo antes, porque afetam os outros métodos.
+- O `git pull` antes do `git push` traz o que os colegas enviaram nesse meio-tempo. Se o push for recusado, basta dar `git pull` e tentar de novo.
+- Quando algo estiver funcionando e testado, abrir um pull request da `gp1` para a `main`. A `main` só recebe código que funciona.
 
 ### Lucas: RSS (piloto: G1 Zona da Mata)
 
@@ -354,7 +371,7 @@ Guardar a seção ou categoria de cada notícia no campo `secao`. No RSS do G1 n
 
 ## Depois desta etapa
 
-- Juntar o que for comum aos três métodos na pasta `comum/`: a extração, a montagem do formato de saída e o registro das notícias já coletadas. Esse registro é essencial, porque a cada coleta boa parte dos links já veio na anterior (o feed do G1 guarda uma semana). Sem ele, o Grupo 2 analisaria a mesma notícia várias vezes. Basta guardar os `id` já vistos, num arquivo ou num SQLite.
+- Usar a pasta `codigo_em_comum/` nos três métodos. Ela já tem a extração, a montagem do formato de saída e o registro das notícias já coletadas, e o RSS e o sitemap já a usam. Esse registro é essencial, porque a cada coleta boa parte dos links já veio na anterior (o feed do G1 guarda uma semana). Sem ele, o Grupo 2 analisaria a mesma notícia várias vezes.
 - Decidir quem roda a coleta de 4 em 4 horas. As opções:
   - um computador sempre ligado, com o script em loop ou no Agendador de Tarefas do Windows;
   - o GitHub Actions, que roda scripts agendados na nuvem e tem cota gratuita para repositório privado. Nesse caso, é preciso definir onde os JSONs ficam guardados.
