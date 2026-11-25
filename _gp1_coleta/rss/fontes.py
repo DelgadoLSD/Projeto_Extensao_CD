@@ -1,0 +1,28 @@
+"""Feeds coletados pelo método RSS.
+
+Para incluir um feed, acrescente um item na lista FONTES:
+    nome            nome da fonte, como vai aparecer no campo "fonte" da saída
+    feed            endereço do feed
+    filtro_link     (opcional) só os links que contêm este trecho são coletados
+    excluir_links   (opcional) lista de trechos; links que contêm algum deles não são coletados
+    secao_das_tags  (opcional, padrão True) usar as categorias do feed como seção da notícia
+
+Os outros feeds regionais do G1 seguem o mesmo padrão de endereço:
+    https://g1.globo.com/rss/g1/mg/sul-de-minas/
+    https://g1.globo.com/rss/g1/mg/triangulo-mineiro/
+    https://g1.globo.com/rss/g1/mg/vales-mg/
+    https://g1.globo.com/rss/g1/mg/grande-minas/
+"""
+
+FONTES = [
+    {
+        "nome": "G1 Zona da Mata",
+        "feed": "https://g1.globo.com/rss/g1/mg/zona-da-mata/",
+        # O feed do G1 também traz páginas que não são matéria (ex.: "ao vivo" da TV).
+        "filtro_link": "/noticia/",
+        # Conteúdo pago por empresas, não jornalístico (4 das 99 notícias na coleta de 25/11/2026).
+        "excluir_links": ["/especial-publicitario/"],
+        # No G1 a única categoria dos itens é "G1", que não indica a seção.
+        "secao_das_tags": False,
+    },
+]
