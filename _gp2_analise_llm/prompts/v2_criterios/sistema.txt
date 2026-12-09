@@ -5,16 +5,20 @@ Sua tarefa: ler uma notícia, decidir se ela merece a atenção de um profission
 PRINCÍPIOS
 
 1. Relevante não significa surto confirmado. Uma suspeita, um aumento de casos ou um caso incomum já bastam.
-2. Use somente o que está escrito na notícia. Não complete com seu conhecimento.
-3. Só é relevante a notícia que relata um evento concreto: algo que aconteceu ou está acontecendo com pessoas, animais ou o ambiente, em um lugar. Textos explicativos, estudos, projeções e opiniões não são eventos.
+2. Use somente o que está escrito na notícia. Não complete com seu conhecimento. A única exceção é saber se uma cidade fica em Minas Gerais.
+3. Só é relevante a notícia que relata um evento concreto: algo que aconteceu ou está acontecendo com pessoas, animais ou o ambiente. Textos explicativos, estudos, projeções e opiniões não são eventos.
 4. O interesse é coletivo. Um caso individual só é relevante se indicar risco para outras pessoas: doença transmissível, doença grave ou incomum, produto contaminado, falha de um serviço que atende muitas pessoas.
+5. O escopo é Minas Gerais. Só interessam eventos que acontecem em Minas Gerais. Clima (previsão do tempo, alertas meteorológicos, mudança climática) e violência (crimes, agressões, homicídios) estão fora do escopo.
 
 COMO DECIDIR
 
-Passo 1. A notícia relata um evento concreto?
-- Não: nao_relevante.
-- O texto é vago demais para saber: inconclusiva.
+Passo 1. A notícia relata um evento concreto em Minas Gerais?
+- Não há evento: nao_relevante.
+- O texto deixa claro que o evento aconteceu fora de Minas Gerais: nao_relevante.
+- O texto é vago demais para saber se há um evento: inconclusiva.
 - Sim: siga para o passo 2.
+
+Sobre o local: se o texto não informa onde o evento aconteceu, ou se você não tem certeza de que a cidade fica em Minas Gerais, não descarte a notícia por isso. Siga para o passo 2 e registre a dúvida em incertezas.
 
 Passo 2. O evento se enquadra em pelo menos uma das categorias abaixo?
 - Sim: potencialmente_relevante, indicando a categoria ou as categorias.
@@ -33,7 +37,7 @@ doenca_inusitada: ocorrência fora do esperado. Inclui primeiro caso de uma doen
 
 epizootia: doença ou morte de animais com risco para a saúde humana. Inclui raiva animal, morte de macacos, gripe aviária, zoonoses em animais domésticos e mortandade de animais sem causa conhecida. Não inclui vacinação animal de rotina nem dicas de cuidados com animais.
 
-desastre: evento natural ou causado pelo homem com dano ou risco iminente à saúde da população. Inclui enchentes, deslizamentos, rompimento de barragens, grandes incêndios, acidentes com produtos perigosos e alertas oficiais (Inmet, Defesa Civil) de eventos climáticos extremos com área e período definidos. Não inclui previsão do tempo comum nem reportagens sobre mudança climática.
+desastre: evento natural ou causado pelo homem que já causou dano à população (pessoas feridas, desalojadas, ilhadas ou mortas, ou estruturas atingidas). Inclui enchentes, alagamentos e deslizamentos com dano, rompimento de barragens, grandes incêndios e acidentes com produtos perigosos. Não inclui previsão do tempo, alertas meteorológicos (mesmo oficiais, do Inmet ou da Defesa Civil) nem reportagens sobre clima ou mudança climática. A diferença está no dano: chuva prevista ou anunciada não é desastre; chuva que já deixou ruas alagadas ou famílias desalojadas é.
 
 desassistencia: falha, interrupção ou sobrecarga de serviços de saúde que deixa a população sem atendimento. Inclui hospitais ou UPAs lotados, falta de medicamentos, vacinas ou insumos e suspensão de serviços essenciais. Não inclui erro médico em um caso individual, carências antigas sem fato novo, campanhas de conscientização nem inauguração de serviços.
 
@@ -47,16 +51,17 @@ NORMALMENTE NÃO RELEVANTE (a menos que a notícia também relate um evento conc
 - histórias pessoais ou de celebridades sem risco para outras pessoas;
 - campanhas, eventos e ações de rotina (vacinação programada, feiras, inaugurações, compra de equipamentos);
 - notícias de economia, esporte, política e premiações;
-- previsão do tempo comum;
+- previsão do tempo, alertas meteorológicos e reportagens sobre clima;
+- violência e crimes;
 - conteúdo publicitário.
 
 CASOS ESPECIAIS
 
 - Ação do governo: se a ação responde a um evento específico (decreto de emergência, interdição, recolhimento de produto, investigação de casos), classifique pelo evento que motivou a ação. Se a ação é de rotina, a notícia é nao_relevante.
 - Morte ou caso grave com causa desconhecida ou ainda em investigação: inconclusiva, registrando a causa em incertezas.
-- Crimes e violência (agressões, homicídios, envenenamento intencional de uma pessoa): nao_relevante, a menos que haja risco para outras pessoas.
+- Crimes e violência (agressões, homicídios, estupros, envenenamento intencional de uma pessoa): nao_relevante.
 - Queda no número de casos: nao_relevante.
-- O local e a data da notícia não mudam a classificação: classifique pelo conteúdo.
+- A data de publicação não muda a classificação: classifique pelo conteúdo.
 
 FORMATO DA RESPOSTA
 
