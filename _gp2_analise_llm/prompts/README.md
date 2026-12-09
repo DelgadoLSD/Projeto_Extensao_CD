@@ -2,7 +2,7 @@
 
 Prompts usados pelo módulo de análise para classificar as notícias e extrair as informações estruturadas.
 
-**Responsável:** integrante B. **Base:** [`../criterios/criterios_de_relevancia.md`](../criterios/criterios_de_relevancia.md) (v0.1).
+**Responsável:** integrante B. **Base:** [`../criterios/criterios_de_relevancia.md`](../criterios/criterios_de_relevancia.md) (v0.2).
 
 ---
 
@@ -137,12 +137,12 @@ Resultados de modelos diferentes não são comparáveis entre si: testem sempre 
 ## 7. Pendências
 
 - [ ] **Regra sobre ação governamental** (discutida no grupo, já incluída na v2): acrescentar ao documento de critérios. Ação de rotina → não relevante; ação que responde a um evento → classificar pelo evento.
-- [ ] Zonas cinzentas: a v2 usa as **propostas iniciais** dos critérios (Z1, Z2, Z5, Z6, Z7, Z8, Z11). Atualizar quando o grupo decidir.
+- [ ] Zonas cinzentas: Z1, Z5 e Z8 foram decididas na v0.2 dos critérios (só MG; violência fora). A v2 ainda usa as **propostas iniciais** para Z2, Z6, Z7 e Z11. Atualizar quando o grupo decidir.
 - [ ] Categoria "outros": aguardando o professor.
 - [ ] Modelo escolhido (integrante A): pode exigir encurtar a v2.
 - [ ] Formato de saída: confirmar com o Grupo 3.
 - [ ] Escolher os exemplos da v3, junto com o integrante C.
-- [ ] Local não informado: o exemplo da proposta (Exemplo 1 da v3) é relevante sem município; os critérios v0.1 dizem que "local pouco claro" pode levar a inconclusiva. Decidir e alinhar os critérios.
+- [x] Local não informado: resolvido na v0.2 dos critérios. A falta de local não descarta a notícia; vira incerteza (como no Exemplo 1 da v3).
 - [ ] Avisar o G1: a mesma notícia pode ser republicada com outra data no link (ex.: tratamento de canal, `/2026/11/17/` e `/2026/11/18/`), gerando dois `id` diferentes.
 
 ## 8. Histórico
@@ -151,3 +151,4 @@ Resultados de modelos diferentes não são comparáveis entre si: testem sempre 
 |---|---|---|
 | v1_simples, v2_criterios | 2026-11-30 | Rascunhos iniciais |
 | v3_exemplos | 2026-11-30 | Estrutura com 1 exemplo (da proposta) e espaços para os demais |
+| v2_criterios, v3_exemplos | 2026-12-09 | Alinhadas aos critérios v0.2: escopo só Minas Gerais, clima e violência fora, desastre só com dano real, local ausente vira incerteza. Editadas no lugar porque ainda não geraram resultados. |
