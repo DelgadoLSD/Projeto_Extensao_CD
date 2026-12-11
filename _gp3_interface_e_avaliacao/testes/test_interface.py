@@ -18,7 +18,7 @@ TEXTO = "Cinco casos de sarna em Viçosa.\nA escola “fechou” ontem. Outra fr
 
 
 def noticia(id_, **extra):
-    return {"id": id_, "link": f"https://x.com/{id_}", "titulo": f"Título {id_}", "texto": TEXTO,
+    return {"id": id_, "link": f"https://x.com/{id_}", "titulo": f"Título {id_}", "texto": TEXTO, "fonte": None,
             "data_publicacao": "2026-11-18T10:00:00-03:00", "status_extracao": "ok", **extra}
 
 

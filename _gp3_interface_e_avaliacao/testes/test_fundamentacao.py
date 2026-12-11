@@ -133,7 +133,8 @@ class TestLinhaDeComando(unittest.TestCase):
     def test_sem_referencias_avalia_so_a_fundamentacao(self):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)
-            (t / "n.json").write_text(json.dumps([{"id": "a", "texto": "Há um surto."}]))
+            (t / "n.json").write_text(json.dumps([{
+                **dict.fromkeys(grupo1.MAPA.values()), "id": "a", "texto": "Há um surto."}]))
             (t / "a.json").write_text(json.dumps([{"id_noticia": "a", "evidencias": ["um surto"],
                                                     "classificacao": c.RELEVANTE}]))
             main(["--analises", str(t / "a.json"), "--noticias", str(t / "n.json"), "--saida", str(t / "s")])
