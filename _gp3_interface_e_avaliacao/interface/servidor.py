@@ -39,11 +39,16 @@ class Pedido(BaseHTTPRequestHandler):
         if url.path == "/api/planilhas":
             self._responder(lambda: d.planilhas(q["rodada"]), arquivo="avaliacao.zip")
             return
+        if url.path == "/api/gabarito":
+            self._responder(d.arquivo_anotacoes, arquivo="anotacoes.csv", tipo="text/csv; charset=utf-8")
+            return
         rotas = {
             "/api/rodadas": lambda: d.rodadas(),
             "/api/noticias": lambda: d.lista(q["rodada"]),
             "/api/noticia": lambda: d.noticia(q["rodada"], q["id"]),
             "/api/avaliacao": lambda: d.avaliacao(q["rodada"]),
+            "/api/anotacoes": lambda: d.anotacoes(),
+            "/api/anotacao": lambda: d.anotacao(q["id"]),
             "/api/comparacao": lambda: d.comparacao(q["a"], q["b"]),
         }
         self._responder(rotas.get(url.path))
@@ -74,7 +79,9 @@ class Pedido(BaseHTTPRequestHandler):
             return d.analisar(corpo.get("link", "").strip(), corpo.get("texto", ""),
                               corpo.get("titulo", ""))
 
-        self._responder({"/api/julgamento": julgar, "/api/analisar": analisar}.get(urlsplit(self.path).path))
+        rotas = {"/api/julgamento": julgar, "/api/analisar": analisar,
+                 "/api/anotacao": lambda: d.anotar(corpo["id"], corpo)}
+        self._responder(rotas.get(urlsplit(self.path).path))
 
     # --- Respostas ---------------------------------------------------------
 
@@ -89,7 +96,7 @@ class Pedido(BaseHTTPRequestHandler):
             self._erro(403, "Abra a interface pelo endereço que o programa mostrou.")
             return False
 
-    def _responder(self, funcao, arquivo: str | None = None) -> None:
+    def _responder(self, funcao, arquivo: str | None = None, tipo: str = "application/zip") -> None:
         if not self._host_permitido():
             return
         if funcao is None:
@@ -112,7 +119,7 @@ class Pedido(BaseHTTPRequestHandler):
             self._erro(500, "Algo deu errado. Veja a mensagem no terminal.")
         else:
             if arquivo:
-                self._enviar(200, saida, "application/zip",
+                self._enviar(200, saida, tipo,
                              **{"Content-Disposition": f'attachment; filename="{arquivo}"'})
             else:
                 self._json(200, saida)

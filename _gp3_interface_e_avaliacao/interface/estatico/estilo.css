@@ -149,11 +149,29 @@ th { font-weight: 600; }
 .grade .q { width: auto; height: auto; aspect-ratio: 1; opacity: .45; }
 .grade .q.mudou { opacity: 1; outline: 2px solid var(--tx); outline-offset: 1px; }
 
+/* Anotar */
+.grade .q.cheio { opacity: 1; }
+.grade .q.x { opacity: .7; border-color: var(--mu); }
+.rotulo { font-size: 16px; font-weight: 600; }
+.analise .campo > .opcoes { margin-top: 4px; }
+details { padding: 0 16px; background: var(--sup); }
+summary { min-height: 48px; padding: 10px 0; font-weight: 600; cursor: pointer; }
+.criterios { display: flex; flex-direction: column; gap: 10px; padding-bottom: 16px; font-size: 17px; }
+.marcar { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 400; align-self: flex-start; cursor: pointer; }
+.campo input[type="checkbox"] { width: 22px; min-height: 22px; height: 22px; margin: 0; padding: 0; accent-color: var(--r); }
+.valores { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 4px; }
+.valores li { display: inline-flex; align-items: center; max-width: 100%; background: var(--sup); border-radius: 3px; padding-left: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.valores button { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; font-size: 22px; line-height: 1; }
+.barra-trecho { position: fixed; z-index: 2; inset: auto 0 24px; margin: 0 auto; width: fit-content; max-width: calc(100% - 24px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; background: var(--sup); border: 1px solid var(--mu); border-radius: 3px; }
+
 @media (max-width: 760px) {
+  .barra-trecho { bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .barra-trecho > span { flex-basis: 100%; font-size: 16px; }
+  .barra-trecho .opcao { flex: 1; padding: 0 10px; background: var(--bg); }
   .topo { position: static; justify-content: space-between; padding-top: 8px; padding-right: 12px; }
   .so-largo { display: none; } .so-cel { display: inline; }
   .menu { position: fixed; inset: auto 0 0; z-index: 1; gap: 0; background: var(--sup); border-top: 1px solid var(--ln); padding-bottom: env(safe-area-inset-bottom); }
-  .menu a { flex: 1; flex-direction: column; justify-content: center; gap: 5px; min-height: 60px; font-size: 15px; }
+  .menu a { flex: 1; flex-direction: column; justify-content: center; gap: 5px; min-height: 60px; font-size: clamp(13px, 3.8vw, 15px); }
   .menu a::before, .menu a[aria-current]::before { content: ""; width: 10px; height: 10px; margin: 0; }
   main { gap: 32px; padding-block: 12px calc(96px + env(safe-area-inset-bottom)); }
   .guia { font-size: 18px; }

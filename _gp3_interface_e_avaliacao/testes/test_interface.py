@@ -8,7 +8,7 @@ from unittest import mock
 
 from .. import contrato as c
 from ..avaliacao import fundamentacao
-from ..integracao import ErroDeFormato, coleta
+from ..integracao import ErroDeFormato, coleta, referencias
 from ..integracao.coleta import ColetaFalhou
 from ..interface.dados import AVULSAS, Config, Dados, NaoEncontrado, _marcar
 from ..interface.servidor import criar_servidor
@@ -135,6 +135,68 @@ class TestAnalisar(Base):
                 coleta.buscar(link)
 
 
+class TestAnotacao(Base):
+    def campos(self, **x):
+        return {"classificacao": c.RELEVANTE, "categorias": "desastre|epizootia", "doenca_agravo": "NENHUM",
+                "localidade": "Viçosa", "data_evento": "ontem", "evento": "Algo; com \"aspas\"", **x}
+
+    def test_o_avaliador_le_o_que_foi_anotado(self):
+        self.assertEqual(self.dados.anotar("a", self.campos())["situacao"], "completa")
+        self.assertEqual(self.dados.anotacao("a")["anotacao"]["evento"], 'Algo; com "aspas"')
+        ref, = referencias.carregar(self.pasta / "anotacoes.csv")
+        self.assertEqual((ref.id_noticia, ref.classificacao, ref.categorias, ref.doenca_agravo, ref.localidade),
+                         ("a", c.RELEVANTE, ("desastre", "epizootia"), (), ("Viçosa",)))
+
+    def test_situacoes(self):
+        for campos, esperada in ((self.campos(evento=""), "incompleta"), ({"localidade": "Viçosa"}, "incompleta"),
+                                 ({"classificacao": c.NAO_RELEVANTE}, "completa"), ({}, "vazia")):
+            self.assertEqual(self.dados.anotar("a", campos)["situacao"], esperada)
+            self.assertEqual({x["id"]: x["situacao"] for x in self.dados.anotacoes()["itens"]}["a"], esperada)
+
+    def test_anotar_uma_nao_muda_as_outras(self):
+        self.dados.anotar("a", self.campos())
+        self.dados.anotar("b", {"classificacao": c.NAO_RELEVANTE, "comentario": "linha 1\nlinha 2"})
+        self.dados.anotar("a", {})  # desmarcou tudo
+        ref, = referencias.carregar(self.pasta / "anotacoes.csv")
+        self.assertEqual(ref.id_noticia, "b")
+
+    def test_nao_mostra_a_resposta_do_modelo(self):
+        n = json.dumps(self.dados.anotacao("a"), ensure_ascii=False)
+        for resposta in ("porque a", "isto foi inventado", "Ubá"):
+            self.assertNotIn(resposta, n)
+
+    def test_recusa_o_que_o_avaliador_nao_leria(self):
+        for campos in ({"classificacao": "talvez"}, {"categorias": "outra"}):
+            with self.assertRaises(ErroDeFormato):
+                self.dados.anotar("a", campos)
+        with self.assertRaises(NaoEncontrado):
+            self.dados.anotar("sumiu", self.campos())
+        self.assertFalse((self.pasta / "anotacoes.csv").exists())
+
+    def test_proxima_da_a_volta_e_pula_as_completas(self):
+        ids = [x["id"] for x in self.dados.anotacoes()["itens"]]
+        self.assertEqual(self.dados.anotacao(ids[1])["proxima"], ids[0])
+        self.dados.anotar(ids[0], self.campos())
+        self.assertIsNone(self.dados.anotacao(ids[1])["proxima"])
+
+    def test_vira_gabarito_so_sem_o_arquivo_de_referencias(self):
+        sem = self.criar()
+        sem.anotar("a", self.campos(classificacao=c.INCONCLUSIVA))
+        r = sem.avaliacao("r1")
+        self.assertTrue(r["gabarito_da_interface"])
+        self.assertEqual(r["classificacao"]["total"], 1)
+        r = self.dados.avaliacao("r1")  # aberta com --referencias
+        self.assertFalse(r["gabarito_da_interface"])
+        self.assertEqual(r["classificacao"]["total"], 2)
+
+    def test_anotacao_de_noticia_fora_da_rodada_nao_atrapalha(self):
+        sem = self.criar()
+        self.gravar("analises/r3.json", [analise("b", c.NAO_RELEVANTE)])
+        sem.anotar("a", self.campos())
+        self.assertFalse(sem.avaliacao("r3")["tem_referencias"])
+        sem.comparacao("r1", "r3")
+
+
 class TestMarcar(unittest.TestCase):
     def marcado(self, texto, *evidencias):
         _, ps, _ = _marcar(texto, evidencias)
@@ -172,7 +234,8 @@ class TestServidor(Base):
     def test_paginas_e_dados(self):
         for caminho in ("/", "/app.js", "/estilo.css", "/api/rodadas", "/api/noticias?rodada=r1",
                         "/api/noticia?rodada=r1&id=a", "/api/avaliacao?rodada=r1",
-                        "/api/comparacao?a=r1&b=r2", "/api/planilhas?rodada=r1"):
+                        "/api/comparacao?a=r1&b=r2", "/api/planilhas?rodada=r1",
+                        "/api/anotacoes", "/api/anotacao?id=a"):
             self.assertEqual(self.pedir("GET", caminho)[0], 200, caminho)
 
     def test_erros(self):
@@ -181,6 +244,13 @@ class TestServidor(Base):
             status, corpo = self.pedir("GET", caminho)
             self.assertEqual(status, codigo, caminho)
             self.assertIn("erro", json.loads(corpo))
+
+    def test_anotar_e_baixar(self):
+        self.assertEqual(self.pedir("GET", "/api/gabarito")[0], 404)
+        corpo = json.dumps({"id": "a", "classificacao": c.RELEVANTE})
+        status, resposta = self.pedir("POST", "/api/anotacao", corpo, **{"Content-Type": "application/json"})
+        self.assertEqual((status, json.loads(resposta)), (200, {"situacao": "incompleta"}))
+        self.assertIn(c.RELEVANTE, self.pedir("GET", "/api/gabarito")[1].decode())
 
     def test_outros_sites_nao_usam_a_interface(self):
         self.assertEqual(self.pedir("GET", "/api/rodadas", Host="site.com")[0], 403)

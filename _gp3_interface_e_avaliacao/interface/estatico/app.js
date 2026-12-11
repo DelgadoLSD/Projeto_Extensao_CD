@@ -368,7 +368,8 @@ async function telaAvaliacao() {
           : achou === 0 ? (total === 1 ? "Não achou a única notícia relevante" : `Não achou nenhuma das ${total} notícias relevantes`)
             : `Achou ${achou} das ${total} notícias relevantes`,
       (alarmes ? `Deu ${plural(alarmes, "alarme falso", "alarmes falsos")}. ` : "Não deu alarme falso. ")
-      + `A conta usa ${plural(cl.total, "notícia que tem", "notícias que têm")} gabarito, de ${a.analisadas} analisadas.`));
+      + `A conta usa ${plural(cl.total, "notícia que tem", "notícias que têm")} gabarito, de ${a.analisadas} analisadas.`
+      + (a.gabarito_da_interface ? " O gabarito são as anotações feitas aqui." : "")));
     partes.push(h("dl", { class: "numeros" }, [[rel.recall, "recall das relevantes"], [rel.precisao, "precisão das relevantes"], [cl.f1_macro, "F1 macro"]]
       .map(([v, nome]) => h("div", {}, h("dt", {}, nome), h("dd", {}, pct(v))))));
 
@@ -390,7 +391,8 @@ async function telaAvaliacao() {
   } else {
     partes.push(cabeca(a.tem_referencias ? "O gabarito não traz a classe" : "Falta o gabarito",
       a.tem_referencias ? "Sem a classe anotada, não dá para medir os acertos." : "Sem as respostas certas, só dá para medir se o modelo inventou algo."));
-    if (!a.tem_referencias) partes.push(h("div", { class: "pilha" }, h("p", {}, "Para usar um gabarito, abra a interface assim:"),
+    if (!a.tem_referencias) partes.push(h("div", { class: "pilha" }, h("a", { class: "botao", href: "#/anotar" }, "Anotar notícias"),
+      h("p", {}, "Se você já tem um arquivo de gabarito, abra a interface assim:"),
       h("p", { class: "codigo" }, h("code", {}, "python -m _gp3_interface_e_avaliacao.interface --referencias <arquivo>"))));
   }
 
@@ -476,15 +478,184 @@ async function telaComparacao() {
   ];
 }
 
+// ---- Anotar -----------------------------------------------------------------
+// Quem anota não vê a resposta do modelo: ela influenciaria o gabarito.
+
+async function telaAnotar(id) {
+  if (id) return telaAnotacao(id);
+  const { itens, sem_texto, arquivo } = await pedir("anotacoes");
+  if (!itens.length) return [cabeca("Nada para anotar", "O arquivo de notícias não tem nenhuma com texto.")];
+  const de = (s) => itens.filter((x) => x.situacao === s);
+  const [completas, incompletas] = [de("completa"), de("incompleta")];
+  const proxima = itens.find((x) => x.situacao !== "completa");
+  const bloco = (titulo, lista) => lista.length > 0 && h("section", { class: "pilha" }, h("h2", {}, `${titulo} (${lista.length})`),
+    h("ul", { class: "lista" }, lista.map((x) => h("li", {}, h("a", { href: hrefAnotar(x.id) }, quadrado(x.classe ? sigla(x.classe) : "x"),
+      h("span", { class: "pilha" }, h("span", { class: "manchete" }, x.titulo || "(sem título)"),
+        h("span", { class: "linha nota" }, x.classe ? h("span", { class: "classe " + sigla(x.classe) }, ROTULO[sigla(x.classe)]) : "Sem classe"))))))) ;
+  return [
+    cabeca(proxima ? `${completas.length} de ${itens.length} notícias anotadas` : `Todas as ${itens.length} notícias anotadas`,
+      "Leia a notícia e marque a resposta certa. É com ela que o modelo é avaliado. A resposta dele não aparece aqui, para não influenciar a sua."),
+    h("div", { class: "pilha" },
+      h("div", { class: "grade", role: "img", "aria-label": `${completas.length} anotadas, ${incompletas.length} incompletas, ${de("vazia").length} por fazer` },
+        itens.map((x) => quadrado(x.classe ? sigla(x.classe) : "x", x.situacao === "completa" ? "cheio" : ""))),
+      h("p", { class: "nota" }, "Cada quadrado é uma notícia, com a cor da classe que você deu. A ordem é sorteada: as primeiras já formam uma amostra."
+        + (sem_texto ? ` ${plural(sem_texto, "notícia sem texto ficou", "notícias sem texto ficaram")} de fora.` : "")),
+      proxima && h("a", { class: "botao", href: hrefAnotar(proxima.id) }, completas.length + incompletas.length ? "Continuar" : "Começar")),
+    bloco("Incompletas", incompletas),
+    bloco("Anotadas", completas),
+    completas.length + incompletas.length > 0 && h("section", { class: "pilha" }, h("h2", {}, "Usar como gabarito"),
+      h("p", {}, "A tela de Avaliação já usa estas anotações, a menos que a interface tenha sido aberta com --referencias. Para os outros comandos, o arquivo é este:"),
+      h("p", { class: "codigo" }, h("code", {}, arquivo)),
+      h("a", { class: "botao", href: "/api/gabarito", download: "anotacoes.csv" }, "Baixar gabarito")),
+  ];
+}
+
+const hrefAnotar = (id) => "#/anotar/" + encodeURIComponent(id);
+const NENHUM = "NENHUM"; // "a notícia não informa", no CSV do gabarito
+
+async function telaAnotacao(id) {
+  const n = await pedir("anotacao", { id });
+  const a = { ...n.anotacao };
+  const FALTA = { classificacao: "classe", categorias: "categorias", doenca_agravo: "doença", localidade: "local", data_evento: "data", evento: "evento" };
+  const aviso = h("p", { class: "nota", role: "status" });
+  const opcional = h("p", { class: "nota" }, "Para uma notícia não relevante, basta a classe. O resto é opcional.");
+
+  let fila = Promise.resolve(), falhou = false, tem = Object.values(a).some(Boolean);
+  function situacao() {
+    const falta = Object.keys(FALTA).filter((k) => !a[k] && (k === "classificacao" || a.classificacao !== N));
+    opcional.hidden = a.classificacao !== N;
+    return !tem ? "Ainda sem anotação." : falta.length ? `Salvo. Falta marcar: ${falta.map((k) => FALTA[k]).join(", ")}.` : "Salvo. Anotação completa.";
+  }
+  function salvar() {
+    const corpo = { id, ...a };
+    tem = Object.values(a).some(Boolean);
+    situacao();
+    aviso.className = "nota";
+    aviso.textContent = "Salvando…";
+    fila = fila.then(() => pedir("anotacao", {}, corpo)).then(
+      () => { falhou = false; aviso.className = "nota"; aviso.textContent = situacao(); },
+      (e) => { falhou = true; aviso.className = "erro"; aviso.textContent = "Não foi salvo. " + e.message; });
+  }
+  const por = (campo, valor) => { if (a[campo] !== valor) { a[campo] = valor; salvar(); } };
+
+  // --- Classe e categorias
+  const botoesClasse = [R, I, N].map((c) => h("button", { type: "button", class: "opcao", "data-v": c,
+    onclick: () => { por("classificacao", a.classificacao === c ? "" : c); marcarClasse(); } }, quadrado(sigla(c)), ROTULO[sigla(c)]));
+  const marcarClasse = () => botoesClasse.forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === a.classificacao));
+  const escolhidas = () => (a.categorias && a.categorias !== NENHUM ? a.categorias.split("|").map((x) => x.trim()) : []);
+  const botoesCategoria = [...n.categorias, [NENHUM, "Nenhuma"]].map(([c, nome]) => h("button", { type: "button", class: "opcao", "data-v": c,
+    onclick: () => {
+      const atuais = escolhidas();
+      por("categorias", c === NENHUM ? (a.categorias === NENHUM ? "" : NENHUM)
+        : (atuais.includes(c) ? atuais.filter((x) => x !== c) : [...atuais, c]).join("|"));
+      marcarCategorias();
+    } }, nome));
+  const marcarCategorias = () => botoesCategoria.forEach((b) =>
+    b.setAttribute("aria-pressed", a.categorias === b.dataset.v || escolhidas().includes(b.dataset.v)));
+  marcarClasse();
+  marcarCategorias();
+
+  // --- Campos com valores
+  const campos = {};
+  function campoValores(campo, rotulo, ajuda) {
+    let valores = a[campo] === NENHUM ? [] : a[campo].split("|").map((x) => x.trim()).filter(Boolean);
+    const lista = h("ul", { class: "valores" });
+    const entrada = h("input", { id: "c-" + campo, autocomplete: "off", "aria-describedby": "a-" + campo,
+      onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); incluir(entrada.value); } },
+      onblur: () => incluir(entrada.value) });
+    const nada = h("input", { type: "checkbox", onchange: () => { if (nada.checked) valores = []; guardar(); } });
+    function guardar() {
+      if (valores.length) nada.checked = false;
+      por(campo, valores.join("|") || (nada.checked ? NENHUM : ""));
+      desenhar();
+    }
+    function incluir(texto) {
+      entrada.value = "";
+      const novos = texto.split("|").map((x) => x.replace(/\s+/g, " ").trim()).filter((x) => x && !valores.includes(x));
+      if (!novos.length) return;
+      valores = [...valores, ...novos];
+      guardar();
+    }
+    function desenhar() {
+      lista.hidden = !valores.length;
+      lista.replaceChildren(...valores.map((v) => h("li", {}, h("span", {}, v),
+        h("button", { type: "button", "aria-label": "Remover " + v, onclick: () => { valores = valores.filter((x) => x !== v); guardar(); entrada.focus(); } }, "×"))));
+    }
+    nada.checked = a[campo] === NENHUM;
+    desenhar();
+    campos[campo] = { rotulo, incluir };
+    return h("div", { class: "campo anotar-campo" }, h("label", { for: "c-" + campo }, rotulo), h("p", { class: "nota", id: "a-" + campo }, ajuda),
+      lista, entrada, h("label", { class: "marcar" }, nada, "A notícia não informa"));
+  }
+
+  const formulario = h("section", { class: "analise" }, h("h2", {}, "Qual é a resposta certa?"),
+    h("details", {}, h("summary", {}, "Como decidir"), h("ul", { class: "criterios" },
+      h("li", {}, h("b", {}, "Potencialmente relevante: "), "relata um evento concreto em Minas Gerais que se encaixa em uma das categorias. Não precisa estar confirmado."),
+      h("li", {}, h("b", {}, "Inconclusiva: "), "pode ser relevante, mas falta informação na notícia para decidir."),
+      h("li", {}, h("b", {}, "Não relevante: "), "não relata um evento de saúde, ou ele foi fora de Minas Gerais. Inclui clima sem dano, violência e texto só explicativo."),
+      h("li", {}, "As regras completas são do Grupo 2: ", h("code", {}, "_gp2_analise_llm/criterios/criterios_de_relevancia.md")))),
+    h("div", { class: "campo" }, h("p", { id: "r-classe", class: "rotulo" }, "Classe"),
+      h("div", { class: "opcoes", role: "group", "aria-labelledby": "r-classe" }, botoesClasse)),
+    opcional,
+    h("div", { class: "campo" }, h("p", { id: "r-cat", class: "rotulo" }, "Categorias"),
+      h("div", { class: "opcoes", role: "group", "aria-labelledby": "r-cat" }, botoesCategoria)),
+    campoValores("doenca_agravo", "Doença ou agravo", "Enter inclui. Pode ter mais de uma."),
+    campoValores("localidade", "Local", "Onde o evento aconteceu: município ou estado."),
+    campoValores("data_evento", "Data do evento", "Como está na notícia. Se ela traz de duas formas, inclua as duas."),
+    campoValores("evento", "Evento", "O que aconteceu, em uma frase curta."),
+    h("div", { class: "campo" }, h("label", { for: "comentario" }, "Comentário (opcional)"),
+      h("textarea", { id: "comentario", rows: 2, value: a.comentario, onchange: (e) => por("comentario", e.target.value.replace(/\s+/g, " ").trim()) })),
+    aviso,
+    h("a", { class: "botao", href: n.proxima ? hrefAnotar(n.proxima) : "#/anotar", onclick: async (e) => {
+      e.preventDefault();
+      const destino = e.currentTarget.getAttribute("href");
+      await fila;
+      if (!falhou) location.hash = destino;
+    } }, n.proxima ? "Próxima notícia" : "Terminar"));
+
+  const origem = [n.fonte, n.dia && diaLongo(n.dia)].filter(Boolean).join(", "), link = linkSeguro(n.link);
+  const recorte = h("article", { class: "recorte pilha" },
+    h("p", { class: "origem" }, origem, origem && link && ". ", link && h("a", { href: link, target: "_blank", rel: "noopener noreferrer" }, "Abrir no site")),
+    h("h1", {}, n.titulo || "(sem título)"),
+    h("div", { class: "corpo" }, n.paragrafos.map((p) => h("p", {}, p))));
+
+  // --- Selecionar um trecho e mandar para um campo
+  let trecho = "";
+  const barra = h("div", { class: "barra-trecho", role: "group", "aria-label": "Usar o trecho selecionado", hidden: true },
+    h("span", {}, "Usar em:"),
+    Object.entries(campos).map(([campo, x]) => h("button", { type: "button", class: "opcao",
+      // Sem isto, o toque no botão desfaz a seleção antes do clique.
+      onpointerdown: (e) => e.preventDefault(),
+      onclick: () => { x.incluir(trecho); getSelection().removeAllRanges(); barra.hidden = true; } },
+      { doenca_agravo: "Doença", localidade: "Local", data_evento: "Data", evento: "Evento" }[campo])));
+  aoSelecionar = () => {
+    const s = getSelection();
+    const dentro = s.rangeCount && !s.isCollapsed && recorte.contains(s.getRangeAt(0).commonAncestorContainer);
+    const texto = dentro ? s.toString().trim().replace(/^[\s,.;:]+|[\s,;:]+$/g, "") : "";
+    trecho = texto;
+    barra.hidden = !texto;
+  };
+
+  situacao();
+  aviso.textContent = situacao();
+  return [h("div", { class: "pilha" },
+    h("p", {}, h("a", { href: "#/anotar" }, "Voltar para a lista"), h("span", { class: "nota" }, ` Notícia ${n.numero} de ${n.total}. Selecione um trecho do texto para copiá-lo para um campo.`)),
+    h("div", { class: "detalhe" }, recorte, formulario)), barra];
+}
+
+let aoSelecionar = null; // só a tela de anotação usa
+document.addEventListener("selectionchange", () => aoSelecionar?.());
+
 // ---- Navegação --------------------------------------------------------------
 
 const TELAS = { "": ["noticias", telaNoticias, "Notícias"], noticia: ["noticias", telaNoticia, "Notícia"],
   analisar: ["analisar", telaAnalisar, "Analisar link"], avaliacao: ["avaliacao", telaAvaliacao, "Avaliação"],
-  comparacao: ["comparacao", telaComparacao, "Comparação"] };
+  comparacao: ["comparacao", telaComparacao, "Comparação"], anotar: ["anotar", telaAnotar, "Anotar"] };
 let vez = 0;
 
 async function navegar(evento) {
   const minha = ++vez;
+  aoSelecionar = null;
   let partes;
   try {
     partes = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);

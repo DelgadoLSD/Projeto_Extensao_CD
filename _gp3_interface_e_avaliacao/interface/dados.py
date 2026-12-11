@@ -19,11 +19,15 @@ from ..avaliacao import extracao, fundamentacao
 from ..avaliacao.avaliar import (NOTICIAS_PADRAO, RAIZ, avaliar_com_referencias, gravar_csv,
                                  rotulos_modelo, salvar)
 from ..avaliacao.comparar import Rodada, comparar, linhas_da_tabela
-from ..integracao import Analise, ErroDeFormato, Noticia, coleta, grupo1, grupo2, referencias
+from ..integracao import Analise, ErroDeFormato, Noticia, Referencia, coleta, grupo1, grupo2, referencias
+from ..integracao.leitura import ler_csv
 
 AVULSAS = "avulsas"  # "rodada" das notícias analisadas pela tela Analisar link
 ROTULOS_CAMPO = {"categorias": "Categorias", "doenca_agravo": "Doença ou agravo",
                  "localidade": "Local", "data_evento": "Data do evento", "evento": "Evento"}
+
+CAMPOS_EVENTO = ("doenca_agravo", "localidade", "data_evento", "evento")
+CAMPOS_ANOTADOS = ("classificacao", "categorias", *CAMPOS_EVENTO, "comentario")
 
 
 class NaoEncontrado(Exception):
@@ -44,7 +48,7 @@ class Dados:
         self._trava = threading.Lock()
         self._noticias = grupo1.carregar(config.noticias)
         self._por_id = {n.id: n for n in self._noticias}
-        self._refs = referencias.carregar(config.referencias) if config.referencias else None
+        self._refs_do_arquivo = referencias.carregar(config.referencias) if config.referencias else None
 
     # --- Rodadas -----------------------------------------------------------
 
@@ -179,13 +183,99 @@ class Dados:
         d = json.loads(arquivo.read_text(encoding="utf-8"))
         return grupo1.converter(d["noticia"]), grupo2.converter(d["analise"])
 
+    # --- Anotação do gabarito ----------------------------------------------
+
+    @property
+    def _arquivo_anotacoes(self) -> Path:
+        return self.cfg.pasta / "anotacoes.csv"
+
+    def _anotacoes(self) -> dict[str, dict[str, str]]:
+        """{id da notícia: linha do CSV}."""
+        if not self._arquivo_anotacoes.exists():
+            return {}
+        linhas = [{k: (v or "").strip() for k, v in x.items() if k} for x in ler_csv(self._arquivo_anotacoes)]
+        return {x["id_noticia"]: x for x in linhas if x.get("id_noticia")}
+
+    def _a_anotar(self) -> list[Noticia]:
+        # Ordem sorteada e sempre a mesma: quem anotar só as primeiras terá uma
+        # amostra, e não as mais recentes do portal.
+        return sorted((n for n in self._noticias if n.extraida and n.texto.strip()),
+                      key=lambda n: hashlib.sha1(n.id.encode()).hexdigest())
+
+    def anotacoes(self) -> dict:
+        feitas = self._anotacoes()
+        noticias = self._a_anotar()
+        return {
+            "itens": [{"id": n.id, "titulo": n.titulo, "dia": _dia(n),
+                       "classe": feitas.get(n.id, {}).get("classificacao") or None,
+                       "situacao": _situacao(feitas.get(n.id))} for n in noticias],
+            "sem_texto": len(self._noticias) - len(noticias),
+            "arquivo": str(self._arquivo_anotacoes),
+        }
+
+    def anotacao(self, id_: str) -> dict:
+        """A notícia e o que já foi anotado. Não traz a análise do modelo, para não influenciar."""
+        noticias = self._a_anotar()
+        i = next((i for i, n in enumerate(noticias) if n.id == id_), None)
+        if i is None:
+            raise NaoEncontrado("Essa notícia não está na lista de anotação.")
+        feitas = self._anotacoes()
+        n = noticias[i]
+        depois = noticias[i + 1:] + noticias[:i]
+        return {
+            "id": n.id, "titulo": n.titulo, "link": n.link, "fonte": n.fonte, "dia": _dia(n),
+            "paragrafos": [x.strip() for x in n.texto.split("\n") if x.strip()],
+            "numero": i + 1, "total": len(noticias),
+            "anotacao": {k: feitas.get(id_, {}).get(k, "") for k in CAMPOS_ANOTADOS},
+            "categorias": [[k, c.ROTULOS_CATEGORIA[k]] for k in c.CATEGORIAS],
+            "proxima": next((x.id for x in depois if _situacao(feitas.get(x.id)) != "completa"), None),
+        }
+
+    def anotar(self, id_: str, campos: dict[str, str]) -> dict:
+        """Guarda a anotação num CSV que o avaliar.py aceita em --referencias."""
+        n = self._por_id.get(id_)
+        if n is None:
+            raise NaoEncontrado("Essa notícia não está no arquivo de notícias.")
+        linha = {k: re.sub(r"\s+", " ", campos.get(k, "")).strip() for k in CAMPOS_ANOTADOS}
+        linha.update(id_noticia=n.id, link=n.link or "", titulo=n.titulo)
+        referencias.converter_linha_g3(linha, "anotação")  # recusa valor que o avaliador não leria
+        with self._trava:
+            todas = self._anotacoes()
+            todas[n.id] = linha
+            if not any(linha[k] for k in CAMPOS_ANOTADOS):
+                del todas[n.id]  # desmarcou tudo
+            referencias.gravar_csv_g3(self._arquivo_anotacoes, list(todas.values()))
+        return {"situacao": _situacao(linha)}
+
+    def arquivo_anotacoes(self) -> bytes:
+        if not self._arquivo_anotacoes.exists():
+            raise NaoEncontrado("Nenhuma notícia foi anotada ainda.")
+        return self._arquivo_anotacoes.read_bytes()
+
     # --- Avaliação ---------------------------------------------------------
+
+    def _gabarito(self) -> list[Referencia] | None:
+        """O arquivo de --referencias ou, sem ele, o que foi anotado na interface."""
+        if self.cfg.referencias:
+            return self._refs_do_arquivo
+        if not self._arquivo_anotacoes.exists():
+            return None
+        return [x for x in referencias.ler_csv_g3(self._arquivo_anotacoes) if x.classificacao] or None
+
+    def _refs_da_rodada(self, *rodadas: list[Analise]) -> list[Referencia] | None:
+        refs = self._gabarito()
+        if refs is None or self.cfg.referencias:
+            return refs
+        # Anotação de notícia que a rodada não tem não é erro: só fica fora.
+        comuns = set(self._por_id).intersection(*({a.id_noticia for a in r} for r in rodadas))
+        return [x for x in refs if x.id_noticia in comuns] or None
 
     def _avaliar(self, rodada: str) -> tuple[dict, dict]:
         analises = self._analises(rodada)
         metricas, planilhas = {"modelos": rotulos_modelo(analises)}, {}
-        if self._refs:
-            m, planilhas = avaliar_com_referencias(self._noticias, analises, self._refs)
+        refs = self._refs_da_rodada(analises)
+        if refs:
+            m, planilhas = avaliar_com_referencias(self._noticias, analises, refs)
             metricas.update(m)
         metricas["fundamentacao"], planilhas["fundamentacao"] = fundamentacao.avaliar(
             self._noticias, analises, self._julgamentos(rodada, analises))
@@ -196,7 +286,8 @@ class Dados:
         campos = m.get("extracao", {}).get("campos", {})
         return {
             "analisadas": len(self._analises(rodada)),
-            "tem_referencias": bool(self._refs),
+            "tem_referencias": "cobertura" in m,
+            "gabarito_da_interface": "cobertura" in m and not self.cfg.referencias,
             "classificacao": m.get("classificacao"),
             "fundamentacao": m["fundamentacao"],
             "extracao": [{"nome": rotulo,
@@ -228,7 +319,7 @@ class Dados:
         for id_ in (a, b):
             analises = self._analises(id_)
             rodadas.append(Rodada(id_, analises, self._julgamentos(id_, analises)))
-        r = comparar(self._noticias, rodadas, self._refs)
+        r = comparar(self._noticias, rodadas, self._refs_da_rodada(*(x.analises for x in rodadas)))
         da, db = ({x.id_noticia: x.classificacao for x in rd.analises} for rd in rodadas)
         comuns = [n for n in self._noticias if n.id in da and n.id in db]
         # As classes juntas, para a grade formar blocos; a posição é a mesma nas duas.
@@ -262,6 +353,16 @@ def _nome_da_rodada(stem: str, analises: list[Analise]) -> str:
         return f"{nome}, {stem}"
     _, mes, dia, h, m, s, n = quando.groups()
     return f"{nome}, {dia}/{mes} às {h}:{m}:{s}" + (f" ({n})" if n else "")
+
+
+def _situacao(linha: dict[str, str] | None) -> str:
+    """Se a anotação está "vazia", "incompleta" ou "completa"."""
+    if not linha or not any(linha.get(k) for k in CAMPOS_ANOTADOS):
+        return "vazia"
+    # Notícia não relevante não precisa dos dados do evento: basta a classe.
+    precisa = ("classificacao",) if linha.get("classificacao") == c.NAO_RELEVANTE else (
+        "classificacao", "categorias", *CAMPOS_EVENTO)
+    return "completa" if all(linha.get(k) for k in precisa) else "incompleta"
 
 
 def _rotulos(categorias) -> list[str]:
