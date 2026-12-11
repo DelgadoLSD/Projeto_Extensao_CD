@@ -160,6 +160,12 @@ def _por_categoria(gabarito, por_rodada) -> dict:
     }
 
 
+def por_categoria(noticias, por_rodada, refs) -> dict:
+    """O mesmo, para quem tem as análises de cada rodada ({nome: {id: análise}}) e não a comparação."""
+    comuns = set.intersection({n.id for n in noticias}, *(set(x) for x in por_rodada.values()))
+    return _por_categoria(_gabarito(noticias, comuns, refs), por_rodada)
+
+
 def _contra_a_base(gabarito, por_rodada) -> dict:
     """Notícias que cada rodada passou a acertar ou a errar em relação à primeira."""
     base, *outras = por_rodada

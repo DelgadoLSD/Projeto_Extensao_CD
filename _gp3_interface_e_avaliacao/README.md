@@ -20,7 +20,7 @@ Responder e corrigir são passos separados: dá para corrigir de novo sem rodar 
 | Parte | Situação |
 |---|---|
 | Q1. Classificação, Q2. extração, Q3. fundamentação, Q4. comparação | Código pronto |
-| Relatório automático (`relatorio.md`) | Falta |
+| Relatório automático (`relatorio.md`) | Pronto, menos as conclusões, que o grupo escreve |
 | Interface web | Pronta, em HTML (não em Streamlit) |
 | Resultados | Dependem do LLM do G2 e das referências do professor |
 
@@ -43,7 +43,10 @@ python -m _gp3_interface_e_avaliacao.avaliacao.avaliar --analises dados/gp3/anal
 # 3. comparar rodadas
 python -m _gp3_interface_e_avaliacao.avaliacao.comparar --analises <v1>.json <v2>.json --referencias <arquivo>
 
-# 4. abrir a interface
+# 4. escrever o relatório
+python -m _gp3_interface_e_avaliacao.avaliacao.relatorio --analises <rodada>.json --referencias <arquivo>
+
+# 5. abrir a interface
 python -m _gp3_interface_e_avaliacao.interface --referencias <arquivo>
 
 # testes
@@ -73,6 +76,7 @@ Tudo é salvo em `dados/gp3/` (fora do git), e nada sobrescreve uma execução a
 | `avaliacao/comparar.py` | Q4: qual modelo ou prompt é melhor? |
 | `avaliacao/texto.py` | Padroniza textos antes de comparar |
 | `avaliacao/avaliar.py` | Comando que roda Q1, Q2 e Q3 |
+| `avaliacao/relatorio.py` | Comando que escreve o relatório |
 | **Mostrar** | |
 | `interface/servidor.py` | O servidor web |
 | `interface/dados.py` | O que cada tela mostra |
@@ -227,3 +231,17 @@ Salva em `dados/gp3/comparacao/`: `comparacao.csv` (as métricas lado a lado), `
 - **Só entram as notícias analisadas por todas as rodadas.** Análise com erro do LLM entra e conta como erro.
 - **Cuidado com conjuntos pequenos:** com 12 notícias, cada acerto vale 8 pontos percentuais. Olhar a linha "passou a acertar / a errar" antes de dizer que um prompt é melhor.
 - **Justificativas julgadas:** a comparação só é justa se a quantidade e a escolha das notícias julgadas forem parecidas entre as rodadas.
+
+### Relatório
+
+Junta as quatro questões num documento, com exemplos de cada tipo de erro e as limitações:
+
+```
+python -m _gp3_interface_e_avaliacao.avaliacao.relatorio --analises <v1>.json <v2>.json --referencias <arquivo> --nomes v1 v2
+```
+
+Salva o `relatorio.md` e as planilhas em `dados/gp3/relatorio/`. A primeira rodada é avaliada em detalhe; as outras são opcionais e entram só na Q4.
+
+- **Julgamentos:** os das justificativas feitos na interface entram sozinhos. Se `--julgamentos` for usado, valem só as planilhas indicadas. Os dos eventos precisam de `--julgamentos-eventos`.
+- **Margem:** as proporções da Q1 trazem um intervalo de confiança de 95% (Wilson), para não tirar conclusões de poucas notícias.
+- **Conclusões:** ficam em branco, com sugestões do que discutir, porque dependem de ler os erros. Como cada execução cria uma pasta nova, o que o grupo escrever não se perde.
