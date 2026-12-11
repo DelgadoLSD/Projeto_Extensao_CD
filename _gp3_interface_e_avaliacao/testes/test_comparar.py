@@ -10,7 +10,7 @@ from .. import contrato as c
 from ..avaliacao import fundamentacao
 from ..avaliacao.avaliar import salvar as salvar_avaliacao
 from ..avaliacao.comparar import Rodada, aplicar_julgamentos, comparar, main, montar_rodadas, resumo
-from ..integracao import Analise, ErroDeFormato, Noticia, Referencia
+from ..integracao import Analise, ErroDeFormato, Noticia, Referencia, grupo1
 
 REL, NAO, INC = c.RELEVANTE, c.NAO_RELEVANTE, c.INCONCLUSIVA
 
@@ -108,7 +108,8 @@ class TestArquivos(unittest.TestCase):
 
     def test_linha_de_comando(self):
         noticias = self.pasta / "n.json"
-        noticias.write_text(json.dumps([{"id": i, "titulo": i, "texto": "t"} for i in "ab"]))
+        noticias.write_text(json.dumps([{**dict.fromkeys(grupo1.MAPA.values()), "id": i, "titulo": i, "texto": "t"}
+                                        for i in "ab"]))
         refs = self.pasta / "r.csv"
         refs.write_text(f"id_noticia,classificacao\na,{REL}\nb,{NAO}\n")
         with contextlib.redirect_stdout(io.StringIO()):

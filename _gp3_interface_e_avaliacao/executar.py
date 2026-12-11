@@ -20,7 +20,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .analisador import analisar_lote, obter_analisador
-from .integracao import grupo1, grupo2
+from .integracao import ErroDeFormato, grupo1, grupo2
 from .mock.analisador_mock import FALHAS_REALISTAS, SEM_FALHAS
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -41,7 +41,10 @@ def main(argv=None) -> None:
 
     falhas = FALHAS_REALISTAS if a.falhas == "realistas" else SEM_FALHAS
     analisador = obter_analisador(a.analisador, alvo=a.alvo, falhas=falhas, semente=a.semente)
-    noticias = grupo1.ler_brutas(a.entrada)
+    try:
+        noticias = grupo1.ler_brutas(a.entrada)
+    except (ErroDeFormato, OSError) as erro:
+        p.exit(1, f"erro: {erro}\n")
     analises = analisar_lote(noticias, analisador)
 
     a.saida.mkdir(parents=True, exist_ok=True)

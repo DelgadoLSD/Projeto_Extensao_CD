@@ -1,5 +1,6 @@
 """Testes da camada que isola o G3 dos formatos dos outros grupos."""
 
+import ast
 import json
 import tempfile
 import unittest
@@ -10,6 +11,7 @@ from .. import contrato as c
 from ..integracao import ErroDeFormato, grupo1, grupo2, referencias
 from ..integracao.leitura import ler_json
 
+FORMATO_G1 = Path(__file__).resolve().parents[2] / "_gp1_coleta/comum/noticia.py"
 ANALISE = {
     "id_noticia": "n1", "evento": "Surto", "evidencias": ["trecho"], "doenca_agravo": ["dengue"],
     "localidade": ["Viçosa"], "data_evento": None, "incertezas": [], "categorias": ["epizootia"],
@@ -30,7 +32,7 @@ class ComPasta(unittest.TestCase):
         return caminho
 
 
-class TestGrupo1(unittest.TestCase):
+class TestGrupo1(ComPasta):
     def test_campo_renomeado_so_muda_o_mapa(self):
         with patch.dict(grupo1.MAPA, {"id": "codigo", "texto": "conteudo.corpo"}):
             n = grupo1.converter({"codigo": 7, "conteudo": {"corpo": "abc"}})
@@ -43,6 +45,49 @@ class TestGrupo1(unittest.TestCase):
     def test_texto_nulo_e_falha_na_coleta(self):
         n = grupo1.converter({"id": "x", "texto": None, "status_extracao": "falha"})
         self.assertEqual((n.texto, n.extraida), ("", False))
+
+
+    def noticias(self, **extra):
+        boa = {"id": "x", "link": None, "titulo": "T", "texto": "abc", "fonte": None,
+               "data_publicacao": None, "status_extracao": "ok"}
+        return self.arquivo("n.json", json.dumps([boa, {**boa, "id": "y", **extra}]))
+
+    def test_campo_vazio_nao_e_problema(self):
+        self.assertEqual(len(grupo1.carregar(self.noticias(texto=None, titulo=None))), 2)
+
+    def test_avisa_se_um_campo_sumir(self):
+        for campo in grupo1.MAPA.values():
+            brutas = json.loads(self.noticias().read_text())
+            brutas[1]["novo_nome"] = brutas[1].pop(campo)
+            caminho = self.arquivo("n.json", json.dumps(brutas))
+            with self.subTest(campo=campo), self.assertRaises(ErroDeFormato) as erro:
+                grupo1.carregar(caminho)
+            for trecho in (repr(campo), "1 de 2", "novo_nome", "grupo1.py"):
+                self.assertIn(trecho, str(erro.exception))
+
+    def test_avisa_se_surgir_um_status(self):
+        with self.assertRaisesRegex(ErroDeFormato, "bloqueada"):
+            grupo1.carregar(self.noticias(status_extracao="bloqueada"))
+
+    def test_nome_antigo_continua_valendo(self):
+        with patch.dict(grupo1.MAPA, {"texto": "conteudo"}):
+            self.assertEqual(grupo1.carregar(self.noticias())[0].texto, "abc")
+
+    def test_codigo_do_g1_bate_com_o_mapa(self):
+        """Alarme de mudança: falha se o G1 renomear um campo ou mudar os status.
+
+        Nesse caso, falar com o G1 e atualizar MAPA ou STATUS em integracao/grupo1.py.
+        Se o arquivo do G1 mudou de lugar, atualizar FORMATO_G1 neste teste.
+        """
+        # Só lê o arquivo, sem importar: assim não depende das bibliotecas do G1.
+        valores = {}
+        for x in ast.parse(FORMATO_G1.read_text(encoding="utf-8")).body:
+            if isinstance(x, ast.Assign) and isinstance(x.targets[0], ast.Name) \
+                    and x.targets[0].id in ("CAMPOS", "STATUS"):
+                valores[x.targets[0].id] = set(ast.literal_eval(x.value))
+        usados = {externo.split(".")[0] for externo in grupo1.MAPA.values()}
+        self.assertEqual(usados - valores["CAMPOS"], set(), "campos que o G1 não manda mais")
+        self.assertEqual(valores["STATUS"], set(grupo1.STATUS))
 
 
 class TestGrupo2(unittest.TestCase):
