@@ -14,6 +14,7 @@ LEITORES):
 
 from __future__ import annotations
 
+import csv
 from pathlib import Path
 
 from .. import contrato as c
@@ -22,6 +23,7 @@ from .modelos import Referencia
 
 NENHUM = "NENHUM"
 CAMPOS_LISTA = ("categorias", "doenca_agravo", "localidade", "data_evento", "evento")
+COLUNAS_G3 = ("id_noticia", "link", "titulo", "classificacao", *CAMPOS_LISTA, "comentario")
 
 
 def ler_csv_g3(caminho: Path) -> list[Referencia]:
@@ -30,19 +32,33 @@ def ler_csv_g3(caminho: Path) -> list[Referencia]:
         linha = {(k or "").strip(): v.strip() for k, v in linha.items() if isinstance(v, str)}
         if not any(linha.values()):
             continue
-        onde = f"{caminho}, linha {n}"
-        if not linha.get("id_noticia") and not linha.get("link"):
-            raise ErroDeFormato(f"{onde}: falta id_noticia ou link")
-        campos = {k: _celula_lista(linha.get(k, "")) for k in CAMPOS_LISTA}
-        if campos["categorias"]:
-            campos["categorias"] = tuple(_valor(v, c.CATEGORIAS, onde) for v in campos["categorias"])
-        referencias.append(Referencia(
-            id_noticia=linha.get("id_noticia") or None,
-            link=linha.get("link") or None,
-            classificacao=_valor(linha.get("classificacao", ""), c.CLASSES, onde),
-            **campos,
-        ))
+        referencias.append(converter_linha_g3(linha, f"{caminho}, linha {n}"))
     return referencias
+
+
+def converter_linha_g3(linha: dict[str, str], onde: str) -> Referencia:
+    if not linha.get("id_noticia") and not linha.get("link"):
+        raise ErroDeFormato(f"{onde}: falta id_noticia ou link")
+    campos = {k: _celula_lista(linha.get(k, "")) for k in CAMPOS_LISTA}
+    if campos["categorias"]:
+        campos["categorias"] = tuple(_valor(v, c.CATEGORIAS, onde) for v in campos["categorias"])
+    return Referencia(
+        id_noticia=linha.get("id_noticia") or None,
+        link=linha.get("link") or None,
+        classificacao=_valor(linha.get("classificacao", ""), c.CLASSES, onde),
+        **campos,
+    )
+
+
+def gravar_csv_g3(caminho: Path, linhas: list[dict[str, str]]) -> None:
+    """Grava no formato que `ler_csv_g3` lê, com ";" para abrir direto no Excel."""
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    novo = caminho.with_suffix(".tmp")
+    with open(novo, "w", encoding="utf-8-sig", newline="") as f:
+        escritor = csv.DictWriter(f, COLUNAS_G3, delimiter=";", restval="", extrasaction="ignore")
+        escritor.writeheader()
+        escritor.writerows(linhas)
+    novo.replace(caminho)  # troca de uma vez: o arquivo nunca fica pela metade
 
 
 def ler_rotulagem_g2(caminho: Path) -> list[Referencia]:

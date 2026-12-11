@@ -26,7 +26,7 @@ Responder e corrigir são passos separados: dá para corrigir de novo sem rodar 
 
 > **Nenhuma nota vale ainda.** Todas vêm do mock, que serve só para desenvolver e testar. Além disso, o formato da análise foi tirado dos prompts e do README do G2 e **ainda não foi confirmado com eles** (ver [Pontos a confirmar](#pontos-a-confirmar-com-o-g2)).
 >
-> Para medir a Q2, é preciso um gabarito com doença, local e data, que hoje não existe. Se o do professor não trouxer esses campos, o G3 terá que anotar algumas notícias.
+> Para medir a Q2, é preciso um gabarito com doença, local e data, que hoje não existe. Se o do professor não trouxer esses campos, o G3 terá que anotar algumas notícias, na tela Anotar da interface.
 
 ## Como rodar
 
@@ -96,12 +96,18 @@ Abre em `http://localhost:8000`. Antes, é preciso gerar pelo menos uma rodada c
 | Notícias | Lista as notícias por classe e por dia. Começa pelas que precisam de revisão |
 | Detalhe | Mostra a análise ao lado do texto, com os trechos citados destacados. Quem revisa responde se o texto sustenta a justificativa |
 | Analisar link | Busca uma notícia e pede a análise. Se o site bloquear, dá para colar o texto |
-| Avaliação | Q1, Q2 e Q3 da rodada. Precisa de `--referencias` para as notas de classe e extração |
+| Avaliação | Q1, Q2 e Q3 da rodada. As notas de classe e extração precisam de gabarito: `--referencias` ou a tela Anotar |
 | Comparação | Q4, entre duas rodadas |
+| Anotar | Cria o gabarito: quem lê a notícia marca a classe e os dados do evento |
 
 - **Opções:** `--referencias` (gabarito), `--noticias` (arquivo do G1), `--analisador gp2 --alvo modulo:funcao` (quem analisa os links), `--porta`, `--sem-navegador`.
 - **No celular:** abrir com `--rede`, que mostra o endereço. O celular precisa estar na mesma rede. Não há senha: quem estiver na rede também consegue abrir, então só usar em rede de confiança.
 - **Julgamentos:** as respostas ficam em `dados/gp3/julgamentos/<rodada>.csv`, que o `avaliar.py` aceita em `--julgamentos`.
+- **Anotações:** ficam em `dados/gp3/anotacoes.csv`, no [formato do G3](#referências-gabarito). A tela de Avaliação as usa quando a interface é aberta sem `--referencias`; nos outros comandos, usar `--referencias dados/gp3/anotacoes.csv`.
+  - A tela não mostra a resposta do modelo, para não influenciar quem anota.
+  - A ordem é sorteada, igual em todos os computadores: quem anotar só as primeiras já tem uma amostra.
+  - Numa notícia não relevante basta a classe; os campos em branco ficam fora da conta.
+  - A pasta `dados/` não vai para o git: para juntar o trabalho de várias pessoas, é preciso combinar quem anota o quê e unir os arquivos.
 - **Analisar link** usa as bibliotecas do G1: `pip install -r _gp1_coleta/requirements.txt`. Sem elas, o resto funciona e o texto pode ser colado.
 - **Sem internet**, muda só a fonte das letras.
 
