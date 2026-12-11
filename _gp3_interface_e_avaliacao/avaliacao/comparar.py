@@ -63,6 +63,7 @@ METRICAS = (
     ("Extração: F1 categorias", "extracao.campos.categorias.f1", _pct, max),
     ("Extração: F1 data", "extracao.campos.data_evento.f1", _pct, max),
     ("Extração: eventos corretos", "extracao.campos.evento.taxa_correta", _pct, max),
+    ("Extração: eventos por julgar", "extracao.campos.evento.a_julgar", _numero, None),
     ("Evidências literais", "fundamentacao.evidencias.taxa_literal", _pct, max),
     ("Evidências não encontradas", "fundamentacao.evidencias.taxa_nao_encontrada", _pct, min),
     ("Análises sem evidência devida",

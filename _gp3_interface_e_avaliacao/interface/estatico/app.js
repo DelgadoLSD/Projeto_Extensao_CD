@@ -279,25 +279,31 @@ async function telaNoticia(rodada, id) {
 }
 
 function blocoJulgar(rodada, id, julgamento) {
-  let { valor } = julgamento;
+  const comentario = h("textarea", { id: "comentario", rows: 2, value: julgamento.comentario, onchange: () => r.salvar() });
+  const r = resposta(JULGAMENTOS, julgamento.valor, (valor) =>
+    pedir("julgamento", {}, { rodada, id, valor, comentario: comentario.value }));
+  return h("div", { class: "julgar" }, h("h2", { id: "pergunta" }, "O texto sustenta a justificativa?"),
+    h("div", { class: "opcoes", role: "group", "aria-labelledby": "pergunta" }, r.botoes),
+    h("div", { class: "campo" }, h("label", { for: "comentario" }, "Comentário (opcional)"), comentario), r.aviso);
+}
+
+/** Botões de resposta única que salvam no clique; clicar de novo desmarca. */
+function resposta(opcoes, valor, enviar) {
   const aviso = h("p", { class: "nota", role: "status" }, valor ? "Resposta salva." : "Ainda sem resposta.");
-  const comentario = h("textarea", { id: "comentario", rows: 2, value: julgamento.comentario, onchange: salvar });
-  const botoes = JULGAMENTOS.map(([v, nome]) => h("button", { type: "button", class: "opcao", "data-v": v,
+  const botoes = opcoes.map(([v, nome]) => h("button", { type: "button", class: "opcao", "data-v": v,
     onclick: () => { valor = valor === v ? "" : v; marcar(); salvar(); } }, nome));
   const marcar = () => botoes.forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === valor));
   let fila = Promise.resolve(); // um salvamento por vez, para o último clique valer
   function salvar() {
-    const corpo = { rodada, id, valor, comentario: comentario.value };
+    const enviado = valor;
     aviso.className = "nota";
     aviso.textContent = "Salvando…";
-    fila = fila.then(() => pedir("julgamento", {}, corpo)).then(
-      () => { aviso.textContent = corpo.valor ? "Resposta salva." : "Salvo, sem resposta."; },
+    fila = fila.then(() => enviar(enviado)).then(
+      () => { aviso.className = "nota"; aviso.textContent = enviado ? "Resposta salva." : "Salvo, sem resposta."; },
       (e) => { aviso.className = "erro"; aviso.textContent = "Não foi salvo. " + e.message; });
   }
   marcar();
-  return h("div", { class: "julgar" }, h("h2", { id: "pergunta" }, "O texto sustenta a justificativa?"),
-    h("div", { class: "opcoes", role: "group", "aria-labelledby": "pergunta" }, botoes),
-    h("div", { class: "campo" }, h("label", { for: "comentario" }, "Comentário (opcional)"), comentario), aviso);
+  return { botoes, aviso, salvar };
 }
 
 // ---- Analisar link ----------------------------------------------------------
@@ -401,8 +407,10 @@ async function telaAvaliacao() {
   partes.push(h("div", { class: "lado-a-lado" },
     a.tem_referencias && h("section", { class: "pilha" }, h("h2", {}, "Extraiu certo?"),
       tabela(["Campo", "Acerto"], a.extracao.map((x) => [x.nome, x.anotadas
-        ? (x.acerto == null ? `A julgar (${x.anotadas})` : `${pct(x.acerto)} de ${plural(x.anotadas, "notícia", "notícias")}`)
-        : h("span", { class: "nota" }, "Sem gabarito")]))),
+        ? [x.acerto != null && `${pct(x.acerto)} de ${plural(x.anotadas - x.a_julgar, "notícia", "notícias")}`,
+          x.a_julgar && `${x.a_julgar} por julgar`].filter(Boolean).join(", ")
+        : h("span", { class: "nota" }, "Sem gabarito")])),
+      a.eventos_para_julgar > 0 && h("p", {}, h("a", { href: "#/eventos/" + encodeURIComponent(base.atual.id) }, "Julgar os eventos"))),
     h("section", { class: "pilha" }, h("h2", {}, "Inventou algo?"),
       tabela(["O que foi conferido", "Resultado"], [
         [plural(ev.total, "trecho citado", "trechos citados"), !ev.total ? "–" : falta ? `${falta} não são cópia do texto` : "Todos na notícia"],
@@ -416,6 +424,38 @@ async function telaAvaliacao() {
 function trocas(itens) {
   return h("ul", { class: "trocas" }, itens.map((x) => h("li", {}, h("a", { class: "manchete", href: x.href }, x.titulo || "(sem título)"),
     h("dl", {}, x.linhas.map(([nome, c]) => [h("dt", {}, nome), h("dd", {}, classe(c))])))));
+}
+
+// ---- Julgar eventos ---------------------------------------------------------
+
+const EVENTO = [["correto", "Sim"], ["parcial", "Em parte"], ["incorreto", "Não"]];
+
+async function telaEventos(rodada) {
+  const { eventos, simulada } = await pedir("eventos", { rodada });
+  const voltar = h("p", {}, h("a", { href: "#/avaliacao" }, "Voltar para a avaliação"));
+  if (!eventos.length) return [voltar, cabeca("Nenhum evento para julgar", "Só entram as notícias em que o gabarito e o modelo descrevem um evento.")];
+  const valores = new Map(eventos.map((e) => [e.id, e.valor]));
+  const $titulo = h("h1", {});
+  const contar = () => { $titulo.textContent = `${[...valores.values()].filter(Boolean).length} de ${plural(eventos.length, "evento julgado", "eventos julgados")}`; };
+  contar();
+  return [
+    h("div", { class: "pilha" }, voltar, $titulo,
+      h("p", { class: "guia" }, "Compare as duas frases. Vale o sentido: palavras diferentes podem descrever o mesmo evento."),
+      simulada && h("p", { class: "nota" }, "Análise simulada: ainda não vale como resultado.")),
+    h("ul", { class: "eventos" }, eventos.map((e, i) => {
+      const r = resposta(EVENTO, e.valor, async (valor) => {
+        await pedir("evento", {}, { rodada, id: e.id, referencia: e.referencia, llm: e.llm, valor });
+        valores.set(e.id, valor);
+        contar();
+      });
+      return h("li", { class: "pilha" }, h("a", { class: "manchete", href: hrefNoticia(rodada, e.id) }, e.titulo || "(sem título)"),
+        h("dl", { class: "lado-a-lado" },
+          h("div", {}, h("dt", {}, "Gabarito"), e.referencia.split(" | ").map((x, k) => h("dd", {}, k > 0 && h("span", { class: "nota" }, "ou "), x))),
+          h("div", {}, h("dt", {}, "Modelo"), h("dd", {}, e.llm))),
+        h("div", { class: "responder" }, h("p", { class: "rotulo", id: "ev" + i }, "É o mesmo evento?"),
+          h("div", { class: "opcoes", role: "group", "aria-labelledby": "ev" + i }, r.botoes), r.aviso));
+    })),
+  ];
 }
 
 // ---- Comparação -------------------------------------------------------------
@@ -472,6 +512,12 @@ async function telaComparacao() {
       tabela(["Medida", "Primeira", "Segunda"], c.linhas.map((l) => [l.nome, ...l.valores.map((v, i) =>
         h("td", { class: "num" + (l.melhor[i] ? " melhor" : "") }, v))]), { numericas: [1, 2] }),
       h("p", { class: "nota" }, "Em destaque, o melhor valor de cada linha.")),
+    c.por_categoria.length > 0 && h("section", { class: "pilha" }, h("h2", {}, "Acerto por tipo de notícia"),
+      c.tem_categorias ? [h("p", { class: "guia" }, "Quantas classes cada rodada acertou, pela categoria do gabarito."),
+        tabela(["Tipo (notícias)", "Primeira", "Segunda"], c.por_categoria.map((l) => [`${l.nome} (${l.noticias})`, ...l.valores.map((v, i) =>
+          h("td", { class: "num" + (l.melhor[i] ? " melhor" : "") }, v))]), { numericas: [1, 2] }),
+        h("p", { class: "nota" }, "Com poucas notícias, uma só muda muito a porcentagem. Uma notícia pode ter mais de um tipo.")]
+        : h("p", {}, "O gabarito não traz as categorias das notícias.")),
     mudou.length > 0 && h("section", { class: "pilha" }, h("h2", {}, "Onde discordam"),
       trocas(mudou.map((p) => ({ titulo: p.titulo, href: hrefNoticia(b.id, p.id),
         linhas: [["Primeira", p.a], ["Segunda", p.b], ...(p.referencia ? [["Certo", p.referencia]] : [])] })))),
@@ -650,6 +696,7 @@ document.addEventListener("selectionchange", () => aoSelecionar?.());
 
 const TELAS = { "": ["noticias", telaNoticias, "Notícias"], noticia: ["noticias", telaNoticia, "Notícia"],
   analisar: ["analisar", telaAnalisar, "Analisar link"], avaliacao: ["avaliacao", telaAvaliacao, "Avaliação"],
+  eventos: ["avaliacao", telaEventos, "Julgar eventos"],
   comparacao: ["comparacao", telaComparacao, "Comparação"], anotar: ["anotar", telaAnotar, "Anotar"] };
 let vez = 0;
 

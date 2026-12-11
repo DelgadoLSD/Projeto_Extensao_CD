@@ -47,6 +47,7 @@ class Pedido(BaseHTTPRequestHandler):
             "/api/noticias": lambda: d.lista(q["rodada"]),
             "/api/noticia": lambda: d.noticia(q["rodada"], q["id"]),
             "/api/avaliacao": lambda: d.avaliacao(q["rodada"]),
+            "/api/eventos": lambda: d.eventos(q["rodada"]),
             "/api/anotacoes": lambda: d.anotacoes(),
             "/api/anotacao": lambda: d.anotacao(q["id"]),
             "/api/comparacao": lambda: d.comparacao(q["a"], q["b"]),
@@ -75,11 +76,16 @@ class Pedido(BaseHTTPRequestHandler):
             d.julgar(corpo["rodada"], corpo["id"], corpo.get("valor", ""), corpo.get("comentario", ""))
             return {"ok": True}
 
+        def julgar_evento():
+            d.julgar_evento(corpo["rodada"], corpo["id"], corpo["referencia"], corpo["llm"], corpo["valor"])
+            return {"ok": True}
+
         def analisar():
             return d.analisar(corpo.get("link", "").strip(), corpo.get("texto", ""),
                               corpo.get("titulo", ""))
 
         rotas = {"/api/julgamento": julgar, "/api/analisar": analisar,
+                 "/api/evento": julgar_evento,
                  "/api/anotacao": lambda: d.anotar(corpo["id"], corpo)}
         self._responder(rotas.get(urlsplit(self.path).path))
 

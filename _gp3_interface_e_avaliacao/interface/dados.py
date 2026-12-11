@@ -16,15 +16,20 @@ from pathlib import Path
 from .. import contrato as c
 from ..analisador import Analisador, analisar_lote
 from ..avaliacao import extracao, fundamentacao
-from ..avaliacao.avaliar import (NOTICIAS_PADRAO, RAIZ, avaliar_com_referencias, gravar_csv,
+from ..avaliacao.alinhamento import alinhar
+from ..avaliacao.avaliar import (NOTICIAS_PADRAO, RAIZ, _pct, avaliar_com_referencias, gravar_csv,
                                  rotulos_modelo, salvar)
 from ..avaliacao.comparar import Rodada, comparar, linhas_da_tabela
+from ..avaliacao.texto import limpar
 from ..integracao import Analise, ErroDeFormato, Noticia, Referencia, coleta, grupo1, grupo2, referencias
 from ..integracao.leitura import ler_csv
 
 AVULSAS = "avulsas"  # "rodada" das notícias analisadas pela tela Analisar link
 ROTULOS_CAMPO = {"categorias": "Categorias", "doenca_agravo": "Doença ou agravo",
                  "localidade": "Local", "data_evento": "Data do evento", "evento": "Evento"}
+
+ROTULOS_GRUPO = {**c.ROTULOS_CATEGORIA, "nenhuma": "Nenhuma categoria",
+                 "categoria não anotada": "Categoria não anotada"}
 
 CAMPOS_EVENTO = ("doenca_agravo", "localidade", "data_evento", "evento")
 CAMPOS_ANOTADOS = ("classificacao", "categorias", *CAMPOS_EVENTO, "comentario")
@@ -154,6 +159,61 @@ class Dados:
                        [{"id_noticia": k, **v} for k, v in todos.items()])
             novo.replace(arquivo)  # troca de uma vez: o arquivo nunca fica pela metade
 
+    # --- Julgamento dos eventos --------------------------------------------
+
+    def _arquivo_julgamentos_eventos(self, rodada: str) -> Path:
+        # Um por gabarito: o julgamento compara a resposta do modelo com ele.
+        gabarito = (self.cfg.referencias or self._arquivo_anotacoes).stem
+        return self.cfg.pasta / "julgamentos_eventos" / f"{rodada}__{gabarito}.csv"
+
+    def _eventos(self, analises: list[Analise], refs: list[Referencia] | None) -> dict[str, dict]:
+        """{id da notícia: linha da extracao.csv}, só dos eventos que precisam de uma pessoa."""
+        if not refs:
+            return {}
+        _, linhas = extracao.avaliar(alinhar(self._noticias, analises, refs).pares)
+        return {x["id_noticia"]: x for x in linhas
+                if x["campo"] == extracao.CAMPO_EVENTO and x["resultado"] == extracao.A_JULGAR}
+
+    def _julgamentos_eventos(self, rodada: str, eventos: dict[str, dict]) -> dict[str, dict]:
+        """Só os que valem para o gabarito e a resposta atuais."""
+        arquivo = self._arquivo_julgamentos_eventos(rodada)
+        if not arquivo.exists():
+            return {}
+        return {k: v for k, v in extracao.ler_julgamentos(arquivo).items()
+                if k in eventos and _mesmo_evento(v, eventos[k])}
+
+    def eventos(self, rodada: str) -> dict:
+        analises = self._analises(rodada)
+        eventos = self._eventos(analises, self._refs_da_rodada(analises))
+        julgados = self._julgamentos_eventos(rodada, eventos)
+        itens = [{"id": k, "titulo": x["titulo"], "referencia": x["referencia"], "llm": x["llm"],
+                  "valor": julgados.get(k, {}).get("julgamento", "")} for k, x in eventos.items()]
+        itens.sort(key=lambda x: bool(x["valor"]))  # primeiro os que faltam
+        return {"eventos": itens, "simulada": _simulada(analises)}
+
+    def julgar_evento(self, rodada: str, id_: str, referencia: str, llm: str, valor: str) -> None:
+        """Guarda a resposta num CSV que o avaliar.py aceita em --julgamentos-eventos."""
+        if valor and valor not in extracao.JULGAMENTOS:
+            raise ErroDeFormato(f"julgamento desconhecido: {valor!r}")
+        with self._trava:
+            analises = self._analises(rodada)
+            eventos = self._eventos(analises, self._refs_da_rodada(analises))
+            if id_ not in eventos:
+                raise NaoEncontrado("Não há evento para julgar nessa notícia.")
+            if not _mesmo_evento({"referencia": referencia, "llm": llm}, eventos[id_]):
+                raise ErroDeFormato("O evento mudou depois que a página abriu. Recarregue a página.")
+            todos = self._julgamentos_eventos(rodada, eventos)
+            todos[id_] = {"julgamento": valor, "comentario": todos.get(id_, {}).get("comentario", "")}
+            arquivo = self._arquivo_julgamentos_eventos(rodada)
+            arquivo.parent.mkdir(parents=True, exist_ok=True)
+            novo = arquivo.with_suffix(".tmp")
+            gravar_csv(novo, ("campo", "id_noticia", "titulo", "referencia", "llm", "julgamento", "comentario"),
+                       [{"campo": extracao.CAMPO_EVENTO, "id_noticia": k, "titulo": eventos[k]["titulo"],
+                         "referencia": eventos[k]["referencia"], "llm": eventos[k]["llm"],
+                         "julgamento": v["julgamento"], "comentario": v["comentario"]}
+                        for k, v in todos.items()])
+            novo.replace(arquivo)  # troca de uma vez: o arquivo nunca fica pela metade
+
     # --- Analisar link -----------------------------------------------------
 
     def analisar(self, link: str = "", texto: str = "", titulo: str = "") -> dict:
@@ -275,7 +335,9 @@ class Dados:
         metricas, planilhas = {"modelos": rotulos_modelo(analises)}, {}
         refs = self._refs_da_rodada(analises)
         if refs:
-            m, planilhas = avaliar_com_referencias(self._noticias, analises, refs)
+            eventos = self._eventos(analises, refs)
+            m, planilhas = avaliar_com_referencias(
+                self._noticias, analises, refs, self._julgamentos_eventos(rodada, eventos))
             metricas.update(m)
         metricas["fundamentacao"], planilhas["fundamentacao"] = fundamentacao.avaliar(
             self._noticias, analises, self._julgamentos(rodada, analises))
@@ -293,8 +355,12 @@ class Dados:
             "extracao": [{"nome": rotulo,
                           "acerto": (campos.get(k) or {}).get(
                               "taxa_correta" if k == extracao.CAMPO_EVENTO else "acuracia"),
-                          "anotadas": (campos.get(k) or {}).get("anotadas", 0)}
+                          "anotadas": (campos.get(k) or {}).get("anotadas", 0),
+                          "a_julgar": (campos.get(k) or {}).get("a_julgar", 0)}
                          for k, rotulo in ROTULOS_CAMPO.items()],
+            # Os que uma pessoa já julgou ou ainda tem de julgar
+            "eventos_para_julgar": sum(x["campo"] == extracao.CAMPO_EVENTO and x["resultado"] == extracao.A_JULGAR
+                                       for x in planilhas.get("extracao", [])),
             "erros": [{"id": e["id_noticia"], "titulo": e["titulo"], "referencia": e["referencia"],
                        "modelo": e["llm"] or None} for e in planilhas.get("erros", [])],
         }
@@ -315,11 +381,12 @@ class Dados:
     def comparacao(self, a: str, b: str) -> dict:
         if a == b:
             raise ErroDeFormato("Escolha duas rodadas diferentes.")
-        rodadas = []
-        for id_ in (a, b):
-            analises = self._analises(id_)
-            rodadas.append(Rodada(id_, analises, self._julgamentos(id_, analises)))
-        r = comparar(self._noticias, rodadas, self._refs_da_rodada(*(x.analises for x in rodadas)))
+        analises = {id_: self._analises(id_) for id_ in (a, b)}
+        refs = self._refs_da_rodada(*analises.values())
+        rodadas = [Rodada(id_, x, self._julgamentos(id_, x),
+                          self._julgamentos_eventos(id_, self._eventos(x, refs)))
+                   for id_, x in analises.items()]
+        r = comparar(self._noticias, rodadas, refs)
         da, db = ({x.id_noticia: x.classificacao for x in rd.analises} for rd in rodadas)
         comuns = [n for n in self._noticias if n.id in da and n.id in db]
         # As classes juntas, para a grade formar blocos; a posição é a mesma nas duas.
@@ -327,15 +394,17 @@ class Dados:
         comuns.sort(key=lambda n: ordem[da[n.id]])
         linhas = []
         for nome, valores, formato, melhor in linhas_da_tabela(r):
-            presentes = [v for v in valores if v is not None]
-            alvo = melhor(presentes) if melhor and len(set(presentes)) > 1 else None
-            linhas.append({"nome": nome, "valores": [formato(v).replace(".", ",") for v in valores],
-                           "melhor": [v is not None and v == alvo for v in valores]})
+            linhas.append({"nome": nome, **_celulas(valores, formato, melhor)})
+        por_categoria = [{"nome": ROTULOS_GRUPO.get(k, k), "noticias": x["noticias"],
+                          **_celulas(list(x["acuracia"].values()), _pct, max)}
+                         for k, x in r["por_categoria"].items()]
         gabarito = {x["id_noticia"]: x["referencia"] or None for x in r["diferencas"]}
         return {
             "pares": [{"id": n.id, "titulo": n.titulo, "a": da[n.id], "b": db[n.id],
                        "referencia": gabarito.get(n.id)} for n in comuns],
-            "linhas": linhas, "contra_a_base": r["contra_a_base"].get(b),
+            "linhas": linhas, "por_categoria": por_categoria,
+            "tem_categorias": bool(r["por_categoria"].keys() - {"categoria não anotada"}),
+            "contra_a_base": r["contra_a_base"].get(b),
             "fora": list(r["fora_da_comparacao"].values()),
         }
 
@@ -344,6 +413,18 @@ class Dados:
 
 def _simulada(analises: list[Analise]) -> bool:
     return any((a.modelo or "").startswith("mock") for a in analises)
+
+
+def _mesmo_evento(a: dict, b: dict) -> bool:
+    return all(limpar(a[k]) == limpar(b[k]) for k in ("referencia", "llm"))
+
+
+def _celulas(valores: list, formato, melhor) -> dict:
+    """Os valores de uma linha da tabela, já formatados, e quais são os melhores."""
+    presentes = [v for v in valores if v is not None]
+    alvo = melhor(presentes) if melhor and len(set(presentes)) > 1 else None
+    return {"valores": [formato(v).replace(".", ",") for v in valores],
+            "melhor": [v is not None and v == alvo for v in valores]}
 
 
 def _nome_da_rodada(stem: str, analises: list[Analise]) -> str:
