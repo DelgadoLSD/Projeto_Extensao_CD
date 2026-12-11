@@ -97,12 +97,13 @@ Abre em `http://localhost:8000`. Antes, é preciso gerar pelo menos uma rodada c
 | Detalhe | Mostra a análise ao lado do texto, com os trechos citados destacados. Quem revisa responde se o texto sustenta a justificativa |
 | Analisar link | Busca uma notícia e pede a análise. Se o site bloquear, dá para colar o texto |
 | Avaliação | Q1, Q2 e Q3 da rodada. As notas de classe e extração precisam de gabarito: `--referencias` ou a tela Anotar |
-| Comparação | Q4, entre duas rodadas |
+| Comparação | Q4, entre duas rodadas: métricas, acerto por tipo de notícia e onde discordam |
 | Anotar | Cria o gabarito: quem lê a notícia marca a classe e os dados do evento |
 
 - **Opções:** `--referencias` (gabarito), `--noticias` (arquivo do G1), `--analisador gp2 --alvo modulo:funcao` (quem analisa os links), `--porta`, `--sem-navegador`.
 - **No celular:** abrir com `--rede`, que mostra o endereço. O celular precisa estar na mesma rede. Não há senha: quem estiver na rede também consegue abrir, então só usar em rede de confiança.
 - **Julgamentos:** as respostas ficam em `dados/gp3/julgamentos/<rodada>.csv`, que o `avaliar.py` aceita em `--julgamentos`.
+- **Eventos:** o link "Julgar os eventos", na Avaliação, mostra lado a lado o evento do gabarito e o do modelo. As respostas ficam em `dados/gp3/julgamentos_eventos/<rodada>__<gabarito>.csv`, que o `avaliar.py` aceita em `--julgamentos-eventos`. Se o gabarito ou a resposta do modelo mudar, o julgamento antigo deixa de valer.
 - **Anotações:** ficam em `dados/gp3/anotacoes.csv`, no [formato do G3](#referências-gabarito). A tela de Avaliação as usa quando a interface é aberta sem `--referencias`; nos outros comandos, usar `--referencias dados/gp3/anotacoes.csv`.
   - A tela não mostra a resposta do modelo, para não influenciar quem anota.
   - A ordem é sorteada, igual em todos os computadores: quem anotar só as primeiras já tem uma amostra.
@@ -195,7 +196,7 @@ Compara cada campo com a referência, só nas notícias em que aquele campo foi 
 
 - **Acurácia:** em quantas notícias o campo inteiro está certo. **Precisão:** do que o LLM extraiu, quanto está certo. **Recall:** do que devia extrair, quanto ele achou.
 - Maiúsculas, acentos e pontuação não contam, e "Viçosa/MG" é igual a "Viçosa". Nomes diferentes da mesma doença ficam em `avaliacao/sinonimos.py`, que deve ser completado a partir dos erros que são só diferença de nome.
-- **Evento:** na `extracao.csv`, preencher a coluna `julgamento` das linhas `a_julgar` com `correto`, `parcial` ou `incorreto` e rodar de novo com `--julgamentos-eventos <planilha>` (e as mesmas referências).
+- **Evento:** na `extracao.csv`, preencher a coluna `julgamento` das linhas `a_julgar` com `correto`, `parcial` ou `incorreto` e rodar de novo com `--julgamentos-eventos <planilha>` (e as mesmas referências). Também dá para julgar na interface.
 
 **Ao anotar a referência:** escrever a data como está na notícia, sem converter "nesta segunda-feira" em dia do mês, porque o prompt do G2 pede a cópia. Se a notícia traz as duas formas, colocar ambas, separadas por `|`.
 

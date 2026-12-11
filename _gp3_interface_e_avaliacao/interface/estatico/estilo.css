@@ -149,6 +149,15 @@ th { font-weight: 600; }
 .grade .q { width: auto; height: auto; aspect-ratio: 1; opacity: .45; }
 .grade .q.mudou { opacity: 1; outline: 2px solid var(--tx); outline-offset: 1px; }
 
+/* Julgar eventos */
+.eventos > li { padding: 28px 0; border-top: 1px solid var(--ln); }
+.eventos .manchete { font-size: 21px; text-decoration: none; align-self: flex-start; }
+.eventos dl { gap: 16px 40px; }
+.eventos dl > div { padding: 14px 16px; background: var(--sup); }
+.eventos dt { color: var(--mu); font-size: 16px; }
+.eventos dd { margin: 0; overflow-wrap: anywhere; }
+.responder { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+
 /* Anotar */
 .grade .q.cheio { opacity: 1; }
 .grade .q.x { opacity: .7; border-color: var(--mu); }

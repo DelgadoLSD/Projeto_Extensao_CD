@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest import mock
 
 from .. import contrato as c
-from ..avaliacao import fundamentacao
+from ..avaliacao import extracao, fundamentacao
 from ..integracao import ErroDeFormato, coleta, referencias
 from ..integracao.coleta import ColetaFalhou
 from ..interface.dados import AVULSAS, Config, Dados, NaoEncontrado, _marcar
@@ -197,6 +197,82 @@ class TestAnotacao(Base):
         sem.comparacao("r1", "r3")
 
 
+class TestEventos(Base):
+    def setUp(self):
+        super().setUp()
+        self.gravar("analises/r1.json", [analise("a", c.RELEVANTE, evento="Sarna na escola"),
+                                         analise("b", c.NAO_RELEVANTE, evento="Inventado")])
+        self.anotar("Surto de sarna")
+        self.dados = self.criar(self.pasta / "ref.csv")
+
+    def anotar(self, evento):
+        (self.pasta / "ref.csv").write_text(
+            f"id_noticia,classificacao,categorias,evento\na,{c.RELEVANTE},desastre|epizootia,{evento}\n"
+            f"b,{c.NAO_RELEVANTE},NENHUM,NENHUM\n", encoding="utf-8")
+
+    def julgar(self, valor="correto", id_="a", referencia="Surto de sarna"):
+        self.dados.julgar_evento("r1", id_, referencia, "Sarna na escola", valor)
+
+    def evento(self):
+        r = self.dados.avaliacao("r1")
+        x = next(x for x in r["extracao"] if x["nome"] == "Evento")
+        return x["acerto"], x["a_julgar"], r["eventos_para_julgar"]
+
+    def test_so_pede_os_que_uma_pessoa_precisa_julgar(self):
+        # Em "b" o modelo inventou um evento: já é erro, sem precisar julgar.
+        self.assertEqual([(x["id"], x["referencia"], x["llm"], x["valor"]) for x in self.dados.eventos("r1")["eventos"]],
+                         [("a", "Surto de sarna", "Sarna na escola", "")])
+        self.assertEqual(self.criar().eventos("r1")["eventos"], [])  # sem gabarito
+
+    def test_entra_na_nota_e_desmarcar_tira(self):
+        self.assertEqual(self.evento(), (0, 1, 1))
+        self.julgar()
+        self.assertEqual(self.evento(), (0.5, 0, 1))
+        self.assertEqual(self.dados.eventos("r1")["eventos"][0]["valor"], "correto")
+        self.julgar("")
+        self.assertEqual(self.evento(), (0, 1, 1))
+
+    def test_entra_na_comparacao(self):
+        self.julgar()
+        linhas = {x["nome"]: x["valores"] for x in self.dados.comparacao("r1", "r2")["linhas"]}
+        self.assertEqual(linhas["Extração: eventos corretos"], ["50,0%", "50,0%"])
+
+    def test_o_avaliador_le(self):
+        self.julgar("parcial")
+        lidos = extracao.ler_julgamentos(self.pasta / "julgamentos_eventos/r1__ref.csv")
+        self.assertEqual(lidos["a"]["julgamento"], "parcial")
+
+    def test_nao_vale_se_o_gabarito_mudar(self):
+        self.julgar()
+        self.anotar("Outra coisa")
+        self.dados = self.criar(self.pasta / "ref.csv")
+        self.assertEqual(self.evento(), (0, 1, 1))
+        with self.assertRaises(ErroDeFormato):  # página aberta antes da mudança
+            self.julgar()
+
+    def test_outro_gabarito_nao_apaga_os_julgamentos(self):
+        self.julgar()
+        sem = self.criar()
+        sem.anotar("a", {"classificacao": c.RELEVANTE, "evento": "Caso de sarna"})
+        sem.julgar_evento("r1", "a", "Caso de sarna", "Sarna na escola", "incorreto")
+        self.assertEqual(self.evento(), (0.5, 0, 1))
+
+    def test_recusa(self):
+        with self.assertRaises(ErroDeFormato):
+            self.julgar("talvez")
+        with self.assertRaises(NaoEncontrado):
+            self.julgar(id_="b")
+
+    def test_acerto_por_categoria(self):
+        r = self.dados.comparacao("r1", "r2")
+        self.assertTrue(r["tem_categorias"])
+        self.assertEqual([(x["nome"], x["noticias"], x["valores"], x["melhor"]) for x in r["por_categoria"]], [
+            ("Epizootias", 1, ["100,0%", "0,0%"], [True, False]),
+            ("Desastres", 1, ["100,0%", "0,0%"], [True, False]),
+            ("Nenhuma categoria", 1, ["100,0%", "100,0%"], [False, False])])
+        self.assertEqual(self.criar().comparacao("r1", "r2")["por_categoria"], [])
+
+
 class TestMarcar(unittest.TestCase):
     def marcado(self, texto, *evidencias):
         _, ps, _ = _marcar(texto, evidencias)
@@ -235,7 +311,7 @@ class TestServidor(Base):
         for caminho in ("/", "/app.js", "/estilo.css", "/api/rodadas", "/api/noticias?rodada=r1",
                         "/api/noticia?rodada=r1&id=a", "/api/avaliacao?rodada=r1",
                         "/api/comparacao?a=r1&b=r2", "/api/planilhas?rodada=r1",
-                        "/api/anotacoes", "/api/anotacao?id=a"):
+                        "/api/anotacoes", "/api/anotacao?id=a", "/api/eventos?rodada=r1"):
             self.assertEqual(self.pedir("GET", caminho)[0], 200, caminho)
 
     def test_erros(self):
