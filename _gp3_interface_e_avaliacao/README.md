@@ -138,9 +138,12 @@ Interface e avaliação devem **sempre** ler os dados por `integracao/` e usar a
 | `integracao/grupo2.py` | análise do G2 -> `Analise` | JSON salvo pelo `executar.py` |
 | `integracao/referencias.py` | gabarito -> `Referencia` | CSV do G3, planilha de rotulagem do G2 e, no futuro, o arquivo do professor |
 
-Exemplo: se o G2 trocar `classificacao` por `resultado.classe`, basta mudar uma linha do `MAPA` em `grupo2.py` (`"classificacao": "resultado.classe"`). O mock e as rodadas antigas continuam funcionando. Se o formato mudar sem que o `MAPA` mude, a leitura para com uma mensagem dizendo qual arquivo ajustar (no caso do id) ou a avaliação mostra o problema em "com problema de formato" (nos outros campos do G2). **Cuidado:** um campo do G1 renomeado, como `texto`, fica vazio sem aviso.
+Exemplo: se o G2 trocar `classificacao` por `resultado.classe`, basta mudar uma linha do `MAPA` em `grupo2.py` (`"classificacao": "resultado.classe"`). O mock e as rodadas antigas continuam funcionando. Se o formato mudar sem que o `MAPA` mude, a leitura para com uma mensagem dizendo qual arquivo ajustar (no caso do id) ou a avaliação mostra o problema em "com problema de formato" (nos outros campos do G2). No G1, se sumir um campo ou surgir um `status_extracao` desconhecido, a leitura para e diz o que mudou.
 
-**Alarme de mudança.** O teste `test_prompts_do_gp2_batem_com_o_contrato` lê o bloco "FORMATO DA RESPOSTA" de cada `_gp2_analise_llm/prompts/*/sistema.txt`, traduz pelo `MAPA` e compara com o `contrato.py`. Se o G2 mudar o formato, o teste falha e mostra a diferença. Rodem os testes depois de cada `git merge` da `main`.
+**Alarmes de mudança.** Dois testes falham se outro grupo mudar o formato, e mostram a diferença. O GitHub roda todos os testes a cada PR e a cada merge na `main` (`.github/workflows/testes.yml`), então o alarme aparece no próprio PR.
+
+- **G1:** `test_codigo_do_g1_bate_com_o_mapa` compara o `MAPA` com os campos e status de `_gp1_coleta/comum/noticia.py`.
+- **G2:** o teste `test_prompts_do_gp2_batem_com_o_contrato` lê o bloco "FORMATO DA RESPOSTA" de cada `_gp2_analise_llm/prompts/*/sistema.txt`, traduz pelo `MAPA` e compara com o `contrato.py`.
 
 **Troca pelo módulo real.** Quando o G2 entregar o módulo, não é preciso mudar código do G3:
 

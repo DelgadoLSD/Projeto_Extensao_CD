@@ -375,7 +375,7 @@ def _q4(d: Dados) -> list[str]:
                 for n, x in r["contra_a_base"].items()]))
         if r["diferencas"]:
             partes += [f"#### Onde discordam ({len(r['diferencas'])})", _exemplos([_item([
-                _titulo(x), "; ".join(f"{_md(n)}: {CLASSES.get(k, "Sem resposta válida")}" for n, k in x["classes"].items())
+                _titulo(x), "; ".join(f"{_md(n)}: {CLASSES.get(k, 'Sem resposta válida')}" for n, k in x["classes"].items())
                 + (f". Certo: {CLASSES[x['referencia']]}" if x["referencia"] else "") + "."])
                 for x in r["diferencas"]], "comparacao/diferencas.csv")]
     else:

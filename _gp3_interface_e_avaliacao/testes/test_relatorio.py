@@ -9,7 +9,7 @@ from pathlib import Path
 from .. import contrato as c
 from ..avaliacao import relatorio
 from ..avaliacao.comparar import Rodada
-from ..integracao import Analise, Noticia, Referencia
+from ..integracao import Analise, Noticia, Referencia, grupo1
 
 REL, NAO, INC = c.RELEVANTE, c.NAO_RELEVANTE, c.INCONCLUSIVA
 NOTICIAS = [Noticia(i, f"https://x.com/{i}", f"Título {i}", "Surto de dengue em Viçosa.") for i in "abcd"]
@@ -112,7 +112,7 @@ class TestLinhaDeComando(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.pasta = Path(tmp.name)
-        self.gravar("n.json", [{"id": "a", "titulo": "T", "texto": "t"}])
+        self.gravar("n.json", [{**dict.fromkeys(grupo1.MAPA.values()), "id": "a", "titulo": "T", "texto": "t"}])
         self.gravar("v1.json", [{"id_noticia": "a", "classificacao": REL, "justificativa": "j"}])
 
     def gravar(self, nome, dado):
