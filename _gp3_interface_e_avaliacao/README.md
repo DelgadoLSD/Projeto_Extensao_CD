@@ -21,7 +21,7 @@ Responder e corrigir são passos separados: dá para corrigir de novo sem rodar 
 |---|---|
 | Q1. Classificação, Q2. extração, Q3. fundamentação, Q4. comparação | Código pronto |
 | Relatório automático (`relatorio.md`) | Falta |
-| Interface (Streamlit) | Falta |
+| Interface web | Pronta, em HTML (não em Streamlit) |
 | Resultados | Dependem do LLM do G2 e das referências do professor |
 
 > **Nenhuma nota vale ainda.** Todas vêm do mock, que serve só para desenvolver e testar. Além disso, o formato da análise foi tirado dos prompts e do README do G2 e **ainda não foi confirmado com eles** (ver [Pontos a confirmar](#pontos-a-confirmar-com-o-g2)).
@@ -42,6 +42,9 @@ python -m _gp3_interface_e_avaliacao.avaliacao.avaliar --analises dados/gp3/anal
 
 # 3. comparar rodadas
 python -m _gp3_interface_e_avaliacao.avaliacao.comparar --analises <v1>.json <v2>.json --referencias <arquivo>
+
+# 4. abrir a interface
+python -m _gp3_interface_e_avaliacao.interface --referencias <arquivo>
 
 # testes
 python -m unittest discover -s _gp3_interface_e_avaliacao/testes -t .
@@ -70,6 +73,33 @@ Tudo é salvo em `dados/gp3/` (fora do git), e nada sobrescreve uma execução a
 | `avaliacao/comparar.py` | Q4: qual modelo ou prompt é melhor? |
 | `avaliacao/texto.py` | Padroniza textos antes de comparar |
 | `avaliacao/avaliar.py` | Comando que roda Q1, Q2 e Q3 |
+| **Mostrar** | |
+| `interface/servidor.py` | O servidor web |
+| `interface/dados.py` | O que cada tela mostra |
+| `interface/estatico/` | As telas (HTML, CSS e JavaScript) |
+| `integracao/coleta.py` | Busca a notícia de um link, com o código do G1 |
+
+## Interface
+
+```
+python -m _gp3_interface_e_avaliacao.interface
+```
+
+Abre em `http://localhost:8000`. Antes, é preciso gerar pelo menos uma rodada com o `executar.py`.
+
+| Tela | O que faz |
+|---|---|
+| Notícias | Lista as notícias por classe e por dia. Começa pelas que precisam de revisão |
+| Detalhe | Mostra a análise ao lado do texto, com os trechos citados destacados. Quem revisa responde se o texto sustenta a justificativa |
+| Analisar link | Busca uma notícia e pede a análise. Se o site bloquear, dá para colar o texto |
+| Avaliação | Q1, Q2 e Q3 da rodada. Precisa de `--referencias` para as notas de classe e extração |
+| Comparação | Q4, entre duas rodadas |
+
+- **Opções:** `--referencias` (gabarito), `--noticias` (arquivo do G1), `--analisador gp2 --alvo modulo:funcao` (quem analisa os links), `--porta`, `--sem-navegador`.
+- **No celular:** abrir com `--rede`, que mostra o endereço. O celular precisa estar na mesma rede. Não há senha: quem estiver na rede também consegue abrir, então só usar em rede de confiança.
+- **Julgamentos:** as respostas ficam em `dados/gp3/julgamentos/<rodada>.csv`, que o `avaliar.py` aceita em `--julgamentos`.
+- **Analisar link** usa as bibliotecas do G1: `pip install -r _gp1_coleta/requirements.txt`. Sem elas, o resto funciona e o texto pode ser colado.
+- **Sem internet**, muda só a fonte das letras.
 
 ## Mock da análise do LLM
 

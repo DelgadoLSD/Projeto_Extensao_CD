@@ -55,3 +55,11 @@ def ler_brutas(caminho: Path) -> list[dict]:
 
 def carregar(caminho: Path) -> list[Noticia]:
     return [converter(n) for n in ler_brutas(caminho)]
+
+
+def montar_bruta(*, id_: str, texto: str, titulo: str = "", link: str | None = None,
+                 fonte: str | None = None, data_publicacao: str | None = None) -> dict:
+    """Notícia no formato do G1, para a que chega pela interface e não pela coleta."""
+    nossos = {"id": id_, "link": link, "titulo": titulo, "texto": texto, "fonte": fonte,
+              "data_publicacao": data_publicacao, "status": "ok"}
+    return {MAPA[k]: v for k, v in nossos.items()}
