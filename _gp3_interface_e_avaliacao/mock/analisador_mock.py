@@ -24,6 +24,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone, timedelta
 
 from .. import contrato as c
+from ..integracao import grupo1
 from . import regras
 
 FUSO_BRASILIA = timezone(timedelta(hours=-3))
@@ -54,15 +55,16 @@ class AnalisadorMock:
     # ------------------------------------------------------------------
     def analisar(self, noticia: dict) -> dict:
         inicio = time.perf_counter()
-        id_noticia = noticia.get("id")
+        noticia_g3 = grupo1.converter(noticia)
+        id_noticia = noticia_g3.id
         rng = random.Random(f"{self.semente}:{id_noticia}")
 
-        texto = noticia.get("texto") or ""
-        if noticia.get("status_extracao") == "falha" or not texto.strip():
+        texto = noticia_g3.texto
+        if not noticia_g3.extraida or not texto.strip():
             # Mesmo comportamento que o G2 definiu: não chama o modelo.
             analise = _sem_texto()
         else:
-            analise = _classificar(noticia.get("titulo") or "", texto)
+            analise = _classificar(noticia_g3.titulo, texto)
             self._injetar_falhas(analise, rng)
         falhas = analise.pop("_falhas", [])
 

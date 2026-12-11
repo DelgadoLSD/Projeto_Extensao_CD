@@ -1,43 +1,105 @@
-> **Ressalvas:** o código desta pasta usa, por enquanto, um **mock** (análise simulada, sem LLM) no lugar do módulo do Grupo 2, que ainda não existe. O formato da análise foi tirado dos prompts e do README do G2 e **ainda não foi confirmado com eles**: os nomes `id_noticia` e `metadados` e os subcampos dos metadados, a assinatura `analisar(noticia: dict) -> dict` e a categoria "outros", que depende do professor. Resultados do mock não medem nada do projeto; servem só para desenvolver e testar a interface e a avaliação.
-
 # Grupo 3 - Interface e avaliação
 
-Interface do protótipo, visualização dos resultados, comparação com as referências, métricas e análise de erros.
+O G3 responde a uma pergunta: **o LLM do G2 é bom em analisar notícias?** O código funciona como um corretor de prova:
 
-Segundo a proposta, as referências serão fornecidas pelo professor posteriormente; até lá, o grupo pode construir a infraestrutura e fazer testes funcionais. Métricas citadas: precisão, recall e F1 para a classificação, acurácia por campo para a extração, além da análise qualitativa das justificativas. Uma classificação correta não garante que a justificativa também esteja correta, então as duas devem ser avaliadas separadamente.
+1. As **notícias** do G1 são as questões.
+2. O **LLM** do G2 responde. Como ele ainda não existe, um **mock** (análise simulada por palavras-chave) responde no lugar.
+3. A **avaliação** corrige as respostas e dá as notas.
 
-Entregas: interface do protótipo; métricas e relatório de avaliação.
+```
+G1: notícias ──> executar.py ──> respostas.json ──┐
+                 (mock ou LLM)                    ├─> avaliar.py ──> notas e erros
+gabarito (feito por pessoas) ─────────────────────┘
+                                                     comparar.py ──> rodada A x rodada B
+```
+
+Responder e corrigir são passos separados: dá para corrigir de novo sem rodar o LLM outra vez. Cada execução do `executar.py` é uma **rodada**.
+
+## Situação
+
+| Parte | Situação |
+|---|---|
+| Q1. Classificação, Q2. extração, Q3. fundamentação, Q4. comparação | Código pronto |
+| Relatório automático (`relatorio.md`) | Falta |
+| Interface (Streamlit) | Falta |
+| Resultados | Dependem do LLM do G2 e das referências do professor |
+
+> **Nenhuma nota vale ainda.** Todas vêm do mock, que serve só para desenvolver e testar. Além disso, o formato da análise foi tirado dos prompts e do README do G2 e **ainda não foi confirmado com eles** (ver [Pontos a confirmar](#pontos-a-confirmar-com-o-g2)).
+>
+> Para medir a Q2, é preciso um gabarito com doença, local e data, que hoje não existe. Se o do professor não trouxer esses campos, o G3 terá que anotar algumas notícias.
+
+## Como rodar
+
+Na raiz do repositório (só biblioteca padrão, Python 3.10+):
+
+```
+# 1. gerar as respostas (mock, sobre a amostra do G1)
+python -m _gp3_interface_e_avaliacao.executar
+python -m _gp3_interface_e_avaliacao.executar --falhas realistas    # com erros simulados
+
+# 2. corrigir uma rodada
+python -m _gp3_interface_e_avaliacao.avaliacao.avaliar --analises dados/gp3/analises/<rodada>.json --referencias <arquivo>
+
+# 3. comparar rodadas
+python -m _gp3_interface_e_avaliacao.avaliacao.comparar --analises <v1>.json <v2>.json --referencias <arquivo>
+
+# testes
+python -m unittest discover -s _gp3_interface_e_avaliacao/testes -t .
+```
+
+Tudo é salvo em `dados/gp3/` (fora do git), e nada sobrescreve uma execução anterior.
+
+## Organização do código
+
+| Arquivo | Papel |
+|---|---|
+| **Gerar as respostas** | |
+| `contrato.py` | Campos, classes e categorias da análise |
+| `mock/` | O LLM simulado |
+| `analisador.py` | Troca o mock pelo LLM real |
+| `executar.py` | Comando que gera uma rodada |
+| **Traduzir o que vem dos outros grupos** | |
+| `integracao/modelos.py` | As classes `Noticia`, `Analise` e `Referencia`, usadas no resto do G3 |
+| `integracao/grupo1.py`, `grupo2.py`, `referencias.py` | Um tradutor por fornecedor |
+| `integracao/leitura.py` | Abre JSON, CSV e Excel |
+| **Corrigir** | |
+| `avaliacao/alinhamento.py` | Junta notícia, análise e referência, pelo id ou pelo link |
+| `avaliacao/classificacao.py` | Q1: o LLM acertou a classe? |
+| `avaliacao/extracao.py`, `sinonimos.py` | Q2: tirou as informações certas? |
+| `avaliacao/fundamentacao.py` | Q3: inventou alguma coisa? |
+| `avaliacao/comparar.py` | Q4: qual modelo ou prompt é melhor? |
+| `avaliacao/texto.py` | Padroniza textos antes de comparar |
+| `avaliacao/avaliar.py` | Comando que roda Q1, Q2 e Q3 |
 
 ## Mock da análise do LLM
 
 Enquanto o módulo do Grupo 2 não fica pronto, o G3 usa um analisador simulado próprio (mock), que devolve análises no formato que o G2 definiu nos prompts. Assim a interface e a avaliação andam em paralelo.
 
-### Como rodar
-
-Na raiz do repositório (só biblioteca padrão, Python 3.10+):
-
-```
-python -m _gp3_interface_e_avaliacao.executar                       # mock sobre a amostra do G1
-python -m _gp3_interface_e_avaliacao.executar --falhas realistas    # com erros simulados
-python -m unittest discover -s _gp3_interface_e_avaliacao/testes -t .
-```
-
-As análises vão para `dados/gp3/analises/<analisador>_<data>.json` (fora do git), exatamente como o analisador devolveu. Uma rodada nunca sobrescreve outra.
+As análises vão para `dados/gp3/analises/<analisador>_<data>.json`, exatamente como o analisador devolveu.
 
 ### Como o código se protege de mudanças do G2
 
-O formato do G2 ainda pode mudar (categoria "outros", campos novos, nomes). Por isso o código é dividido em camadas, e só uma delas conhece o formato:
+O formato do G2 ainda pode mudar (categoria "outros", campos novos, nomes). Por isso o código é dividido em camadas:
 
 | Arquivo | Papel | Quando mexer |
 |---|---|---|
-| `contrato.py` | Único lugar com os nomes dos campos, classes e categorias. `normalizar()` aceita pequenas variações (campo ausente, texto em vez de lista, maiúsculas) e registra os problemas em `_problemas`, em vez de quebrar. | Quando o G2 mudar o formato. |
+| `integracao/` | Camada entre o G3 e os outros grupos (ver abaixo). Um arquivo por fornecedor, o único que conhece o formato dele. | Quando um grupo renomear um campo ou mudar o formato do arquivo. |
+| `contrato.py` | Nomes dos campos, classes e categorias usados pelo G3. `normalizar()` aceita pequenas variações (campo ausente, texto em vez de lista, maiúsculas) e registra os problemas em `_problemas`, em vez de quebrar. | Quando surgir ou sumir um campo, classe ou categoria. |
 | `analisador.py` | Ponto de troca: `obter_analisador("mock")` ou `obter_analisador("gp2", alvo="modulo:funcao")`. Aceita do G2 uma função, uma classe com `analisar`, JSON em texto ou objeto pydantic. Um erro numa notícia não para o lote. | Só se o G2 entregar algo muito diferente de "recebe notícia, devolve dict". |
 | `mock/` | O analisador simulado. As regras de palavras-chave ficam em `mock/regras.py`, separadas da lógica. | Para ajustar o comportamento do mock. |
 | `executar.py` | Linha de comando: lê notícias do G1, roda o analisador e salva. | — |
 
-Interface e avaliação devem **sempre** ler as análises com `contrato.normalizar()` e usar as constantes de `contrato.py`, nunca nomes de campo escritos à mão.
+Interface e avaliação devem **sempre** ler os dados por `integracao/` e usar as classes `Noticia`, `Analise` e `Referencia`, nunca os dicionários dos outros grupos:
 
-**Alarme de mudança.** O teste `test_prompts_do_gp2_batem_com_o_contrato` lê o bloco "FORMATO DA RESPOSTA" de cada `_gp2_analise_llm/prompts/*/sistema.txt` e compara com o `contrato.py`. Se o G2 mudar o formato, o teste falha e mostra a diferença. Rodem os testes depois de cada `git merge` da `main`.
+| Arquivo | Converte | De onde vem |
+|---|---|---|
+| `integracao/grupo1.py` | notícia do G1 -> `Noticia` | JSON da coleta |
+| `integracao/grupo2.py` | análise do G2 -> `Analise` | JSON salvo pelo `executar.py` |
+| `integracao/referencias.py` | gabarito -> `Referencia` | CSV do G3, planilha de rotulagem do G2 e, no futuro, o arquivo do professor |
+
+Exemplo: se o G2 trocar `classificacao` por `resultado.classe`, basta mudar uma linha do `MAPA` em `grupo2.py` (`"classificacao": "resultado.classe"`). O mock e as rodadas antigas continuam funcionando. Se o formato mudar sem que o `MAPA` mude, a leitura para com uma mensagem dizendo qual arquivo ajustar (no caso do id) ou a avaliação mostra o problema em "com problema de formato" (nos outros campos do G2). **Cuidado:** um campo do G1 renomeado, como `texto`, fica vazio sem aviso.
+
+**Alarme de mudança.** O teste `test_prompts_do_gp2_batem_com_o_contrato` lê o bloco "FORMATO DA RESPOSTA" de cada `_gp2_analise_llm/prompts/*/sistema.txt`, traduz pelo `MAPA` e compara com o `contrato.py`. Se o G2 mudar o formato, o teste falha e mostra a diferença. Rodem os testes depois de cada `git merge` da `main`.
 
 **Troca pelo módulo real.** Quando o G2 entregar o módulo, não é preciso mudar código do G3:
 
@@ -63,3 +125,75 @@ python -m _gp3_interface_e_avaliacao.executar --analisador gp2 --alvo <modulo>:<
 - Os nomes `id_noticia` e `metadados` e os subcampos dos metadados vêm do README do G2 (seção 3), mas ainda não existem em código.
 - A assinatura da função: o G3 espera `analisar(noticia: dict) -> dict`.
 - A categoria "outros", se o professor confirmar: basta acrescentar em `CATEGORIAS` e `ROTULOS_CATEGORIA`.
+
+## Avaliação
+
+O `avaliar.py` só lê arquivos; não roda o LLM.
+
+Salva `metricas.json` e as planilhas `erros.csv`, `extracao.csv` e `fundamentacao.csv` (abrem no Excel) em `dados/gp3/avaliacao/`. Mede a classificação (Q1), a extração (Q2) e a fundamentação (Q3). Sem `--referencias`, mede só a fundamentação, que não precisa de gabarito.
+
+### Referências (gabarito)
+
+- **CSV do G3:** tem as colunas `id_noticia`, `link`, `classificacao`, `categorias`, `doenca_agravo`, `localidade`, `data_evento`, `evento`. Basta ter o id ou o link. Vários valores numa célula são separados por `|`; em `data_evento` e `evento`, são alternativas aceitas. Célula vazia é "não anotado" e fica fora da conta; `NENHUM` é "a notícia não traz a informação".
+- **Planilha de rotulagem do G2** (`.xlsx`): também é aceita, usando só as notícias em que B e C deram a mesma classe. Serve para testes, não substitui as referências do professor.
+
+### Classificação
+
+- **Precisão:** das que o LLM chamou de relevantes, quantas eram. **Recall:** das relevantes, quantas ele achou. **F1:** resume as duas. O recall das relevantes é o mais importante, porque perder um surto é pior que um alarme falso.
+- **Resposta inválida do LLM** conta como erro.
+- **Recall de triagem:** entre as notícias relevantes, quantas o LLM marcou como relevantes **ou** inconclusivas, isto é, quantas chegariam a uma pessoa.
+
+### Extração
+
+Compara cada campo com a referência, só nas notícias em que aquele campo foi anotado.
+
+| Campo | Como compara |
+|---|---|
+| `doenca_agravo`, `localidade`, `categorias` | valor a valor: o que o LLM acertou, o que faltou e o que sobrou |
+| `data_evento` | uma resposta só; "15/11" e "15 de novembro" são iguais, e "nesta segunda-feira" e "segunda" também |
+| `evento` | texto livre: se a referência e o LLM têm resposta, uma pessoa julga |
+
+- **Acurácia:** em quantas notícias o campo inteiro está certo. **Precisão:** do que o LLM extraiu, quanto está certo. **Recall:** do que devia extrair, quanto ele achou.
+- Maiúsculas, acentos e pontuação não contam, e "Viçosa/MG" é igual a "Viçosa". Nomes diferentes da mesma doença ficam em `avaliacao/sinonimos.py`, que deve ser completado a partir dos erros que são só diferença de nome.
+- **Evento:** na `extracao.csv`, preencher a coluna `julgamento` das linhas `a_julgar` com `correto`, `parcial` ou `incorreto` e rodar de novo com `--julgamentos-eventos <planilha>` (e as mesmas referências).
+
+**Ao anotar a referência:** escrever a data como está na notícia, sem converter "nesta segunda-feira" em dia do mês, porque o prompt do G2 pede a cópia. Se a notícia traz as duas formas, colocar ambas, separadas por `|`.
+
+### Fundamentação
+
+Feita sobre todas as análises da rodada, em três partes:
+
+1. **Evidências** (automática). Cada trecho é procurado na notícia, sem diferenciar maiúsculas, espaços e tipo de aspas:
+
+   | Situação | Significado |
+   |---|---|
+   | `literal` | cópia exata do texto, como o prompt pede |
+   | `no_titulo` | cópia exata, mas do título |
+   | `aproximada` | pelo menos 80% de semelhança com um trecho e os mesmos números: paráfrase ou cópia com erro |
+   | `nao_encontrada` | nada parecido: provável invenção |
+
+   Também são contadas as análises relevantes ou inconclusivas sem nenhuma evidência.
+2. **Doença, local e data** (automática). Lista os valores que não aparecem na notícia. É um alerta, não um erro certo: "Viçosa/MG" é acusado se o texto diz só "Viçosa".
+3. **Justificativa** (por uma pessoa). Abrir a `fundamentacao.csv`, ler o texto e preencher a coluna `julgamento`:
+   - `sustentada`: tudo o que a justificativa afirma está no texto;
+   - `parcial`: parte está no texto, e parte não está ou é exagerada;
+   - `nao_sustentada`: o principal não está no texto ou o contradiz.
+
+   Julgar se a justificativa é apoiada pelo texto, **não** se a classificação está certa. Dentro de cada classe as linhas já estão sorteadas: para julgar só uma amostra, pegar as primeiras de cada classe. Depois, rodar de novo com `--julgamentos <caminho da planilha preenchida>`. A planilha só vale para a rodada que a gerou.
+
+Uma evidência literal não garante que ela sustente a conclusão. Por isso as partes 1 e 3 são relatadas separadas.
+
+### Comparação entre rodadas
+
+Compara modelos ou prompts (Q4). A primeira rodada é a base:
+
+```
+python -m _gp3_interface_e_avaliacao.avaliacao.comparar --analises <v1>.json <v2>.json --referencias <arquivo> --nomes v1 v2
+```
+
+Salva em `dados/gp3/comparacao/`: `comparacao.csv` (as métricas lado a lado), `diferencas.csv` (notícias em que as rodadas deram classes diferentes) e `comparacao.json`. Para incluir os julgamentos manuais, usar `--julgamentos` e `--julgamentos-eventos` com as planilhas preenchidas; o programa descobre de qual rodada é cada uma.
+
+- **Mudar uma coisa por vez:** para comparar prompts, usar o mesmo modelo; para comparar modelos, o mesmo prompt.
+- **Só entram as notícias analisadas por todas as rodadas.** Análise com erro do LLM entra e conta como erro.
+- **Cuidado com conjuntos pequenos:** com 12 notícias, cada acerto vale 8 pontos percentuais. Olhar a linha "passou a acertar / a errar" antes de dizer que um prompt é melhor.
+- **Justificativas julgadas:** a comparação só é justa se a quantidade e a escolha das notícias julgadas forem parecidas entre as rodadas.

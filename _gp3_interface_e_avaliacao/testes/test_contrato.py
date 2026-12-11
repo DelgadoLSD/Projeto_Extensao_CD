@@ -2,13 +2,15 @@
 
 O teste `test_prompts_do_gp2_batem_com_o_contrato` é o alarme de mudança: se
 o G2 alterar campos, categorias ou classes nos prompts, ele falha e diz o que
-mudou. Nesse caso, atualizar `contrato.py` (e conversar com o G2).
+mudou. Nesse caso, conversar com o G2 e atualizar `integracao/grupo2.py` (nome
+trocado) ou `contrato.py` (campo ou valor novo).
 """
 
 import unittest
 from pathlib import Path
 
 from .. import contrato as c
+from ..integracao import grupo2
 
 PROMPTS = Path(__file__).resolve().parents[2] / "_gp2_analise_llm" / "prompts"
 
@@ -20,7 +22,7 @@ class TestPromptsDoGP2(unittest.TestCase):
             self.skipTest("prompts do G2 não encontrados")
         for arq in arquivos:
             with self.subTest(prompt=arq.parent.name):
-                self.assertEqual(c.comparar_com_prompt(arq), [])
+                self.assertEqual(grupo2.diferencas_do_prompt(arq), [])
 
 
 class TestNormalizar(unittest.TestCase):

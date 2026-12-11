@@ -23,6 +23,7 @@ import os
 from typing import Callable, Iterable, Protocol
 
 from . import contrato
+from .integracao import grupo1
 from .mock.analisador_mock import AnalisadorMock, Falhas, SEM_FALHAS
 
 
@@ -50,7 +51,7 @@ class AdaptadorGP2:
         if hasattr(resultado, "model_dump"):  # objeto pydantic
             resultado = resultado.model_dump()
         resultado = dict(resultado)
-        resultado.setdefault(contrato.CAMPO_ID, noticia.get("id"))
+        resultado.setdefault(contrato.CAMPO_ID, grupo1.id_da_noticia(noticia))
         return resultado
 
 
@@ -78,7 +79,7 @@ def analisar_lote(noticias: Iterable[dict], analisador: Analisador) -> list[dict
             saidas.append(analisador.analisar(noticia))
         except Exception as erro:  # noqa: BLE001 - registrar e seguir
             saidas.append({
-                contrato.CAMPO_ID: noticia.get("id"),
+                contrato.CAMPO_ID: grupo1.id_da_noticia(noticia),
                 contrato.CAMPO_METADADOS: {
                     "modelo": analisador.nome,
                     "erro_execucao": f"{type(erro).__name__}: {erro}",

@@ -1,10 +1,9 @@
 """Contrato da análise que o Grupo 2 entrega ao Grupo 3.
 
-Este é o ÚNICO lugar do código do G3 onde aparecem nomes de campos e valores
-permitidos da saída do LLM. Interface e avaliação importam daqui. Se o G2 mudar
-o formato, a mudança se faz neste arquivo (e o teste
-`testes/test_contrato.py` avisa quando os prompts do G2 deixarem de bater com
-ele).
+Aqui ficam os nomes de campos e valores que o G3 usa. Se o G2 só renomear
+algo, a mudança se faz na tradução (`integracao/grupo2.py`); este arquivo muda
+quando surgir ou sumir um campo, classe ou categoria. O teste
+`testes/test_contrato.py` avisa quando os prompts do G2 deixarem de bater.
 
 Fonte: bloco "FORMATO DA RESPOSTA" de
 `_gp2_analise_llm/prompts/*/sistema.txt` e a seção 3 do README do G2
@@ -111,7 +110,7 @@ def normalizar(analise: dict) -> dict:
                 valor = str(valor)
         saida[campo] = valor
 
-    classe = _padronizar(saida["classificacao"])
+    classe = padronizar(saida["classificacao"])
     if classe not in CLASSES:
         problemas.append(f"classificacao inválida: {saida['classificacao']!r}")
         classe = None
@@ -119,7 +118,7 @@ def normalizar(analise: dict) -> dict:
 
     categorias = []
     for c in saida["categorias"]:
-        cp = _padronizar(c)
+        cp = padronizar(c)
         if cp in CATEGORIAS:
             categorias.append(cp)
         else:
@@ -140,7 +139,7 @@ def validar(analise: dict) -> list[str]:
     return normalizar(analise)["_problemas"]
 
 
-def _padronizar(valor):
+def padronizar(valor):
     if not isinstance(valor, str):
         return valor
     return re.sub(r"[\s-]+", "_", valor.strip().lower())
@@ -173,9 +172,16 @@ def ler_formato_prompt(caminho_sistema: str | Path) -> dict:
     }
 
 
-def comparar_com_prompt(caminho_sistema: str | Path) -> list[str]:
-    """Diferenças entre este contrato e o formato de um prompt do G2."""
+def comparar_com_prompt(caminho_sistema: str | Path, nomes: dict | None = None,
+                        valores: dict | None = None) -> list[str]:
+    """Diferenças entre este contrato e o formato de um prompt do G2.
+
+    `nomes` e `valores` traduzem do G2 para o contrato (ver integracao/grupo2.py).
+    """
     formato = ler_formato_prompt(caminho_sistema)
+    formato["campos"] = [(nomes or {}).get(x, x) for x in formato["campos"]]
+    for chave in ("categorias", "classes"):
+        formato[chave] = [(valores or {}).get(x, x) for x in formato[chave]]
     difs = []
     if formato["campos"] != list(CAMPOS_LLM):
         difs.append(f"campos: prompt={formato['campos']} contrato={list(CAMPOS_LLM)}")
