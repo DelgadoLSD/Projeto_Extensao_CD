@@ -80,10 +80,10 @@ Duas exceções apareceram nos testes. A API da Uai ignora os parâmetros e func
 
 Entre parênteses, o número de notícias publicadas nas 24 horas anteriores ao teste.
 
-O robots.txt dos 53 sites destas listas foi conferido em 11/11/2026. Todos permitem o endereço do método escolhido e as páginas de notícia, e nenhum define intervalo mínimo entre acessos (crawl-delay).
+O robots.txt dos 52 sites destas listas foi conferido em 11/11/2026. Todos permitem o endereço do método escolhido e as páginas de notícia, e nenhum define intervalo mínimo entre acessos (crawl-delay).
 
 - **API do WordPress (27 sites ativos):** BHAZ (38), Tribuna de Minas (34), Correio de Minas (27), De Fato Online (24), Portal Divinews (22), G37 (20), Onda Poços (18), Clube Notícia (15), Jornal Além Parayba (15), Fato Real (14), Muzambinho.com (13), Gazeta do Triângulo (13), Diário do Rio Doce (13), O Folha de Minas (12), Jornal Líder Notícias (11), Vertentes das Gerais (11), Poçoscom (8), Rádio Santana (7), Lafaiete Agora (7), Pousonet (6), Terra do Mandu (6), Jornal da Cidade (4), JP Agora (2), Mantena Online (2), Gazeta Machadense (1), Portal Rádio Aranãs (1), O Olhar (1).
-- **RSS (16 sites ativos):** G1 Sul de Minas (11), G1 Zona da Mata (10), JC Notícias (10), Portal Gerais (10), G1 Triângulo Mineiro (9), Diário Tribuna (7), Barbacena Mais (6), G1 Vales de Minas (4), G1 Grande Minas (4), O Vigilante Online (4), Marcelo Lopes (4), Monte FM (4), Jornal da Savassi (3), Gazeta dos Vales (3), Itajubá Notícias (2), Jornal Agora de Além Paraíba (2).
+- **RSS (15 sites ativos):** G1 Sul de Minas (11), G1 Zona da Mata (10), Portal Gerais (10), G1 Triângulo Mineiro (9), Diário Tribuna (7), Barbacena Mais (6), G1 Vales de Minas (4), G1 Grande Minas (4), O Vigilante Online (4), Marcelo Lopes (4), Monte FM (4), Jornal da Savassi (3), Gazeta dos Vales (3), Itajubá Notícias (2), Jornal Agora de Além Paraíba (2).
 - **Sitemap de notícias (10 sites):** O Tempo (485), Estado de Minas (224), Uai (66), Patos Online (33), Aki.uai (25), Correio Sudoeste (19), Portal VDL (17), Diário de Uberlândia (8), Gazeta de Araçuaí (5), Jornal Leopoldinense (4).
 
 Ficaram de fora:
@@ -158,13 +158,30 @@ Sem `with_metadata=True`, título e data vêm vazios.
 ```
 _gp1_coleta/
 ├── README.md          este arquivo
+├── requirements.txt   bibliotecas do grupo
+├── comum/             código compartilhado: acesso aos sites, extração, formato de saída e gravação
 ├── rss/               Lucas
 ├── api_wordpress/     Hugo
 ├── sitemap/           Mari e Fernando
-└── comum/             parte compartilhada, depois desta etapa (extração, formato, filtro)
+└── amostras/          amostras de notícias coletadas, para os outros grupos
 ```
 
-Seguindo o mesmo esquema do Grupo 2: cada tarefa ganha uma branch criada a partir da `gp1`, com o prefixo `gp1-` (`gp1-rss`, `gp1-api-wordpress`, `gp1-sitemap`), e volta para a `gp1` por pull request revisado por outro integrante. Quando houver uma versão estável, a `gp1` vai para a `main` por pull request.
+Todo o Grupo 1 trabalha na branch `gp1`, sem branches separadas por tarefa. No dia a dia:
+
+```
+git fetch
+git checkout gp1
+git pull
+(trabalhar e testar)
+git add <arquivos>
+git commit -m "mensagem"
+git pull
+git push
+```
+
+- Cada um mexe só na pasta do seu método. Mudanças na `comum/` devem ser avisadas ao grupo antes, porque afetam os outros métodos.
+- O `git pull` antes do `git push` traz o que os colegas enviaram nesse meio-tempo. Se o push for recusado, basta dar `git pull` e tentar de novo.
+- Quando algo estiver funcionando e testado, abrir um pull request da `gp1` para a `main`. A `main` só recebe código que funciona.
 
 ### Lucas: RSS (piloto: G1 Zona da Mata)
 
@@ -200,7 +217,7 @@ Para expandir:
 - Os outros feeds regionais do G1 seguem o mesmo padrão: `/rss/g1/mg/sul-de-minas/`, `/rss/g1/mg/triangulo-mineiro/`, `/rss/g1/mg/vales-mg/` e `/rss/g1/mg/grande-minas/`.
 - Nos outros sites, verificar quantas horas o feed cobre (a diferença entre a notícia mais nova e a mais antiga). O do Portal Gerais, por exemplo, cobre só umas 8 horas.
 - Muitos feeds trazem o texto completo no próprio item (campo `content`). Nesses, não é preciso visitar a página.
-- Alguns feeds têm datas inconsistentes (o da JC Notícias mistura notícias muito antigas). Usem o link, e não a data, para saber se uma notícia já foi coletada.
+- Alguns feeds têm datas inconsistentes. Usem o link, e não a data, para saber se uma notícia já foi coletada.
 - Conferir o robots.txt de cada site novo.
 
 ### Hugo: API do WordPress (piloto: Tribuna de Minas)
@@ -354,7 +371,7 @@ Guardar a seção ou categoria de cada notícia no campo `secao`. No RSS do G1 n
 
 ## Depois desta etapa
 
-- Juntar o que for comum aos três métodos na pasta `comum/`: a extração, a montagem do formato de saída e o registro das notícias já coletadas. Esse registro é essencial, porque a cada coleta boa parte dos links já veio na anterior (o feed do G1 guarda uma semana). Sem ele, o Grupo 2 analisaria a mesma notícia várias vezes. Basta guardar os `id` já vistos, num arquivo ou num SQLite.
+- Usar a pasta `comum/` nos três métodos. Ela já tem a extração, a montagem do formato de saída e o registro das notícias já coletadas, e o RSS e o sitemap já a usam. Esse registro é essencial, porque a cada coleta boa parte dos links já veio na anterior (o feed do G1 guarda uma semana). Sem ele, o Grupo 2 analisaria a mesma notícia várias vezes.
 - Decidir quem roda a coleta de 4 em 4 horas. As opções:
   - um computador sempre ligado, com o script em loop ou no Agendador de Tarefas do Windows;
   - o GitHub Actions, que roda scripts agendados na nuvem e tem cota gratuita para repositório privado. Nesse caso, é preciso definir onde os JSONs ficam guardados.
