@@ -13,8 +13,8 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 from urllib.parse import urlsplit
 
-from _gp1_coleta.codigo_em_comum.acesso import baixar
-from _gp1_coleta.codigo_em_comum.noticia import FUSO_BRASILIA
+from _gp1_coleta.comum.acesso import baixar
+from _gp1_coleta.comum.noticia import FUSO_BRASILIA
 
 NS = {
     "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
@@ -50,7 +50,7 @@ def eh_noticia(link, titulo):
 
 
 def _baixar_xml(url):
-    """Baixa o XML respeitando o robots.txt e o intervalo entre acessos (ver codigo_em_comum/acesso.py).
+    """Baixa o XML respeitando o robots.txt e o intervalo entre acessos (ver comum/acesso.py).
 
     Levanta AcessoBloqueado se o robots.txt não permitir.
     """

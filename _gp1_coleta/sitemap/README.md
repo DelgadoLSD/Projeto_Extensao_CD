@@ -1,6 +1,6 @@
 # Coleta por sitemap de notícias
 
-Responsáveis: Mari e Fernando. Mudanças nesta pasta devem ser combinadas com eles. O código usado por todos os métodos (acesso aos sites, extração do texto, formato de saída e gravação) fica em [`../codigo_em_comum/`](../codigo_em_comum/).
+Responsáveis: Mari e Fernando. Mudanças nesta pasta devem ser combinadas com eles. O código usado por todos os métodos (acesso aos sites, extração do texto, formato de saída e gravação) fica em [`../comum/`](../comum/).
 
 ## Como rodar
 

@@ -7,7 +7,7 @@ import requests
 import trafilatura
 from bs4 import BeautifulSoup
 
-from _gp1_coleta.codigo_em_comum.acesso import AcessoBloqueado, baixar
+from _gp1_coleta.comum.acesso import AcessoBloqueado, baixar
 
 TEXTO_MINIMO = 300  # caracteres; abaixo disso o texto é suspeito. Ajustar olhando os dados.
 

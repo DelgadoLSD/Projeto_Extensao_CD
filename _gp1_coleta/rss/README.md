@@ -1,6 +1,6 @@
 # Método RSS
 
-Responsável: Lucas. Mudanças nesta pasta devem ser combinadas com ele. O código usado por todos os métodos fica em [`../codigo_em_comum/`](../codigo_em_comum/).
+Responsável: Lucas. Mudanças nesta pasta devem ser combinadas com ele. O código usado por todos os métodos fica em [`../comum/`](../comum/).
 
 Coleta as notícias de sites que publicam feed RSS. O site piloto é o G1 Zona da Mata. A lista dos sites do método e o motivo das escolhas estão no README do grupo.
 
@@ -54,8 +54,15 @@ Acrescentar um item na lista `FONTES`, no arquivo `fontes.py`. O comentário no 
 
 Teste inicial, em 25/11/2026: a primeira coleta completa do G1 Zona da Mata encontrou 99 notícias. Delas, 98 ficaram com status "ok" e 1 "parcial" (a matéria republicada). Processar 93 notícias levou cerca de 1,5 minuto. Uma rodada logo em seguida encontrou 0 notícias novas. Esse teste foi feito antes do filtro de conteúdo publicitário, que tira 4 dessas 99.
 
-Rodadas com algumas horas de intervalo (entrega da etapa):
+Rodadas de coleta do G1 Zona da Mata (entrega da etapa):
 
-| Data e hora | Fonte | No feed | Novas | ok | parcial | falha | Observações |
-|---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| Data e hora | Novas | ok | parcial | falha | Publicadas entre | Observações |
+|---|---|---|---|---|---|---|
+| 25/11/2026, 3h18 | 95 | 94 | 1 | 0 | 13/11 e 25/11 | primeira rodada: pegou o feed inteiro; a "parcial" é a matéria republicada |
+| 25/11/2026, 14h47 | 4 | 4 | 0 | 0 | 25/11 | cerca de 11 h depois da anterior |
+| 26/11/2026, 12h28 | 8 | 8 | 0 | 0 | 25/11 e 26/11 | cerca de 22 h depois da anterior |
+| 14/12/2026, 13h31 | 95 | 95 | 0 | 0 | 03/12 e 14/12 | 18 dias depois da anterior: houve lacuna (ver abaixo) |
+
+Nenhuma rodada repetiu notícias de rodadas anteriores, e nenhuma teve falha de extração.
+
+**Lacuna na última rodada.** O feed guarda só as últimas ~100 notícias, o que no G1 Zona da Mata dá cerca de 11 dias. Como a rodada de 14/12 aconteceu 18 dias depois da anterior, a notícia mais antiga que ela encontrou era de 03/12. As notícias publicadas entre 26/11 e 03/12 (cerca de uma semana, umas 60 notícias) já tinham saído do feed e não foram coletadas. Isso mostra que a coleta precisa rodar com regularidade: com o intervalo previsto de 4 horas, a folga do feed é grande, mas um período longo sem coletar faz perder notícias.
