@@ -38,8 +38,16 @@ Exemplo completo de uso: [`../rss/coletar.py`](../rss/coletar.py).
 - `montar_noticia(...)`: monta o dict da notícia com os 11 campos do formato combinado, sempre na mesma ordem. Gera o `id` e converte as datas para texto ISO 8601 no horário de Brasília.
 - `gerar_id(link)`, `agora()`, `FUSO_BRASILIA` e `CAMPOS`.
 
-**`armazenamento.py`**: arquivos em `dados/<método>/`.
+**`armazenamento.py`**: arquivos em `dados/`, uma pasta por fonte:
+
+```
+dados/<método>/<fonte>/
+├── AAAA-MM-DD_HHMMSS.json    as notícias novas de uma rodada
+└── vistos_<fonte>.json       ids das notícias dessa fonte já coletadas
+```
 
 - `salvar_coleta(noticias, metodo, fonte, quando)`: salva a rodada em JSON. Nunca sobrescreve um arquivo existente.
 - `carregar_vistos(metodo, fonte)` e `salvar_vistos(metodo, fonte, ids)`: registro das notícias já coletadas, para não coletar a mesma notícia duas vezes.
+- O registro precisa manter o prefixo `vistos_`: o Grupo 3 lê as pastas de dados e ignora os arquivos que começam com ele.
+- Arquivos no formato antigo (até 14/12/2026, tudo solto em `dados/<método>/`) são movidos sozinhos para a pasta da fonte na primeira rodada dela.
 - Para gravar em outra pasta (por exemplo, em testes), definir a variável de ambiente `GP1_DADOS` com o caminho.

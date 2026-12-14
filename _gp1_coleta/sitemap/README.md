@@ -21,4 +21,4 @@ O primeiro comando é um teste rápido: lê o sitemap do Estado de Minas e mostr
 | `sitemap.py` | `ler_sitemap()`: lê um sitemap de notícias e devolve link, título, data e seção de cada notícia |
 | `coletar.py` | a rodada de coleta completa |
 
-A saída fica em `dados/sitemap/`, no formato combinado do grupo.
+A saída fica em `dados/sitemap/<fonte>/`, uma pasta por site, no formato combinado do grupo.
