@@ -1,0 +1,921 @@
+[
+  {
+    "id_noticia": "193c26a979f908886faaa970a18b7b3911f47319",
+    "evento": "Reajuste da tarifa de ônibus urbano em Cataguases",
+    "evidencias": [
+      "Com novos horários e itinerários previstos para começar nesta segunda-feira, 14 de dezembro, Cataguases tem outra decisão de forte impacto a tomar sobre o transporte coletivo urbano: rever o preço da passagem.",
+      "A tarifa está em R$ 4,10 desde 1º de outubro de 2025.",
+      "O diesel S10 custou, em média, R$ 7,11 por litro no país entre 6 e 12 de dezembro, segundo a Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cataguases"
+    ],
+    "data_evento": "nesta segunda-feira, 14 de dezembro",
+    "incertezas": [
+      "Data do início do reajuste não informada",
+      "Valor efetivamente pago pelas empresas pelo óleo não informado",
+      "Total efetivamente pago às empresas e parcela destinada às viagens de domingo não divulgado"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um reajuste da tarifa de ônibus em Cataguases, mas não há evento de saúde ou risco coletivo para pessoas. O tema é financeiro e operacional do transporte público, fora do escopo de vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:45:59-03:00",
+      "tempo_inferencia_s": 65.13,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5444,
+      "tokens_saida": 366
+    }
+  },
+  {
+    "id_noticia": "1e8e03b83d45654ed39383e2766f87514eff56d9",
+    "evento": "Pagamento do abono salarial 2027 para trabalhadores com remuneração média mensal de até R$ 2.874,00",
+    "evidencias": [
+      "O calendário de pagamento do abono social 2027, referente ao ano-base 2025, começará no dia 15 de fevereiro",
+      "Serão contemplados cerca de 25,4 milhões de trabalhadores que receberam remuneração média mensal de até R$ 2.874,00, em 2025 e trabalharam pelo menos 30 dias, consecutivos ou não",
+      "O benefício de até um salário mínimo é calculado proporcionalmente ao número de meses trabalhados no ano-base"
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": "dia 15 de fevereiro",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve o calendário de pagamento do abono salarial 2027, mas não relata um evento com risco coletivo para saúde ou serviços públicos em Minas Gerais. É uma informação sobre benefício fiscal e pagamento, sem relação com saúde ou eventos que afetem a população em Minas Gerais.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:47:04-03:00",
+      "tempo_inferencia_s": 25.89,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5088,
+      "tokens_saida": 327
+    }
+  },
+  {
+    "id_noticia": "5565dd66aca9c1826d2569257f5c952b9f0f7ad3",
+    "evento": "Homem é esfaqueado em Dona Euzébia e suspeito é preso pela PM",
+    "evidencias": [
+      "Um homem de 54 anos foi esfaqueado na madrugada deste domingo, 13 de dezembro, no bairro Bela Vista, em Dona Euzébia",
+      "A ocorrência foi registrada às 2h09 na Rua Maria Tereza Ribeiro",
+      "Segundo a 146ª Companhia da Polícia Militar, um suspeito de 29 anos foi localizado e confessou o ataque"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Dona Euzébia"
+    ],
+    "data_evento": "13 de dezembro",
+    "incertezas": [
+      "Causa do ataque não confirmada: suspeita de envolvimento em mensagem sexual",
+      "Faca utilizada no ataque não encontrada",
+      "Suspeito tem condenação por roubo e estava em livramento condicional"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um ataque violento com prisão de suspeito, mas violência e crimes estão fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:47:30-03:00",
+      "tempo_inferencia_s": 24.75,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4980,
+      "tokens_saida": 307
+    }
+  },
+  {
+    "id_noticia": "faa04bc345fbb55a4695465efc7e1c4121cb048c",
+    "evento": "Colisão envolvendo quatro veículos no bairro Bom Pastor, em Cataguases, com motociclista ferido",
+    "evidencias": [
+      "Um motociclista ficou ferido em uma colisão que envolveu quatro veículos na manhã deste domingo, 13 de dezembro, no bairro Bom Pastor, em Cataguases",
+      "O acidente ocorreu por volta das 9h20, no cruzamento da Avenida Veríssimo Mendonça com a Rua Irmã Judite",
+      "O motociclista, de 30 anos, apresentava ferimentos aparentemente graves, com suspeita de fraturas nos braços e nas pernas"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cataguases"
+    ],
+    "data_evento": "na manhã deste domingo, 13 de dezembro",
+    "incertezas": [
+      "Localização exata do cruzamento não informada",
+      "Causa da colisão não informada",
+      "Situação dos veículos após a colisão não informada"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um acidente de trânsito com ferido, mas não há relação com saúde pública coletiva ou eventos em Minas Gerais que sejam relevantes para vigilância. Eventos de violência e acidentes de trânsito não são relevantes para vigilância em saúde pública, conforme o escopo definido.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:47:55-03:00",
+      "tempo_inferencia_s": 28.31,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5100,
+      "tokens_saida": 361
+    }
+  },
+  {
+    "id_noticia": "0de29a557b783ec0ce98ebc3ae8a8cf09e1aa071",
+    "evento": "Suspensão temporária das visitas íntimas no Presídio de Ubá devido a denúncias de possíveis irregularidades",
+    "evidencias": [
+      "A direção do Presídio de Ubá informou a suspensão temporária das visitas íntimas na unidade prisional após a circulação de uma publicação nas redes sociais com denúncias de possíveis irregularidades durante os encontros",
+      "Em comunicado datado de 7 de dezembro de 2026, a administração informou que a decisão foi adotada após a divulgação de uma publicação atribuída ao perfil denominado \"Igor Malvadão\"",
+      "De acordo com o comunicado, a medida tem caráter preventivo e busca garantir a segurança, a ordem e a disciplina da unidade prisional, além de permitir a realização de uma apuração administrativa"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Ubá"
+    ],
+    "data_evento": "7 de dezembro de 2026",
+    "incertezas": [
+      "Natureza das substâncias entorpecentes não informada",
+      "Se há risco para outras pessoas não informado"
+    ],
+    "categorias": [],
+    "justificativa": "A suspensão das visitas íntimas é uma medida administrativa para garantir segurança, mas não há menção a doenças, produtos contaminados ou eventos que afetem a saúde coletiva. O evento é específico para a unidade prisional e não envolve risco para a população geral.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:48:23-03:00",
+      "tempo_inferencia_s": 29.59,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4997,
+      "tokens_saida": 377
+    }
+  },
+  {
+    "id_noticia": "92041f4726b0c40bb2c7241e5ffff67151062332",
+    "evento": null,
+    "evidencias": [
+      "Os estudantes da área de concessão da Energisa Minas Rio foram destaque na Olimpíada Nacional de Eficiência Energética (ONEE) 2026",
+      "Ao todo, alunos de escolas de sete municípios da região conquistaram 59 medalhas na competição",
+      "Foram conquistadas 11 medalhas de ouro, 17 de prata e 31 de bronze por estudantes de Cataguases, Guiricema, Leopoldina, Muriaé, Senador Firmino, Ubá e Visconde do Rio Branco"
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento de competição educacional sobre eficiência energética, mas não relata um evento concreto de saúde ou risco coletivo. É uma campanha de educação e ação de rotina sem impacto direto na saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:48:52-03:00",
+      "tempo_inferencia_s": 22.68,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5209,
+      "tokens_saida": 270
+    }
+  },
+  {
+    "id_noticia": "d08e12d9cd76846809fed1eae1d72af593cf5b74",
+    "evento": "Consulta do prefeito de Cataguases sobre encerramento da intervenção administrativa no Hospital de Cataguases e possibilidade de devolver gestão à Irmandade da Santa Casa",
+    "evidencias": [
+      "O prefeito de Cataguases, José Henriques, consultou a Câmara Municipal e quatro entidades sobre a continuidade da intervenção administrativa no Hospital de Cataguases",
+      "Em ofício datado de sexta-feira, 11 de dezembro, ele apresentou a possibilidade de encerrar a intervenção e devolver à Irmandade da Santa Casa a gestão administrativa e financeira do hospital",
+      "O documento foi encaminhado ao presidente da Câmara, Vinícius Machado, ao Conselho Municipal de Saúde, à Irmandade da Santa Casa, ao Sindicato dos Empregados em Serviços de Saúde e à administração do Hospital São Paulo, que atualmente administra o hospital"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cataguases"
+    ],
+    "data_evento": "11 de dezembro",
+    "incertezas": [
+      "Não há informação sobre a causa da insatisfação dos funcionários com os atrasos nos salários",
+      "Não há informação sobre a possibilidade de retenção de repasses do FPM",
+      "Não há informação sobre a avaliação do prefeito sobre a possibilidade de normalizar plenamente as finanças da Santa Casa"
+    ],
+    "categorias": [
+      "desassistencia"
+    ],
+    "justificativa": "O prefeito está buscando encerrar a intervenção administrativa no hospital para devolver a gestão à Irmandade da Santa Casa, o que pode indicar uma falha ou risco na continuidade dos serviços de saúde do município. A intervenção administrativa é uma medida de desassistência quando há dificuldade financeira para manter os serviços essenciais.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:49:15-03:00",
+      "tempo_inferencia_s": 38.61,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5239,
+      "tokens_saida": 439
+    }
+  },
+  {
+    "id_noticia": "f0d35fdf70019ccac6c61791187449c797e208ba",
+    "evento": "Audiência pública para discutir proposta de prorrogação do contrato com a Copasa para serviços de água e esgotamento sanitário",
+    "evidencias": [
+      "A Prefeitura de Cataguases realizou na noite desta sexta-feira, 11 de dezembro, uma audiência pública para discutir a proposta de prorrogação do contrato com a Copasa para os serviços de abastecimento de água e esgotamento sanitário",
+      "O encontro, realizado no Centro Cultural Sicoob Coopemata, reuniu cerca de 30 pessoas, em sua maioria servidores municipais e vereadores",
+      "Em seguida, o engenheiro José de Alencar Farage, presidente da Emhatec, empresa municipal que atua na área de serviços urbanos, apresentou em detalhes a proposta em negociação com a Copasa"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cataguases"
+    ],
+    "data_evento": "11 de dezembro",
+    "incertezas": [
+      "Não há informação sobre a causa da proposta ou se há risco para a população",
+      "Não há detalhes sobre como a prorrogação afetará a qualidade do serviço ou a saúde pública"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma audiência pública para discutir a prorrogação de contrato de serviços públicos, mas não relata um evento com impacto na saúde ou no ambiente que possa afetar a população. É uma discussão administrativa sem indicação de problema imediato ou risco coletivo.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:49:54-03:00",
+      "tempo_inferencia_s": 32.88,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5388,
+      "tokens_saida": 390
+    }
+  },
+  {
+    "id_noticia": "1e5466ddcdddf8307a22e3e908cdd5b64b51ffca",
+    "evento": "Cumpre mandado de busca e apreensão em investigação de aquisição, armazenamento e compartilhamento de arquivos com cenas de abuso sexual infantojuvenil",
+    "evidencias": [
+      "A Polícia Federal cumpriu, nesta quinta-feira, 10 de dezembro, mandado de busca e apreensão em investigação que apura a aquisição, armazenamento e compartilhamento de arquivos com cenas de abuso sexual infantojuvenil",
+      "De acordo com as apurações, o investigado adquiriu e armazenou mais de 1 mil arquivos em suas contas da Google, além de compartilhar alguns deles através do Snapchat",
+      "Foram apreendidos smartphone, computador e notebook, que serão analisados em continuidade às investigações"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Viçosa"
+    ],
+    "data_evento": "10 de dezembro",
+    "incertezas": [
+      "Causa do abuso não informada",
+      "Números de vítimas não informados"
+    ],
+    "categorias": [],
+    "justificativa": "A Polícia Federal cumpriu mandado de busca e apreensão em investigação de abuso sexual infantojuvenil em Viçosa, mas o evento não envolve risco coletivo para saúde ou serviços públicos. É um crime de violência, que está fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:50:27-03:00",
+      "tempo_inferencia_s": 27.1,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4883,
+      "tokens_saida": 355
+    }
+  },
+  {
+    "id_noticia": "6bda05f8fc6733a12f59019b622086fe3793c0d1",
+    "evento": "Instalação de uma unidade de tratamento oncológico na Aurora, Leopoldina",
+    "evidencias": [
+      "A Prefeitura de Leopoldina vai apresentar nesta segunda-feira, 14 de dezembro, às 9h, o projeto da Unidade de Tratamento Oncológico que será instalada na antiga fábrica Aurora",
+      "A unidade vai funcionar em um terreno de 63.300 metros quadrados, na estrada que liga Cataguases a Leopoldina",
+      "O projeto é uma iniciativa de Ivan Botelho, presidente de honra do Conselho de Administração do Grupo Energisa"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Leopoldina"
+    ],
+    "data_evento": "14 de dezembro",
+    "incertezas": [
+      "Data de início das obras não informada",
+      "Serviços específicos que serão oferecidos não detalhados",
+      "Contribuição dos municípios para manutenção não especificada"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve a instalação de uma unidade de tratamento oncológico, mas é uma ação de rotina (projeto de infraestrutura) sem evento concreto como surto, caso ou dano à saúde. Não há aumento de casos ou risco imediato para a população.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:50:54-03:00",
+      "tempo_inferencia_s": 26.34,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5081,
+      "tokens_saida": 335
+    }
+  },
+  {
+    "id_noticia": "35a17d891bd5e46c35bc4a52c461af0c8bb315a9",
+    "evento": "Recuperação de caminhão-trator roubado na BR-393, com carga de medicamentos avaliada em R$ 4 milhões",
+    "evidencias": [
+      "A Polícia Militar Rodoviária (PMRv) recuperou, na quinta-feira, 10 de dezembro, um caminhão-trator Volvo branco que, segundo a corporação, teria sido roubado na BR-393, em Sapucaia (RJ)",
+      "O veículo foi abordado na MGC-393, em Minas Gerais, e o motorista foi preso",
+      "O semirreboque, que transportava uma carga de medicamentos avaliada em cerca de R$ 4 milhões, não foi localizado"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Sapucaia (RJ)",
+      "Minas Gerais"
+    ],
+    "data_evento": "na quinta-feira, 10 de dezembro",
+    "incertezas": [
+      "Carga não localizada",
+      "Semirreboque não localizado"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve a recuperação de um caminhão roubado, mas não há relação com saúde, doenças ou eventos de risco coletivo. O evento ocorre em Minas Gerais, mas não envolve saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:51:20-03:00",
+      "tempo_inferencia_s": 25.74,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5067,
+      "tokens_saida": 334
+    }
+  },
+  {
+    "id_noticia": "7ad6c7f3d99f9ecb2819706ef67703170015a8c0",
+    "evento": "Hidroazul conquista título de Fabricante do Ano pela 2ª vez e reforça cuidados com piscinas",
+    "evidencias": [
+      "A indústria cataguasense Hidroazul ganhou destaque, mais uma vez, no cenário nacional na última semana.",
+      "Integrante do Grupo BAUMINAS, a empresa conquistou, pelo segundo ano consecutivo, o prêmio Fabricantes do Ano, na categoria Produtos Químicos, concedido pela Associação Nacional das Empresas e Profissionais de Piscinas (ANAPP).",
+      "Dados do Levantamento Rápido de Índices para Aedes aegypti (LIRAa), divulgados pela Prefeitura Municipal em novembro, apontaram um índice de infestação de 6,7%, classificando o município em situação de alto risco."
+    ],
+    "doenca_agravo": [
+      "Aedes aegypti"
+    ],
+    "localidade": [
+      "Cataguases"
+    ],
+    "data_evento": "em novembro",
+    "incertezas": [
+      "Número de casos de infestação não informado",
+      "Causa da infestação não informada"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia menciona um índice de infestação de 6,7% de Aedes aegypti, classificando o município em situação de alto risco, o que indica um aumento na ocorrência de uma doença transmissível (dengue, zika, chikungunya) em Cataguases, Minas Gerais.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:51:46-03:00",
+      "tempo_inferencia_s": 34.71,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5781,
+      "tokens_saida": 388
+    }
+  },
+  {
+    "id_noticia": "f0a8000ee6c9d69da5c55f0eac353dba5e514dc8",
+    "evento": "Manifestação de funcionários do Hospital de Cataguases por pagamento de salários e fim da intervenção municipal",
+    "evidencias": [
+      "Cerca de 25 funcionários do Hospital de Cataguases fizeram uma manifestação na manhã desta sexta-feira, 11 de dezembro, em frente ao Paço Municipal",
+      "Eles cobraram o pagamento do salário do mês, do 13º salário e do vale-alimentação",
+      "O grupo pediu que a Prefeitura encerre a intervenção e devolva a administração do hospital ao então provedor, Ulisses Portela"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cataguases"
+    ],
+    "data_evento": "nesta sexta-feira, 11 de dezembro",
+    "incertezas": [
+      "Não há informação sobre o impacto na saúde dos funcionários ou no hospital",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma manifestação de funcionários por pagamento de salários e fim da intervenção municipal, mas não há indicação de evento que afete a saúde coletiva ou serviços essenciais. É uma questão de trabalho, não de saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:52:21-03:00",
+      "tempo_inferencia_s": 25.26,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5053,
+      "tokens_saida": 306
+    }
+  },
+  {
+    "id_noticia": "2eedcd0a9f4d75fea258ea14671da007290750ac",
+    "evento": "Resgate de filhote de cachorro-do-mato em piscina vazia por Corpo de Bombeiros em Muriaé",
+    "evidencias": [
+      "Na manhã desta quinta-feira, 10 de dezembro de 2026, o Corpo de Bombeiros Militar de Minas Gerais foi acionado, por meio do Pelotão de Bombeiros Militar de Muriaé, para realizar o resgate de um filhote de cachorro-do-mato que se encontrava no interior de uma piscina vazia, em uma propriedade localizada no bairro Vila Conceição, nas proximidades da AABB, em Muriaé.",
+      "Segundo informações do proprietário do imóvel, o filhote havia ficado impossibilitado de sair da piscina por meios próprios. O morador relatou ainda ter observado a presença de uma fêmea adulta e de outros filhotes nas proximidades, possivelmente integrantes do mesmo grupo familiar.",
+      "Diante da situação, os bombeiros militares realizaram a captura controlada do filhote, utilizando equipamento apropriado para o manejo de animais silvestres de modo a minimizar o estresse e os riscos de ferimentos durante o procedimento."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Muriaé"
+    ],
+    "data_evento": "10 de dezembro de 2026",
+    "incertezas": [
+      "Não há informação sobre risco para a saúde humana ou animais domésticos",
+      "Não há informação sobre a causa da queda do filhote na piscina"
+    ],
+    "categorias": [
+      "epizootia"
+    ],
+    "justificativa": "O evento envolve um filhote de cachorro-do-mato (animal silvestre) que foi resgatado por bombeiros, o que se enquadra na categoria epizootia (doenças ou morte de animais com risco para saúde humana). Não há indicação de risco para a saúde humana, mas a categoria epizootia inclui casos de animais silvestres que podem representar risco.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:52:46-03:00",
+      "tempo_inferencia_s": 40.41,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5118,
+      "tokens_saida": 507
+    }
+  },
+  {
+    "id_noticia": "464d0e32c228d501cd36c7b060d675790967be9c",
+    "evento": "Taxista é baleado durante assalto na MG-447 em Cataguases",
+    "evidencias": [
+      "Um taxista foi atingido por três disparos durante um assalto na noite desta quarta-feira, 9 de dezembro, no km 100 da rodovia MG-447, em Cataguases",
+      "A Polícia Militar foi acionada às 22h59",
+      "O carro levado pelos suspeitos foi encontrado abandonado na manhã desta quinta-feira (10), na zona rural de Miraí"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cataguases"
+    ],
+    "data_evento": "na noite desta quarta-feira, 9 de dezembro",
+    "incertezas": [
+      "Suspeitos ainda não identificados nem localizados",
+      "Bens levados não recuperados"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um assalto com baleio, que ocorre em Cataguases, Minas Gerais. Violência e crimes estão fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:53:26-03:00",
+      "tempo_inferencia_s": 23.52,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5020,
+      "tokens_saida": 273
+    }
+  },
+  {
+    "id_noticia": "358849f484ff5ebcd1ba18761dd47c6e4669cf44",
+    "evento": null,
+    "evidencias": [
+      "Nesta quinta-feira, 10 de dezembro, em cerimônia realizada na sede do Banco Central do Brasil, em Brasília (DF), a cooperativa conquistou mais um importante reconhecimento no GEP – Gestão Estratégica de Propósito 2026, iniciativa da Fenasbac.",
+      "Pela quarta vez, a Coopemata sobe ao palco da premiação e traz um troféu para casa, desta vez como destaque da região Sudeste.",
+      "Estar novamente entre as cooperativas finalistas e conquistar esse reconhecimento reforça a consistência do trabalho desenvolvido pelo Sicoob Coopemata e seu compromisso em transformar propósito em resultados concretos."
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia relata um evento de premiação de uma cooperativa financeira, mas não descreve um evento de saúde, doença, produto contaminado, desastre ou falha de serviço que possa impactar a população de Minas Gerais. É um texto explicativo sobre uma conquista institucional, sem relação com saúde pública ou eventos relevantes para a população de Minas Gerais.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:53:50-03:00",
+      "tempo_inferencia_s": 28.14,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5415,
+      "tokens_saida": 326
+    }
+  },
+  {
+    "id_noticia": "8f7c10569162c9aab569eeb6854ca03ce81036c8",
+    "evento": "Operação Eldorado: prisão de 14 pessoas e apreensão de armas, drogas e dinheiro por investigações contra facção criminosa ligada ao Comando Vermelho na Zona da Mata",
+    "evidencias": [
+      "O Ministério Público de Minas Gerais (MPMG), por meio do Grupo de Atuação Especial de Combate ao Crime Organizado (Gaeco) de Visconde do Rio Branco, e a Polícia Militar de Minas Gerais, em conjunto com o Ministério Público do Estado do Rio de Janeiro e com apoio da Polícia Penal, deflagraram, na manhã desta quinta-feira, 10 de dezembro de 2026, a operação Eldorado",
+      "Até a publicação desta matéria, 14 pessoas haviam sido presas, das quais 12 em cumprimento de mandados de prisão preventiva e duas em flagrante",
+      "Durante a operação, foram apreendidas uma pistola calibre 9 mm, uma pistola calibre .380, drogas encontradas em três locais distintos, veículos, dinheiro em espécie e diversos dispositivos eletrônicos"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Tocantins",
+      "Ubá",
+      "Itamonte",
+      "Visconde do Rio Branco",
+      "Rio de Janeiro"
+    ],
+    "data_evento": "na manhã desta quinta-feira, 10 de dezembro de 2026",
+    "incertezas": [
+      "Causa da ação não informada",
+      "Não se sabe se há risco para saúde pública"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma operação policial contra facções criminosa, mas não menciona risco para saúde pública ou eventos que afetem a saúde coletiva. A violência e crimes estão fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:54:18-03:00",
+      "tempo_inferencia_s": 35.98,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5389,
+      "tokens_saida": 453
+    }
+  },
+  {
+    "id_noticia": "4a2c4ab991b9db1c2fd632832075f2b70edad5a2",
+    "evento": "Mostra sobre o SUS realizada pela Faculdade Sudamérica em Cataguases com vacinação para a comunidade acadêmica",
+    "evidencias": [
+      "A Faculdade Sudamérica realizou, na semana passada, em Cataguases, o SUSdamérica, uma mostra dedicada aos programas do Sistema Único de Saúde (SUS)",
+      "A vacinação foi realizada pela Prefeitura de Cataguases, por meio da Secretaria Municipal de Saúde. A equipe disponibilizou vacinas de rotina e de campanhas, entre elas as que protegem contra a gripe (influenza), a hepatite B e a febre amarela",
+      "Quem participou pôde aproveitar a ação para atualizar a caderneta de vacinação"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cataguases"
+    ],
+    "data_evento": "na semana passada",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma atividade acadêmica com vacinação para estudantes, mas não há evento com risco coletivo ou impacto específico em Minas Gerais. É uma ação de rotina de saúde pública sem indicação de surto ou problema com saúde coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:54:54-03:00",
+      "tempo_inferencia_s": 25.74,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4976,
+      "tokens_saida": 319
+    }
+  },
+  {
+    "id_noticia": "00b038649e9307c1c5a3cf45d018fbda0ec598a0",
+    "evento": "Prendimento temporário de um homem investigado por estupro e tortura contra ex-companheira em Cataguases",
+    "evidencias": [
+      "A Polícia Civil de Minas Gerais (PCMG) prendeu temporariamente, nesta quarta-feira, 9 de dezembro, um homem, de 25 anos, investigado pelos crimes de estupro e tortura contra a ex-companheira, em Cataguases",
+      "Segundo relato, o suspeito teria entrado sem autorização na residência da vítima na noite de 5 de novembro, e praticado agressões físicas, ameaças de morte e violência sexual que se estenderam durante a madrugada, na presença da filha do casal, de 2 anos",
+      "Ainda conforme relatado, diante das agressões, a mulher ameaçou se jogar da sacada da residência. A situação chamou a atenção de vizinhos, que acionaram a Polícia Militar na manhã de 6 de novembro"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cataguases"
+    ],
+    "data_evento": "nesta quarta-feira, 9 de dezembro",
+    "incertezas": [
+      "Causa da morte não informada",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia relata um evento de prisão por crimes de violência, mas violência e crimes estão fora do escopo da vigilância em saúde pública conforme os princípios estabelecidos.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:55:20-03:00",
+      "tempo_inferencia_s": 30.73,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5157,
+      "tokens_saida": 383
+    }
+  },
+  {
+    "id_noticia": "d0366bfa33788508bc001adc3518a0eaac83a8e4",
+    "evento": "Mudança na aeronave e horário de voo da Latam no Aeroporto Regional da Zona da Mata",
+    "evidencias": [
+      "O Aeroporto Regional da Zona da Mata (IZA), conhecido também como Aeroporto Presidente Itamar Franco, confirmou mudanças no voo diário da Latam, que conecta Goianá a Guarulhos (SP).",
+      "A mudança teve início na segunda-feira (7), com a troca da aeronave Airbus A320 por um Embraer E195-E2. Com isso, há uma redução do número de passageiros, de 180 lugares para 136.",
+      "A grande mudança está no horário de partida e chegada do voo, que passa a ser à tarde, com pouso às 16h10 e decolagem às 16h50 ao Aeroporto Internacional de Guarulhos (SP)."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Goianá"
+    ],
+    "data_evento": "na segunda-feira (7)",
+    "incertezas": [
+      "Não há informação sobre impacto na saúde pública",
+      "Não há informação sobre risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve mudanças operacionais de uma companhia aérea no aeroporto, sem relação com eventos de saúde pública ou risco coletivo. Não há menção a doenças, produtos contaminados, falhas de serviços de saúde ou outros fatores relevantes para vigilância epidemiológica.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:55:50-03:00",
+      "tempo_inferencia_s": 31.08,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5228,
+      "tokens_saida": 376
+    }
+  },
+  {
+    "id_noticia": "6a52e18ccac9e0d2b13b33dd93567a9701f2b1e2",
+    "evento": "Acidente automobilístico que deixou feridos em Leopoldina, com dois idosos socorridos com ferimentos",
+    "evidencias": [
+      "Um acidente automobilístico mobilizou equipes de resgate nesta terça-feira, 8 de dezembro, na Rua Coronel Marco Aurélio, região central de Leopoldina, após um idoso perder o controle da direção do veículo que conduzia e colidir contra a entrada de um prédio residencial.",
+      "Dois idosos foram socorridos com ferimentos pelas equipes de resgate. De acordo com informações do Corpo de Bombeiros, uma das vítimas, uma senhora, sofreu fratura no fêmur.",
+      "As causas do acidente ainda não foram esclarecidas. Uma das suspeitas é de que o condutor tenha sofrido um mal súbito, perdido o controle da direção e atingido a entrada do edifício."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Leopoldina"
+    ],
+    "data_evento": "nesta terça-feira, 8 de dezembro",
+    "incertezas": [
+      "Causas do acidente ainda não esclarecidas",
+      "Estado de saúde das vítimas não atualizado",
+      "Não há informação sobre quantos feridos foram socorridos além dos dois idosos mencionados"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um acidente automobilístico com feridos em Leopoldina, mas não há risco coletivo para a saúde ou serviços que atendam muitas pessoas. É um evento isolado com feridos individuais, sem indicação de risco para outros. A classificação é 'nao_relevante' conforme os princípios.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:56:21-03:00",
+      "tempo_inferencia_s": 33.31,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4962,
+      "tokens_saida": 432
+    }
+  },
+  {
+    "id_noticia": "d6d0c07e7702a4d973644c8dfa6dc886717fb07f",
+    "evento": "Celebração do Dia Nacional do Samba em Cataguases com apresentações artísticas",
+    "evidencias": [
+      "Neste domingo, 13 de dezembro, Cataguases recebe a quarta edição do Dia Nacional do Samba",
+      "O evento acontece a partir das 15h, na Quadra Poliesportiva do Bairro Leonardo, com entrada gratuita e uma programação especial em homenagem a Beth Carvalho",
+      "A programação conta com a abertura do grupo Atividade do Samba, seguida pela roda de samba de Thaylis Carneiro"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cataguases"
+    ],
+    "data_evento": "13 de dezembro",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento cultural com apresentações artísticas em Cataguases, mas não há indicação de doença, produto contaminado, desastre ou falha de serviço que possa afetar a saúde coletiva. É um evento cultural de natureza não epidemiológica.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:56:55-03:00",
+      "tempo_inferencia_s": 23.09,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4987,
+      "tokens_saida": 270
+    }
+  },
+  {
+    "id_noticia": "d4e4fc88806e8939f99c0c67100de6cf8e26cae2",
+    "evento": "Mudança de horários e retirada de cinco linhas de ônibus em Cataguases",
+    "evidencias": [
+      "O transporte coletivo urbano de Cataguases terá novos horários e mudanças nos itinerários a partir de segunda-feira, 14 de dezembro",
+      "Cinco linhas deixarão de circular e o sistema funcionará com 21 linhas nos dias úteis",
+      "trata-se de programação especial de férias, e leva em conta a menor movimentação de passageiros no período"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cataguases"
+    ],
+    "data_evento": "a partir de segunda-feira, 14 de dezembro",
+    "incertezas": [
+      "Quantas linhas são afetadas?"
+    ],
+    "categorias": [
+      "desassistencia"
+    ],
+    "justificativa": "A Catrans está mudando horários e retirando linhas de ônibus em Cataguases, o que pode causar redução de serviços e aumento do tempo de espera, indicando uma falha no sistema de transporte coletivo.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:57:18-03:00",
+      "tempo_inferencia_s": 24.39,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5060,
+      "tokens_saida": 277
+    }
+  },
+  {
+    "id_noticia": "73892ede4f67da611d7e87ebc962f92121112538",
+    "evento": "Dois mecânicos ficam feridos enquanto consertavam um caminhão",
+    "evidencias": [
+      "Dois mecânicos ficaram feridos na manhã desta segunda-feira, 7 de dezembro, por volta das 10h10, após um caminhão-trator ceder sobre eles enquanto realizavam um serviço de manutenção.",
+      "O acidente ocorreu no Km 707 da rodovia BR-116, em Muriaé.",
+      "De acordo com informações divulgadas pelo Portal RKF, os dois trabalhadores faziam reparos no feixe de molas sob a cabine do veículo, que estava suspensa por dois macacos hidráulicos."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Muriaé"
+    ],
+    "data_evento": "na manhã desta segunda-feira, 7 de dezembro, por volta das 10h10",
+    "incertezas": [
+      "Causa exata do movimento do caminhão não informada",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O acidente causou feridos em Muriaé, Minas Gerais, com um caminhão que caiu sobre os mecânicos. É um evento com dano físico a pessoas, mas não é um desastre natural ou causado pelo homem que já causou dano à população (como deslizamentos ou enchentes). A classificação como desastre é válida porque há dano a pessoas e estruturas (o caminhão).",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:57:42-03:00",
+      "tempo_inferencia_s": 29.64,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4969,
+      "tokens_saida": 383
+    }
+  },
+  {
+    "id_noticia": "28b7357aa1be7054995f92a2d5acfb6133024ea6",
+    "evento": "Colisão entre dois carros na BR-267 em Bicas, com um carro caindo em ribanceira de 12 metros de altura",
+    "evidencias": [
+      "Uma colisão envolvendo dois automóveis mobilizou equipes de resgate na tarde desta segunda-feira, 7 de dezembro, na BR-267, em Bicas",
+      "Com o impacto, o Palio saiu da pista e caiu em uma ribanceira de aproximadamente 12 metros de altura",
+      "A condutora da Captiva (cuja idade não foi divulgada) foi encontrada consciente, apresentando dores na região cervical e no braço direito"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Bicas"
+    ],
+    "data_evento": "na tarde desta segunda-feira, 7 de dezembro",
+    "incertezas": [
+      "Causa do acidente não informada",
+      "Nenhuma vítima foi presa às ferragens",
+      "Dinâmica do acidente não foi informada"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um acidente de trânsito que causou danos físicos a pessoas, mas não há risco coletivo para saúde ou serviços públicos que atendam muitas pessoas. A notícia não menciona contaminação, doenças ou falhas de serviços que afetem a população em larga escala.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:58:12-03:00",
+      "tempo_inferencia_s": 28.71,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5109,
+      "tokens_saida": 353
+    }
+  },
+  {
+    "id_noticia": "ec1fa131fd5c8a587fa01fb05061591d526dda97",
+    "evento": null,
+    "evidencias": [
+      "A jornada itinerante do projeto \"Dança Criativa\" teve início no dia 25 de novembro na Escola Municipal Pio XII, em Silverânia-MG.",
+      "No município de Cataguases a iniciativa já beneficiou os alunos da Escola Municipal Prefeito José Esteves",
+      "A oficina nasceu de estudos etnográficos e vivências realizados por Priscila Sandes ao lado de seu companheiro Marcus Diego (Gestor Cultural e Artista Pesquisador do projeto Girarte), em escolas e espaços de dança na Europa, especialmente na França e em Portugal."
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "É uma notícia sobre um projeto cultural de oficinas de dança, sem eventos concretos de saúde ou risco coletivo. Não há aumento de casos, doenças, produtos contaminados ou falhas de serviços de saúde. É uma ação de rotina cultural sem impacto na saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:58:41-03:00",
+      "tempo_inferencia_s": 27.54,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5894,
+      "tokens_saida": 277
+    }
+  },
+  {
+    "id_noticia": "109fc7cfec0810c8b53db0e82cd9731aceb00f04",
+    "evento": "Convocação de 15 candidatos aprovados em concurso público para nomeação na Câmara Municipal de Cataguases",
+    "evidencias": [
+      "A Câmara Municipal de Cataguases publicou o Edital de Convocação nº 01/2026, que chama 15 candidatos aprovados no concurso público do Legislativo",
+      "Os convocados têm até a próxima quarta-feira, 9 de dezembro, para apresentar os documentos exigidos para a nomeação",
+      "A convocação contempla sete cargos: auxiliar administrativo, recepcionista, técnico legislativo, técnico em informática, assessor jurídico, controlador e motorista"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cataguases"
+    ],
+    "data_evento": "até a próxima quarta-feira, 9 de dezembro",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma ação administrativa de convocação de candidatos aprovados em concurso público, sem relação com eventos de saúde, doenças ou riscos coletivos. É uma campanha de rotina de nomeação de servidores, sem impacto na saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-14T23:59:08-03:00",
+      "tempo_inferencia_s": 24.33,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5054,
+      "tokens_saida": 307
+    }
+  },
+  {
+    "id_noticia": "ad8b6db7d99cfa62fa1a099130e0ed3e4eb1d887",
+    "evento": null,
+    "evidencias": [
+      "O Esporte Clube Guaraciaba conquistou o bicampeonato da Copa Verão de Futebol Adulto ao vencer o Barcelona por 4 a 2 nos pênaltis, após empate por 2 a 2 no tempo regulamentar",
+      "A decisão da 16ª edição da competição, que reuniu 11 clubes, foi disputada às 9h de domingo, 6 de dezembro, no Campo do Operário, em Cataguases",
+      "O Barcelona abriu o placar aos 29 minutos do primeiro tempo, com Robert convertendo um pênalti"
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento esportivo (copa de futebol) sem relação com saúde pública ou eventos que possam impactar a saúde coletiva. Não há menção a doenças, produtos contaminados, desastres ou falhas de serviços de saúde.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:07:27-03:00",
+      "tempo_inferencia_s": 41.44,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5006,
+      "tokens_saida": 274
+    }
+  },
+  {
+    "id_noticia": "08dd383abfd337abb0944b4f4d8f2948187c3c71",
+    "evento": "Cataguases é habilitado a receber recursos extras do Fundeb em 2027",
+    "evidencias": [
+      "Cataguases foi habilitado a receber recursos extras da União para a educação municipal em 2027",
+      "O dinheiro virá do Valor Aluno Ano por Resultado (VAAR), uma das formas pelas quais o governo federal reforça o Fundeb",
+      "O ajuste de contas do Fundeb, divulgado em novembro de 2026, apurou que Cataguases teve direito a R$ 977.902,19 de VAAR pelo exercício de 2025"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cataguases"
+    ],
+    "data_evento": "em 27 de novembro",
+    "incertezas": [
+      "Valor previsto para o município em 2027 ainda não foi informado",
+      "Quais ações receberão os recursos não detalhadas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia relata uma ação administrativa de habilitação para recebimento de recursos educacionais, mas não descreve um evento de saúde ou risco coletivo. É uma notícia sobre políticas educacionais, não um evento de saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:08:08-03:00",
+      "tempo_inferencia_s": 24.16,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5466,
+      "tokens_saida": 324
+    }
+  },
+  {
+    "id_noticia": "9768228a8fbd26419e8206e38ed55335d45b0083",
+    "evento": "14 vagas abertas em empresas de energia em Cataguases, Ubá, Simonésia e Manhuaçu",
+    "evidencias": [
+      "Para quem planeja iniciar 2027 em novo emprego ou até mesmo mudar de carreira, a Energisa está com 14 vagas abertas na região, contemplando áreas técnicas, administrativas e de tecnologia.",
+      "As vagas estão distribuídas entre os municípios de Cataguases, Ubá, Simonésia e Manhuaçu.",
+      "Além das oportunidades na região, há mais de 80 vagas abertas em todo o país para profissionais com disponibilidade para atuar em outras localidades."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cataguases",
+      "Ubá",
+      "Simonésia",
+      "Manhuaçu"
+    ],
+    "data_evento": "2027",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve vagas de emprego em empresas de energia em municípios de Minas Gerais, mas não há evento de saúde ou risco coletivo. Vagas de emprego são eventos, mas não são relevantes para vigilância em saúde pública conforme os princípios.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:08:32-03:00",
+      "tempo_inferencia_s": 21.73,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5155,
+      "tokens_saida": 306
+    }
+  }
+]

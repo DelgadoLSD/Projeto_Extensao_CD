@@ -1,0 +1,5 @@
+# Bibliotecas usadas pelo código do Grupo 2.
+# Instalação, na raiz do repositório: pip install -r _gp2_analise_llm/requirements.txt
+# O LLM roda no Ollama, instalado à parte (https://ollama.com).
+requests
+openpyxl  # leitura da planilha do conjunto de desenvolvimento (modulo/preparar_dev.py)

@@ -110,16 +110,90 @@ Resposta:
 
 Exemplo 2
 
-[[A PREENCHER: notícia potencialmente_relevante com local e data. Ver exemplos.md]]
+Título: Aulas são suspensas após suspeita de casos de sarna humana em escola de São João del Rei
+Texto: "As aulas na Escola Municipal Doutor Kleber Vasques Filgueiras, em São João del Rei, foram suspensas após a identificação de cinco casos suspeitos de escabiose, conhecida popularmente como sarna humana. Segundo a Secretaria Municipal de Saúde, são quatro crianças e um adulto. A Vigilância Sanitária foi acionada e realizou uma visita técnica à instituição para avaliar a situação e definir as medidas necessárias. As atividades escolares foram suspensas nesta quarta-feira (18) e também na quinta-feira (19)."
+
+Resposta:
+{
+  "evento": "Cinco casos suspeitos de escabiose (sarna humana) em uma escola municipal, com suspensão das aulas",
+  "evidencias": ["foram suspensas após a identificação de cinco casos suspeitos de escabiose", "são quatro crianças e um adulto", "A Vigilância Sanitária foi acionada"],
+  "doenca_agravo": ["escabiose", "sarna humana"],
+  "localidade": ["São João del Rei"],
+  "data_evento": "nesta quarta-feira (18)",
+  "incertezas": ["Casos ainda não confirmados", "Origem da transmissão não informada"],
+  "categorias": ["perfil_epidemiologico"],
+  "justificativa": "Há um aglomerado de casos suspeitos de uma doença transmissível em uma escola de Minas Gerais, com ação da Vigilância Sanitária. Mesmo sem confirmação, a suspeita já merece a atenção da vigilância.",
+  "classificacao": "potencialmente_relevante"
+}
 
 Exemplo 3
 
-[[A PREENCHER: notícia de desastre. Ver exemplos.md]]
+Título: Juiz de Fora registra 16 ocorrências após chuva de mais de 76 mm; veja os bairros afetados
+Texto: "A Defesa Civil de Juiz de Fora atendeu 16 ocorrências após as chuvas que atingiram a cidade entre a noite de domingo (22) e a madrugada desta segunda-feira (23). Entre os registros estão alagamentos, escorregamentos de talude, desabamentos de muros e destelhamento parcial de imóvel. No Fontesville, um muro de contenção de talude desabou e atingiu parte de uma residência. A Defesa Civil esteve no local e realizou a interdição parcial do imóvel."
+
+Resposta:
+{
+  "evento": "Chuva forte causou alagamentos, escorregamentos de talude e desabamento de muros em Juiz de Fora",
+  "evidencias": ["A Defesa Civil de Juiz de Fora atendeu 16 ocorrências", "Entre os registros estão alagamentos, escorregamentos de talude, desabamentos de muros e destelhamento parcial de imóvel", "um muro de contenção de talude desabou e atingiu parte de uma residência"],
+  "doenca_agravo": [],
+  "localidade": ["Juiz de Fora"],
+  "data_evento": "entre a noite de domingo (22) e a madrugada desta segunda-feira (23)",
+  "incertezas": ["Número de pessoas atingidas ou desalojadas não informado"],
+  "categorias": ["desastre"],
+  "justificativa": "A chuva já causou dano em Minas Gerais: alagamentos, deslizamentos e um muro que atingiu uma residência, que foi interditada. Não é uma previsão do tempo, e sim um evento com estruturas atingidas.",
+  "classificacao": "potencialmente_relevante"
+}
 
 Exemplo 4
 
-[[A PREENCHER: notícia inconclusiva. Ver exemplos.md]]
+Título: Mulher morre durante tratamento de canal em consultório odontológico em MG; Polícia Civil investiga caso
+Texto: "Uma mulher morreu durante um tratamento de canal em um consultório odontológico de Barbacena, no Campo das Vertentes. O caso foi registrado pela Polícia Militar no sábado (14). A Polícia Civil instaurou um inquérito para apurar as circunstâncias da morte e aguarda o laudo para saber a causa do óbito. Segundo o boletim de ocorrência, a paciente passou mal na fase final do procedimento odontológico, apresentou dificuldade para respirar e não resistiu, apesar das tentativas de socorro."
+
+Resposta:
+{
+  "evento": "Morte de uma paciente durante tratamento de canal em consultório odontológico, com causa em investigação",
+  "evidencias": ["morreu durante um tratamento de canal em um consultório odontológico de Barbacena", "aguarda o laudo para saber a causa do óbito", "apresentou dificuldade para respirar e não resistiu"],
+  "doenca_agravo": [],
+  "localidade": ["Barbacena"],
+  "data_evento": "no sábado (14)",
+  "incertezas": ["Causa da morte não informada: aguarda laudo", "Não se sabe se há risco para outras pessoas"],
+  "categorias": [],
+  "justificativa": "Uma morte durante um procedimento de saúde pode indicar risco para outros pacientes, mas a causa ainda está em investigação. Sem a causa, não é possível saber se há risco coletivo.",
+  "classificacao": "inconclusiva"
+}
 
 Exemplo 5
 
-[[A PREENCHER: notícia nao_relevante sobre tema de saúde. Ver exemplos.md]]
+Título: Mais de 36 mil crianças de 10 a 14 anos ainda não se vacinaram contra dengue em Teresina; veja onde se imunizar
+Texto: "Mais de 36 mil crianças e adolescentes, entre 10 e 14 anos, ainda não tomaram a vacina contra a dengue em Teresina. A Fundação Municipal de Saúde (FMS) informou que apenas 36% receberam a primeira dose e 17% completaram o esquema vacinal com a segunda. Segundo o Ministério da Saúde, Teresina já registrou 4.261 casos confirmados de dengue e uma morte causada pela doença até esta terça-feira (23). No Piauí, foram confirmadas 11 mortes por dengue, e uma está sob investigação."
+
+Resposta:
+{
+  "evento": "Baixa cobertura vacinal contra a dengue entre crianças e adolescentes, com casos e mortes por dengue em Teresina e no Piauí",
+  "evidencias": ["ainda não tomaram a vacina contra a dengue em Teresina", "Teresina já registrou 4.261 casos confirmados de dengue e uma morte", "No Piauí, foram confirmadas 11 mortes por dengue"],
+  "doenca_agravo": ["dengue"],
+  "localidade": ["Teresina", "Piauí"],
+  "data_evento": "até esta terça-feira (23)",
+  "incertezas": [],
+  "categorias": [],
+  "justificativa": "A notícia relata casos e mortes por dengue, mas o evento acontece em Teresina, no Piauí, fora de Minas Gerais. Eventos fora de Minas Gerais estão fora do escopo, mesmo quando são de saúde.",
+  "classificacao": "nao_relevante"
+}
+
+Exemplo 6
+
+Título: Por que a dengue é a primeira doença com impacto ampliado por causa da crise do clima
+Texto: "E o Aedes aegypti, transmissor da dengue, da zika e da chikungunya, ganhou um aliado poderoso nos últimos anos: o clima cada vez mais quente. Basta um aumento de 2 °C para que os casos de dengue cresçam em média 18%. Com o calor, o ciclo de vida do Aedes se acelera. A mudança climática também vem expandindo o território da dengue. Regiões antes consideradas de baixo risco, como áreas de montanha no Sul do Brasil, passaram a registrar transmissão local."
+
+Resposta:
+{
+  "evento": null,
+  "evidencias": ["ganhou um aliado poderoso nos últimos anos: o clima cada vez mais quente", "Basta um aumento de 2 °C para que os casos de dengue cresçam em média 18%"],
+  "doenca_agravo": ["dengue", "zika", "chikungunya"],
+  "localidade": [],
+  "data_evento": null,
+  "incertezas": [],
+  "categorias": [],
+  "justificativa": "É um texto explicativo sobre a relação entre o clima e a dengue, baseado em estudos. Não relata um evento concreto, como casos ou um surto em um local e período definidos.",
+  "classificacao": "nao_relevante"
+}

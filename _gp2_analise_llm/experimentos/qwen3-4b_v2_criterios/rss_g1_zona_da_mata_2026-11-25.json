@@ -1,0 +1,137 @@
+[
+  {
+    "id_noticia": "b4ccc2a9bd44435463320f1858de0babf253bd33",
+    "evento": "chuvas intensas causando alagamentos, escorregamentos de taludes, desabamentos de muros e destelhamento parcial de imóveis em Juiz de Fora",
+    "evidencias": [
+      "A Defesa Civil de Juiz de Fora atendeu 16 ocorrências após as chuvas que atingiram a cidade entre a noite de domingo (22) e a madrugada desta segunda-feira (23).",
+      "Entre os registros estão alagamentos, escorregamentos de talude, desabamentos de muros e destelhamento parcial de imóvel.",
+      "No Fontesville, um muro de contenção de talude desabou e atingiu parte de uma residência."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "entre a noite de domingo (22) e a madrugada desta segunda-feira (23)",
+    "incertezas": [
+      "Quais são as causas exatas dos alagamentos e desabamentos?"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O evento é um desastre natural (chuvas intensas causando alagamentos, escorregamentos e desabamentos) que afetou áreas específicas de Juiz de Fora, estado de Minas Gerais. A notícia descreve eventos concretos com dano à população (alagamentos, desabamentos) e não é uma previsão do tempo ou alerta meteorológico.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v2_criterios",
+      "data_hora": "2026-12-13T20:46:23-03:00",
+      "tempo_inferencia_s": 29.68,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 2983,
+      "tokens_saida": 371
+    }
+  },
+  {
+    "id_noticia": "a7d8e9604c018ba6b7cb1348793aaba632d49c70",
+    "evento": "Suspensão das aulas na Escola Municipal Doutor Kleber Vasques Filgueiras em São João del Rei devido a cinco casos suspeitos de escabiose",
+    "evidencias": [
+      "As aulas na Escola Municipal Doutor Kleber Vasques Filgueiras, em São João del Rei, foram suspensas após a identificação de cinco casos suspeitos de escabiose, conhecida popularmente como sarna humana.",
+      "As atividades escolares foram suspensas nesta quarta-feira (18) e também na quinta-feira (19). A previsão é que sejam retomadas na próxima segunda-feira (23).",
+      "De acordo com a Secretaria de Estado de Saúde de Minas Gerais (SES-MG), a pasta ainda não havia sido notificada sobre as ocorrências em São João del Rei."
+    ],
+    "doenca_agravo": [
+      "escabiose",
+      "sarna humana"
+    ],
+    "localidade": [
+      "São João del Rei"
+    ],
+    "data_evento": "18 de novembro",
+    "incertezas": [
+      "A SES-MG não confirmou se os cinco casos são surto ou não",
+      "Não há informação sobre a causa exata dos casos"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve a suspensão das aulas devido a cinco casos suspeitos de escabiose em uma escola de São João del Rei, Minas Gerais. Isso representa um aumento de casos de doença conhecida (escabiose) em um ambiente coletivo, que pode indicar risco para outras pessoas. A SES-MG menciona que dois ou mais casos em um mesmo ambiente já são considerados surto, mas não confirmou se os cinco casos em São João del Rei constituem surto.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v2_criterios",
+      "data_hora": "2026-12-13T20:46:53-03:00",
+      "tempo_inferencia_s": 16.76,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 2608,
+      "tokens_saida": 451
+    }
+  },
+  {
+    "id_noticia": "9176c61e81285fe1b982e48b92b7bc1c5b01a70c",
+    "evento": "Mulher morre durante tratamento de canal em consultório odontológico em Barbacena, MG",
+    "evidencias": [
+      "Uma mulher identificada como Valéria Siqueira da Silva morreu durante um tratamento de canal em um consultório odontológico de Barbacena, no Campo das Vertentes.",
+      "A Polícia Civil instaurou um inquérito para apurar as circunstâncias da morte e aguarda o laudo para saber a causa do óbito.",
+      "Segundo o boletim de ocorrência, a paciente passou mal na fase final do procedimento odontológico, apresentou dificuldade para respirar e não resistiu, apesar das tentativas de socorro."
+    ],
+    "doenca_agravo": [
+      "não especificado"
+    ],
+    "localidade": [
+      "Barbacena, Campo das Vertentes"
+    ],
+    "data_evento": "sábado (14)",
+    "incertezas": [
+      "Causa do óbito não confirmada (aguarda o laudo)",
+      "Não há informação sobre a doença ou agravo específico",
+      "Não há detalhes sobre a causa da morte ou intercorrência"
+    ],
+    "categorias": [
+      "desassistencia"
+    ],
+    "justificativa": "O evento envolve morte de uma pessoa durante procedimento médico, com falha no atendimento que resultou em morte. A morte ocorreu durante procedimento odontológico, com tentativas de socorro e reanimação, indicando falha no atendimento de emergência. A CRO-MG menciona que o procedimento é seguro, mas houve um evento grave que requer investigação. A categoria desassistencia se aplica porque há falha no serviço de saúde que resultou em morte.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v2_criterios",
+      "data_hora": "2026-12-13T20:47:10-03:00",
+      "tempo_inferencia_s": 17.36,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 3197,
+      "tokens_saida": 415
+    }
+  },
+  {
+    "id_noticia": "7f5e942b617225168d29d500118bbf8b5cc9b7ab",
+    "evento": "previsão de chuva instável na Zona da Mata mineira durante a semana de 16 a 20 de novembro",
+    "evidencias": [
+      "Céu deve permanecer nublado a parcialmente nublado durante toda a semana.",
+      "A semana entre os dias 16 e 20 de novembro terá tempo instável na Zona da Mata mineira.",
+      "De acordo com a meteorologista do Instituto Nacional de Meteorologia (Inmet), Anete Fernandes, entre segunda (16) e terça-feira (17), um cavado (região de baixa pressão atmosférica) atua sob a região Sudeste do país e causa instabilidade no estado de Minas Gerais."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora",
+      "Zona da Mata mineira"
+    ],
+    "data_evento": "16 a 20 de novembro",
+    "incertezas": [
+      "O que é 'pancadas de primavera'"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve previsões meteorológicas sem dano físico ou impacto na saúde coletiva. Previsões do tempo não são eventos relevantes para vigilância em saúde pública conforme os princípios estabelecidos.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v2_criterios",
+      "data_hora": "2026-12-13T20:47:27-03:00",
+      "tempo_inferencia_s": 13.29,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 2788,
+      "tokens_saida": 319
+    }
+  }
+]

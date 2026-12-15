@@ -1,0 +1,10 @@
+Analise a notícia abaixo.
+
+Título: {{titulo}}
+Fonte: {{fonte}}
+Data de publicação: {{data_publicacao}}
+
+Texto:
+"""
+{{texto}}
+"""

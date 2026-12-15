@@ -1,0 +1,3411 @@
+[
+  {
+    "id_noticia": "f778dda0c9a776943245dc29299ec2278c0fb959",
+    "evento": "Desabamento do telhado e de uma parede da Igreja Matriz do Divino Espírito Santo em Guarará, com danos estruturais causados por fortes chuvas",
+    "evidencias": [
+      "parte do telhado e de uma das paredes do templo desabar na terça-feira (24)",
+      "A Prefeitura confirmou a informação",
+      "O desabamento foi provocado pelas fortes chuvas que atingiram a região nos últimos dias"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Guarará"
+    ],
+    "data_evento": "na terça-feira (24)",
+    "incertezas": [
+      "Causa exata do desabamento não informada (forças das chuvas ou falha estrutural)",
+      "Nível de danos materiais não especificado"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O desabamento do telhado e de uma parede da Igreja Matriz em Guarará foi causado por fortes chuvas, resultando em danos estruturais. Não houve feridos, mas há estruturas atingidas com dano material, o que se enquadra no desastre.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:39:39-03:00",
+      "tempo_inferencia_s": 24.12,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5711,
+      "tokens_saida": 305
+    }
+  },
+  {
+    "id_noticia": "54011ef5ea467350a1af2bfe7c9fba78cbc98be3",
+    "evento": "Juiz de Fora registrou quase o dobro do volume de chuva esperado para o período de setembro a novembro",
+    "evidencias": [
+      "Juiz de Fora registrou quase o dobro do volume de chuva esperado para o período de setembro a novembro",
+      "O acumulado chegou a 796 milímetros (mm), enquanto a média climatológica para os três meses é de 411,6 mm",
+      "Os dados mostram que o volume das chuvas que atingiram a cidade entre 1º de setembro e 24 de novembro deste ano já supera o que estava previsto em 93,4%"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "entre 1º de setembro e 24 de novembro deste ano",
+    "incertezas": [
+      "Número de pessoas afetadas ou alagamentos não informado"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A chuva já causou dano em Minas Gerais: alagamentos e queda de muros foram mencionados em um link relacionado, mas a notícia não detalha o dano específico. No entanto, a chuva supera a média climatológica em 93,4% e é um evento natural com potencial para causar dano.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:40:03-03:00",
+      "tempo_inferencia_s": 22.4,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5049,
+      "tokens_saida": 342
+    }
+  },
+  {
+    "id_noticia": "d1bfee3ada39bd5dd0c0ddf8bdbfb25d1cd855e2",
+    "evento": "Acidente entre carro e caminhão na MG-133, em Rio Pomba, resultando em morte de idoso",
+    "evidencias": [
+      "Um idoso de 69 anos morreu em um acidente entre um carro e um caminhão no km 8 da MG-133, em Rio Pomba, na Zona da Mata mineira, na tarde de terça-feira (24).",
+      "A vítima dirigia o carro no sentido de Tabuleiro a Rio Pomba quando teria invadido a contramão durante uma ultrapassagem em local proibido. Após a manobra, bateu de frente com o caminhão.",
+      "O idoso morreu no local, e o óbito foi constatado por uma equipe do Serviço de Atendimento Móvel de Urgência (Samu)"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Rio Pomba"
+    ],
+    "data_evento": "na tarde de terça-feira (24)",
+    "incertezas": [
+      "Causa exata da morte não informada (apenas morte no local)",
+      "Se houve risco para outras pessoas não informado"
+    ],
+    "categorias": [],
+    "justificativa": "O acidente resultou em morte de um idoso, mas não há indicação de doença ou agravo específico, produto contaminado ou falha de serviço que afete coletividade. O evento é um acidente de trânsito, que não se enquadra nas categorias de vigilância epidemiológica ou de saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:40:25-03:00",
+      "tempo_inferencia_s": 23.6,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4963,
+      "tokens_saida": 374
+    }
+  },
+  {
+    "id_noticia": "b14df9d4c46bc8b5e8662d93e386d37ac6b2dba9",
+    "evento": "Aumento de casos confirmados de Covid-19 em Juiz de Fora, com 44 casos em novembro (maior número do ano) e dois óbitos suspeitos",
+    "evidencias": [
+      "Novembro é o mês do ano com mais casos confirmados de Covid-19 em Juiz de Fora. Segundo a Secretaria de Saúde (SS), até o dia 24 do mês, foram confirmados 44 casos da doença.",
+      "A partir de outubro, porém, os números voltaram a subir, passando de oito casos para 44 em novembro, o maior registro do ano até o momento.",
+      "Além dos casos confirmados, o Departamento de Vigilância Epidemiológica do município também investiga dois óbitos suspeitos por Covid-19 registrados em novembro deste ano."
+    ],
+    "doenca_agravo": [
+      "covid-19"
+    ],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "até o dia 24 do mês",
+    "incertezas": [
+      "Causa dos óbitos suspeitos não informada: apresentam outras condições clínicas graves",
+      "Números de casos confirmados em outros meses não detalhados",
+      "Não há informação sobre a relação entre os óbitos suspeitos e a Covid-19 (embora se diga que testaram positivo)"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia relata um aumento de casos confirmados de Covid-19 em Juiz de Fora, com 44 casos em novembro (maior número do ano) e dois óbitos suspeitos investigados. É um evento concreto de saúde em Minas Gerais que merece atenção da vigilância.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:40:49-03:00",
+      "tempo_inferencia_s": 27.96,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5294,
+      "tokens_saida": 435
+    }
+  },
+  {
+    "id_noticia": "03be9b9c1c6dbea663769f5cb7b2e7b889fc5844",
+    "evento": "Carro capota várias vezes após despencar de barranco de 70 metros, deixando três homens feridos em Muriaé",
+    "evidencias": [
+      "Três homens, de 28, 28 e 37 anos, ficaram feridos depois que um carro capotou várias vezes e caiu de uma altura de aproximadamente 70 metros, nesta quinta-feira (26), em Muriaé, na Zona da Mata mineira.",
+      "Segundo o Corpo de Bombeiros, o motorista perdeu o controle da direção enquanto descia uma ladeira.",
+      "De acordo com o Serviço de Atendimento Móvel de Urgência (Samu), um dos homens, de 28 anos, sofreu traumatismo cranioencefálico (TCE) e escoriações no rosto."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Muriaé"
+    ],
+    "data_evento": "nesta quinta-feira (26)",
+    "incertezas": [
+      "Causas do acidente ainda em investigação",
+      "Nenhum detalhe sobre a altura exata do barranco"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um acidente de carro que deixou três homens feridos em Muriaé, Minas Gerais. Não há menção a doenças ou riscos coletivos específicos, mas o evento é um desastre com dano físico. Como não há risco coletivo para saúde (não há doença transmissível ou contaminação), a categoria desastre não se aplica. O desastre é um evento natural ou causado pelo homem com dano, mas aqui o dano é específico a três pessoas, não a população em geral. Portanto, não há categoria relevante.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:41:17-03:00",
+      "tempo_inferencia_s": 25.52,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4911,
+      "tokens_saida": 432
+    }
+  },
+  {
+    "id_noticia": "e217e2a69aea986fe084b3bbca6dcc697d9dae22",
+    "evento": "Batida de frente entre motociclista e caminhão na MG-285, em Astolfo Dutra, resultando em morte de um motociclista e ferimentos leves em outro",
+    "evidencias": [
+      "Um motociclista de 30 anos morreu depois de bater de frente com um caminhão na rodovia MG-285, altura do km 81, em Astolfo Dutra, na Zona da Mata mineira.",
+      "Outro motociclista, de mesma idade, caiu no asfalto quando desviou do mesmo caminhão, e sofreu ferimentos leves.",
+      "O acidente aconteceu na quarta-feira (25), quando os dois sentidos da rodovia foram bloqueados para obras de reforma na pista de rolamento."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Astolfo Dutra"
+    ],
+    "data_evento": "na quarta-feira (25)",
+    "incertezas": [
+      "Causa exata do acidente não informada",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "O acidente envolveu morte e ferimentos, mas é um evento de violência (acidente de trânsito) que não está dentro do escopo de vigilância em saúde pública. Segundo os princípios, violência e crimes estão fora do escopo.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:41:42-03:00",
+      "tempo_inferencia_s": 22.21,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5002,
+      "tokens_saida": 351
+    }
+  },
+  {
+    "id_noticia": "91b436c66c7fc5f9226381add2c9889747f16269",
+    "evento": "Motociclista de 22 anos morre após colidir com caminhão na MGC-265, em Tocantins",
+    "evidencias": [
+      "Uma motociclista de 22 anos morreu após bater na lateral esquerda de um caminhão acoplado a um semirreboque na MGC-265, na altura do km 91, em Tocantins, na Zona da Mata mineira.",
+      "A ocorrência foi registrada na quarta-feira (25).",
+      "O teste do etilômetro no motorista do caminhão não apontou ingestão de álcool."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Tocantins"
+    ],
+    "data_evento": "na quarta-feira (25)",
+    "incertezas": [
+      "Localização exata do acidente não confirmada",
+      "Causa exata do acidente não informada"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um acidente de trânsito que resultou em morte de uma pessoa, mas não há relação com saúde pública ou eventos que afetem a população. A localidade mencionada é Tocantins, que não está em Minas Gerais, e o evento não envolve doenças, produtos ou serviços de saúde.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:42:05-03:00",
+      "tempo_inferencia_s": 20.12,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4841,
+      "tokens_saida": 328
+    }
+  },
+  {
+    "id_noticia": "f2f109a9afa239c6c9d294706d8b4b4a123dff17",
+    "evento": "Carro alagado em Juiz de Fora devido a chuva forte, com riscos para motoristas e orientações sobre seguro",
+    "evidencias": [
+      "Ruas alagadas e carros parcialmente submersos estão entre os riscos enfrentados por motoristas durante temporais. Em Juiz de Fora, a chuva forte deixou veículos debaixo d’água em diferentes pontos da cidade.",
+      "Na noite de segunda-feira (23), em uma das ocorrências, os bombeiros foram acionados para avaliar um carro que estava com água até a altura do capô e permanecia com as luzes acesas.",
+      "A cidade registrou 76,5 milímetros de chuva na noite de domingo (22) e voltou a ser atingida por um temporal na segunda-feira (23)."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na noite de domingo (22) e na segunda-feira (23)",
+    "incertezas": [
+      "Nível de água não especificado em relação à altura do capô",
+      "Não há informação sobre quantos carros foram afetados",
+      "Não há detalhes sobre a extensão do dano aos veículos"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A chuva forte causou alagamentos em Juiz de Fora, com carros parcialmente submersos, o que constitui um evento natural com dano à população. O texto descreve eventos já ocorridos (chuva e alagamentos) e não é uma previsão do tempo.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:42:25-03:00",
+      "tempo_inferencia_s": 27.28,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5542,
+      "tokens_saida": 408
+    }
+  },
+  {
+    "id_noticia": "c4cd2f083808b68cae0e365a5979977e55d5f918",
+    "evento": "Vítima de estupro virtual em Juiz de Fora relata medo após chantagens com fotos íntimas",
+    "evidencias": [
+      "A mulher de Juiz de Fora que foi vítima de estupro virtual disse ter vivido com medo após ser ameaçada pelo homem que usava imagens íntimas dela para exigir conteúdos de teor sexual",
+      "O crime, segundo a Polícia Civil, ocorre quando uma pessoa utiliza ameaças, intimidação ou chantagem para constranger outra a produzir, enviar ou praticar atos de conteúdo sexual pela internet",
+      "Ele falou que tinha fotos íntimas minhas, que eu não sei onde ele conseguiu essas fotos. Falava várias e várias vezes que, se eu não fizesse o que ele queria, ia divulgá-las"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na semana passada",
+    "incertezas": [
+      "Causa da ameaça não informada",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia relata um evento específico de estupro virtual em Juiz de Fora, mas não envolve doenças, produtos ou serviços contaminados, desastres ou falhas de serviços de saúde. O foco é violência digital, que está fora do escopo da vigilância epidemiológica em Minas Gerais.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:42:52-03:00",
+      "tempo_inferencia_s": 25.27,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5649,
+      "tokens_saida": 358
+    }
+  },
+  {
+    "id_noticia": "3e17fb9e4234385f920d4bab971727b11dae003e",
+    "evento": "Entregadora de aplicativo fica ilhada durante enchente e se agarra a poste para não ser arrastada em Juiz de Fora",
+    "evidencias": [
+      "Uma entregadora de aplicativo precisou se abraçar a um poste durante a enchente causada pela tempestade de segunda-feira (23), em Juiz de Fora",
+      "Vídeos que circulam nas redes sociais mostram a trabalhadora ilhada no meio da Avenida Rio Branco, uma das principais da cidade, no bairro Alto dos Passos",
+      "A entregadora ficou ilhada no meio da avenida, próximo ao gradil da passagem de pedestres. Em determinado momento, precisou se abraçar a um poste para não ser arrastada pela correnteza"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "de segunda-feira (23)",
+    "incertezas": [
+      "Não se sabe se há dano físico à entregadora",
+      "Não se sabe se há risco para outras pessoas além da entregadora"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A chuva causou enchentes em Juiz de Fora, resultando em uma pessoa ficar ilhada e se agarrar a um poste para não ser arrastada pela correnteza. O evento já causou dano físico à pessoa e envolveu estruturas (postes) e pessoas.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:43:17-03:00",
+      "tempo_inferencia_s": 22.64,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5051,
+      "tokens_saida": 366
+    }
+  },
+  {
+    "id_noticia": "e121fc6ef97a7fc704df7da6b9fc0a60c6d00b09",
+    "evento": "Acidente entre carro e moto na MG-124 resultando em morte do pai e ferimento grave do filho",
+    "evidencias": [
+      "Conforme informações do Corpo de Bombeiros, a motocicleta, após bater em um Jeep Compass, foi parar às margens da rodovia, dentro de um buraco de aproximadamente dois metros de profundidade.",
+      "O homem mais velho morreu na hora. O rapaz foi socorrido em estado gravíssimo, inconsciente, com fraturas de tíbia e fêmur nas duas pernas e suspeita de fratura de bacia, e encaminhado ao Hospital Santa Isabel, em Ubá.",
+      "Conforme a Polícia Militar, o rapaz não tinha Carteira Nacional de Habilitação (CNH) para conduzir a motocicleta."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Ubá"
+    ],
+    "data_evento": null,
+    "incertezas": [
+      "Data do acidente não informada",
+      "Causa exata do acidente não informada",
+      "Situação atual do paciente no hospital não informada"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um acidente de trânsito que resultou em morte e ferimentos graves, mas não envolve doenças ou produtos que possam afetar a saúde coletiva. A localidade Ubá está em Minas Gerais, mas o evento não se enquadra nas categorias de vigilância epidemiológica ou de saúde pública, pois não há risco coletivo ou evento com impacto na saúde da população.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:43:40-03:00",
+      "tempo_inferencia_s": 24.03,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4965,
+      "tokens_saida": 392
+    }
+  },
+  {
+    "id_noticia": "6dbccb5401b597f18b502f41a1fa5045f4396482",
+    "evento": "Presão de um foragido condenado a 20 anos por estupro de vulnerável em Senador Firmino",
+    "evidencias": [
+      "Um homem, condenado a 20 anos de prisão por estupro de vulnerável, foi preso pela Polícia Federal nesta quarta-feira (25), em Senador Firmino",
+      "Ele estava foragido da Justiça",
+      "Contra ele havia um mandado de prisão definitiva expedido pela Vara de Família, Infância, Juventude e Violência Doméstica e Familiar contra a Mulher da Comarca de Ubá"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Senador Firmino"
+    ],
+    "data_evento": "nesta quarta-feira (25)",
+    "incertezas": [
+      "Causa da prisão não informada (apenas mandado de prisão)",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia relata a prisão de um foragido condenado por estupro de vulnerável, mas não há indicação de risco coletivo para outras pessoas, já que é um caso individual de violência criminal. Segundo os princípios, crimes e violência estão fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:44:04-03:00",
+      "tempo_inferencia_s": 19.7,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4842,
+      "tokens_saida": 324
+    }
+  },
+  {
+    "id_noticia": "a7d4281e782a8e36cb28a7b05ce45ae6f06cc838",
+    "evento": "Indicação de estupro de vulnerável por dois irmãos em Barbacena, com prisão preventiva",
+    "evidencias": [
+      "Os irmãos Thiago Pereira Paiva e Bruno Pereira Paiva foram indiciados por estupro de vulnerável contra uma mulher de 30 anos, em Barbacena, na região do Campo das Vertentes.",
+      "O caso aconteceu na madrugada de 15 de novembro, depois de um evento realizado na cidade.",
+      "A mulher relatou à polícia que, em determinado momento, perdeu a lembrança dos acontecimentos e recuperou a consciência já no quarto, onde percebeu que os dois irmãos mantinham relações sexuais com ela."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Barbacena"
+    ],
+    "data_evento": "na madrugada de 15 de novembro",
+    "incertezas": [
+      "Causa do estupro não informada",
+      "Possível estupro coletivo não confirmado",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um caso de estupro de vulnerável, mas não há indicação de risco coletivo ou evento epidemiológico. A violência e crimes estão fora do escopo da vigilância baseada em eventos em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:44:24-03:00",
+      "tempo_inferencia_s": 23.48,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5449,
+      "tokens_saida": 339
+    }
+  },
+  {
+    "id_noticia": "f5b0279f5f3dcbbc7bda698ee5c7a3967a2924d1",
+    "evento": null,
+    "evidencias": [
+      "Tem gente que não abre mão da árvore de Natal. Outros capricham no pisca-pisca e há quem espalhe Papai Noel pela casa inteira!",
+      "O que não pode faltar em uma decoração de Natal?",
+      "Montou uma árvore diferente? Inventou um enfeite criativo ou transformou a casa em um verdadeiro cenário de Natal?"
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "É uma enquete sobre decoração de Natal, sem eventos concretos ou problemas de saúde. Não há casos de doenças, produtos contaminados ou eventos que afetem a população de Minas Gerais.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:44:47-03:00",
+      "tempo_inferencia_s": 14.51,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4962,
+      "tokens_saida": 208
+    }
+  },
+  {
+    "id_noticia": "f74eb00fc49421ca68f4544d9c105855bcd149b4",
+    "evento": "Reabertura da Catedral Basílica de Nossa Senhora do Pilar em São João del Rei após restauração",
+    "evidencias": [
+      "A Catedral Basílica de Nossa Senhora do Pilar, em São João del Rei, no Campo das Vertentes, foi reaberta neste domingo (13), após permanecer fechada desde outubro de 2024 para obras de restauração",
+      "A cerimônia reuniu autoridades civis e religiosas e contou com a participação da Orquestra Ribeiro Bastos",
+      "A restauração foi realizada pelo Instituto do Patrimônio Histórico e Artístico Nacional (Iphan), com recursos do Governo Federal, por meio do Novo Programa de Aceleração do Crescimento (PAC), na modalidade Cidades Históricas"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "São João del Rei"
+    ],
+    "data_evento": "este domingo (13)",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve a reabertura de uma igreja após restauração, mas não menciona nenhum evento de saúde, doença, produto contaminado ou desastre que possa afetar a população. É um evento cultural e histórico, fora do escopo de vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:45:02-03:00",
+      "tempo_inferencia_s": 21.99,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4952,
+      "tokens_saida": 334
+    }
+  },
+  {
+    "id_noticia": "77e40a9d0a347b7f466fcf515f959b5eae8a3ec1",
+    "evento": "Tamanduá resgatado de dentro de casa após entrar no imóvel e se esconder atrás de árvore de Natal",
+    "evidencias": [
+      "Um tamanduá precisou ser resgatado de dentro de uma casa após entrar no imóvel e se esconder atrás de uma árvore de Natal",
+      "O caso aconteceu na Rua Josefina Ladeira, no Centro de Santos Dumont, na Zona da Mata mineira, na noite de sábado (12)",
+      "O Corpo de Bombeiros foi acionado para fazer a captura segura do tamanduá"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Santos Dumont"
+    ],
+    "data_evento": "na noite de sábado (12)",
+    "incertezas": [
+      "Causa da entrada do tamanduá não informada",
+      "Não se sabe se há risco para outras pessoas",
+      "Animal não foi confirmado como tamanduá (pode ser gambá)"
+    ],
+    "categorias": [
+      "epizootia"
+    ],
+    "justificativa": "O tamanduá é um animal que pode causar risco para a saúde humana se houver contato, mas o evento não envolve doença transmissível ou morte. A Zona da Mata mineira está em Minas Gerais, então o evento ocorre no estado. A categoria epizootia se aplica porque há um evento com animais que pode ter risco para a saúde humana.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:45:24-03:00",
+      "tempo_inferencia_s": 24.38,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5151,
+      "tokens_saida": 366
+    }
+  },
+  {
+    "id_noticia": "f910322d480d2e3c66cd0c76952bed933d006b6d",
+    "evento": "Evento que marca 10 anos do projeto 'Presos na Missa' em Juiz de Fora, com reencontro de detentos e familiares",
+    "evidencias": [
+      "Há dez anos, o projeto ‘Presos na Missa’ aproxima pessoas privadas de liberdade da Igreja, fortalece vínculos familiares e contribui para a reinserção social em Juiz de Fora",
+      "Na celebração que marcou os dez anos do projeto na Catedral, cerca de 60 presos dos regimes fechado e semiaberto participaram da missa",
+      "A liberdade de escolher estar ali"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "Há dez anos",
+    "incertezas": [
+      "Data específica do evento não informada",
+      "Número exato de participantes não informado"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento comemorativo de 10 anos de um projeto social em Juiz de Fora, sem relação com eventos de saúde, doenças ou riscos coletivos. É um evento de natureza social e religiosa, não um evento de saúde pública que mereça vigilância.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:45:48-03:00",
+      "tempo_inferencia_s": 27.39,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6762,
+      "tokens_saida": 312
+    }
+  },
+  {
+    "id_noticia": "8faa1b8e5b38be4f353bd4bc0d54cc6d8e5584b4",
+    "evento": "Buracos em ruas de Juiz de Fora causados por desgaste do pavimento, com ação da Prefeitura",
+    "evidencias": [
+      "Caminhão cai dentro de buraco que se abriu no Bairro Bandeirantes, em Juiz de Fora",
+      "Na última quinta-feira (19), um caminhão ficou preso após ser engolido por uma cratera no Bairro Bandeirantes",
+      "No início do mês, outro buraco se abriu no Bairro Progresso depois que o asfalto cedeu após um temporal",
+      "O buraco começa muito antes da chuva. Normalmente, já existe alguma fragilidade no pavimento, como trincas, problemas de drenagem, falhas nas camadas inferiores ou simplesmente o desgaste causado pelo tempo de uso",
+      "A água entra pelas fissuras e alcança as camadas inferiores, saturando a base. Com a passagem dos veículos, esse material vai sendo desgastado e removido, formando vazios",
+      "Em algumas vias mais movimentadas o estado de conservação já pode ser considerado ruim. Em regiões mais afastadas dos principais corredores de trânsito, existem trechos em situação ainda pior, que demandam intervenções mais profundas",
+      "Em nota, a Prefeitura de Juiz de Fora informou que as equipes da Empav estão mobilizadas em serviços de tapa-buracos e recomposição asfáltica em diferentes regiões da cidade",
+      "somente nesta quarta-feira (25), os trabalhos estavam programados para cerca de 25 bairros"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "entre a última quinta-feira (19) e esta quarta-feira (25)",
+    "incertezas": [
+      "Causa exata dos buracos não informada",
+      "Nível de desgaste das vias não especificado",
+      "Quantidade de buracos reparados não informada"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A notícia descreve buracos em ruas de Juiz de Fora causados por desgaste do pavimento, com ação da Prefeitura. Embora a chuva não seja a causa principal, os buracos já causaram dano físico (caminhão preso) e exigem reparos, o que se enquadra no desastre.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:46:15-03:00",
+      "tempo_inferencia_s": 37.34,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5557,
+      "tokens_saida": 606
+    }
+  },
+  {
+    "id_noticia": "4b2d8162da34a10d1927cf64ad98cdad057a04f3",
+    "evento": "Descoberta de nova espécie de besouro (Neobyrrhodes filipei) em Ubá, dependente de fungo para sobreviver",
+    "evidencias": [
+      "O estudante Breno da Silva descobriu uma nova espécie de besouro em 2024, quando cursava Ciências Biológicas na Universidade Estadual de Minas Gerais (Uemg), em Ubá",
+      "Dois anos depois, a descoberta foi reconhecida oficialmente, com a publicação da descrição da espécie, batizada de Neobyrrhodes filipei, na revista Zootaxa",
+      "Breno já identificou que a larva desta espécie de besouro precisa da orelha de pau para se alimentar e abrigar"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Ubá"
+    ],
+    "data_evento": "em 2024",
+    "incertezas": [
+      "A espécie ainda não foi localizada em outros fragmentos de mata",
+      "Não há informações sobre se a espécie é ameaçada ou se há risco para a saúde humana",
+      "Apenas indivíduos machos foram analisados, sem identificação de diferenças entre fêmeas e machos"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma descoberta científica de uma nova espécie de besouro, sem relação com eventos de saúde pública ou risco para pessoas. É um relato de pesquisa científica, não um evento com impacto na saúde coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:46:53-03:00",
+      "tempo_inferencia_s": 26.14,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5616,
+      "tokens_saida": 391
+    }
+  },
+  {
+    "id_noticia": "d2fe234459fff0b1dd302e85852c2db72487c10d",
+    "evento": "Homem preso por violência doméstica, quebrando vidros do carro da ex-companheira e danificando a viatura policial",
+    "evidencias": [
+      "Um homem de 24 anos foi preso por violência doméstica na tarde deste sábado (12), no Bairro Palmeiras, em Miradouro, na Zona da Mata mineira",
+      "ele quebrou os vidros do carro da ex-companheira com uma chave de roda após uma briga motivada por ciúmes",
+      "O homem passou por atendimento médico e, em seguida, foi encaminhado à Delegacia de Polícia Civil de Plantão, em Muriaé"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Miradouro"
+    ],
+    "data_evento": "nesta sábado (12)",
+    "incertezas": [
+      "Causa da violência doméstica não informada",
+      "Se houve danos além dos vidros do carro e da viatura policial"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um caso de violência doméstica, mas violência e crimes estão fora do escopo da vigilância em saúde pública, conforme os princípios estabelecidos.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:47:19-03:00",
+      "tempo_inferencia_s": 18.3,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4838,
+      "tokens_saida": 308
+    }
+  },
+  {
+    "id_noticia": "073847b62b49c55b9097317fe35983e397d0d29f",
+    "evento": "Rocha de 1 tonelada invadiu apartamento em condomínio em Juiz de Fora, com interdição de dois blocos e retirada de 120 moradores",
+    "evidencias": [
+      "Uma pedra de aproximadamente uma tonelada invadiu um apartamento após um desprendimento de rochas em um condomínio na Avenida Olegário Maciel, no Bairro Paineiras, em Juiz de Fora, na madrugada deste sábado (12)",
+      "Por causa do risco de novos rolamentos de pedras, dois blocos foram interditados preventivamente e cerca de 120 moradores precisaram deixar suas casas",
+      "Na madrugada deste sábado, uma rocha de aproximadamente seis metros por quatro metros se soltou do Morro do Cristo e caiu no fosso construído para receber esse tipo de material"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na madrugada deste sábado (12)",
+    "incertezas": [
+      "Não há informação sobre a causa do desprendimento rochoso",
+      "Não há detalhes sobre as obras de segurança a serem realizadas",
+      "Não há informação sobre a responsabilidade legal por não realização de manutenções"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O evento é um desastre natural (desprendimento de rochas) que causou dano físico a um apartamento e interdição de dois blocos em Juiz de Fora, com impacto na população. Não é uma previsão do tempo ou alerta meteorológico, mas um evento com dano concreto.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:47:37-03:00",
+      "tempo_inferencia_s": 26.26,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5359,
+      "tokens_saida": 416
+    }
+  },
+  {
+    "id_noticia": "eace74555377f10a9376f48614a1e0990a7bdbbe",
+    "evento": "Carro atinge portão da Igreja São Cristóvão em Juiz de Fora após colisão com moto",
+    "evidencias": [
+      "Um carro atingiu o portão da Igreja São Cristóvão, no Bairro Centenário, em Juiz de Fora, após bater em uma moto nesta sexta-feira (11)",
+      "Nas imagens, é possível ver o momento em que um motociclista passa por uma sinalização de parada obrigatória sem parar",
+      "O morador, que também é presidente da Associação de Moradores do Bairro Centenário, disse que já enviou diversos protocolos à Prefeitura solicitando o reforço da sinalização na via"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "nesta sexta-feira (11)",
+    "incertezas": [
+      "Causa exata do acidente não informada",
+      "Não se sabe se há risco para outras pessoas além do motorista da moto",
+      "Medidas específicas para evitar novos acidentes não confirmadas"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um acidente de trânsito que causou danos a um portão de igreja, mas não envolve doenças, produtos contaminados ou falhas de serviços de saúde. A notícia não menciona risco coletivo para saúde ou dano físico que afete muitas pessoas além do acidente específico. O evento ocorre em Juiz de Fora, Minas Gerais, mas não se enquadra nas categorias de vigilância epidemiológica ou serviços de saúde.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:48:04-03:00",
+      "tempo_inferencia_s": 24.43,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5098,
+      "tokens_saida": 406
+    }
+  },
+  {
+    "id_noticia": "15abef314390b277f33b9aa11c5c1479e5d3e07f",
+    "evento": null,
+    "evidencias": [
+      "Duas estudantes mineiras estão entre os finalistas do Prêmio LED Globo 2027 pela criação da Olimpíada Feminina de Biologia (OFB), iniciativa pioneira no mundo",
+      "Kelly é de Mariana e, Luiza, de Juiz de Fora",
+      "Existiam outras olimpíadas femininas. No Brasil, a gente tem Quimeninas, que é a Olimpíada Feminina de Química, e o Torneio Feminino de Física, mas não existia nenhuma de Biologia",
+      "As ações do projeto já abrangem meninas de 12 países, apesar do público-alvo ser, principalmente, brasileiras",
+      "A OBF está entre as 15 finalistas da premiação, selecionada entre os 80 projetos inscritos"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Mariana",
+      "Juiz de Fora"
+    ],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma iniciativa educativa e uma competição de estudantes, mas não relata um evento concreto de saúde pública (como surto, caso, contaminação ou falha de serviço). É uma história de pessoas e uma ação de voluntariado sem impacto direto na saúde coletiva ou evento epidemiológico.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:48:28-03:00",
+      "tempo_inferencia_s": 24.96,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5803,
+      "tokens_saida": 352
+    }
+  },
+  {
+    "id_noticia": "c30e53d9b965fae07605052456f73b0df2e26307",
+    "evento": "Celebração de aniversário de 80 anos de Wanderly Torres com serenata, após cirurgia",
+    "evidencias": [
+      "Uma serenata, cerca de 100 pessoas reunidas e uma homenagem preparada com muito carinho. Foi assim que a professora aposentada Wanderly Torres celebrou seus 80 anos em Muriaé, na Zona da Mata mineira.",
+      "A surpresa foi organizada pela família e reuniu amigos e parentes para demonstrar o carinho pela aniversariante, recém-operada.",
+      "Como os dois não teriam condições de participar de uma festa tradicional, Giseli decidiu organizar uma surpresa para que a data não passasse em branco."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Muriaé"
+    ],
+    "data_evento": null,
+    "incertezas": [
+      "Data do aniversário não informada",
+      "Causa da cirurgia não informada",
+      "Condições de saúde da aniversariante após cirurgia não detalhadas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma celebração pessoal de aniversário de uma idosa após cirurgia, sem risco coletivo ou evento epidemiológico. Não há indicação de doença, contaminação ou impacto na saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:48:53-03:00",
+      "tempo_inferencia_s": 22.1,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5310,
+      "tokens_saida": 339
+    }
+  },
+  {
+    "id_noticia": "4677db30798274bdb36bc7125e9df59832729f1d",
+    "evento": "Acidente em ônibus rodoviário com cinco mortes e 22 feridos em Juiz de Fora, furto de obra de Picasso e morte do cachorro Pablo",
+    "evidencias": [
+      "Cinco pessoas morreram e outras 22 ficaram feridas após um ônibus rodoviário capotar no último fim de semana, na BR-040, em Juiz de Fora",
+      "O acidente aconteceu na altura do km 791, no bairro Vale dos Lírios",
+      "Um peixe que também funciona como jarro. Essa é uma das particularidades de Sujet Poisson, obra de Pablo Picasso desaparecida do Museu de Arte Murilo Mendes (MAMM), em Juiz de Fora"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "no último fim de semana",
+    "incertezas": [
+      "Data exata do acidente não informada",
+      "Causa da morte do cachorro não informada",
+      "Causa do furto da obra não informada"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O acidente em ônibus rodoviário causou mortes e feridos em Juiz de Fora, que é um evento com dano à população. O furto de obra de arte e a morte do cachorro são eventos separados, mas o acidente principal é um desastre com impacto na população.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:49:15-03:00",
+      "tempo_inferencia_s": 23.98,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5392,
+      "tokens_saida": 371
+    }
+  },
+  {
+    "id_noticia": "7ba1c134a1f7784b19821ea7bc82abe33eb007cd",
+    "evento": "Aumento da passagem de ônibus em Juiz de Fora de R$ 3,75 para R$ 6, entrando em vigor na terça-feira (15)",
+    "evidencias": [
+      "A Prefeitura de Juiz de Fora informou que o aumento da passagem de ônibus, de R$ 3,75 para R$ 6, entrará em vigor na terça-feira (15)",
+      "Até então, o reajuste seria aplicado a partir da segunda (14)",
+      "Nesta sexta, com o reajuste anunciado, a Prefeitura e o Consórcio Via JF garantiram a circulação de 100% da frota e a retomada de horários e itinerários que estavam alterados desde o dia 1º de dezembro"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na terça-feira (15)",
+    "incertezas": [
+      "Data do início do reajuste não confirmada: até a segunda (14) ou na terça (15)",
+      "Causa da crise do transporte público não informada",
+      "Valor da dívida do sistema não confirmado: R$ 136 milhões ou outro valor"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia relata um aumento de tarifa de ônibus em Juiz de Fora, mas não há indicação de dano à saúde ou risco coletivo. É uma mudança na tarifa de transporte público, que não se enquadra nas categorias de vigilância epidemiológica ou de saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:49:39-03:00",
+      "tempo_inferencia_s": 26.77,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5564,
+      "tokens_saida": 406
+    }
+  },
+  {
+    "id_noticia": "fadac8e791240e3b76a8646a0fc93f554ad446f1",
+    "evento": "Conserto do relógio da Estação Ferroviária de São João del Rei, que voltou a funcionar após 20 anos",
+    "evidencias": [
+      "O relógio da Estação Ferroviária de São João del Rei, que estava parado desde 2006, voltou a funcionar nesta quinta-feira (10)",
+      "João Victor pediu ajuda a William para trocar uma lâmpada que ilumina o relógio",
+      "O maquinista montou novamente o mecanismo e percebeu que os ponteiros voltaram a girar"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "São João del Rei"
+    ],
+    "data_evento": "nesta quinta-feira (10)",
+    "incertezas": [
+      "Causa do problema não informada",
+      "Mecanismo original não foi consertado (ainda há plano para isso)"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um conserto de um relógio histórico, que não tem relação com saúde pública ou risco coletivo. A notícia não menciona doenças, produtos contaminados, falhas de serviços de saúde ou eventos que afetem a população em termos de saúde.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:50:06-03:00",
+      "tempo_inferencia_s": 21.2,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5370,
+      "tokens_saida": 311
+    }
+  },
+  {
+    "id_noticia": "7c765e93a739b1469a0dea5a2ead58369a0cce6b",
+    "evento": "Viagens especiais de Natal no trem turístico Maria Fumaça entre São João del Rei e Tiradentes",
+    "evidencias": [
+      "A Maria Fumaça que liga São João del Rei a Tiradentes, no Campo das Vertentes, fará viagens especiais de Natal até o fim do mês.",
+      "Os passeios são organizados pela Associação Brasileira de Preservação Ferroviária (ABPF), responsável pela operação da locomotiva desde o mês de outubro.",
+      "As viagens acontecem às sextas, sábados e domingos e algumas também à noite."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "São João del Rei",
+      "Tiradentes"
+    ],
+    "data_evento": "até o fim do mês",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve viagens especiais de Natal no trem turístico Maria Fumaça, que ocorrem em São João del Rei e Tiradentes, no Campo das Vertentes, Minas Gerais. Não há evento de saúde, doença ou dano à população descrito. É um evento turístico organizado por uma associação, sem risco à saúde coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:50:27-03:00",
+      "tempo_inferencia_s": 19.02,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5059,
+      "tokens_saida": 305
+    }
+  },
+  {
+    "id_noticia": "dbda8248cc01f72802d6c50b920ecaafd9a2a065",
+    "evento": "Suspensão da sessão pública para abertura de propostas da licitação de concessão de transporte público em Juiz de Fora após reajuste de 60% na tarifa",
+    "evidencias": [
+      "A sessão pública para a abertura de propostas referente à licitação de concessão do serviço de transporte público em Juiz de Fora, que aconteceria em 22 de dezembro, foi suspensa",
+      "O comunicado, publicado um dia após o anúncio de reajuste de 60% da tarifa de ônibus, afirma que \"a medida permitirá adequar o texto do edital às necessidades de reequilíbrio do sistema, atualmente em andamento\"",
+      "A passagem de ônibus em Juiz de Fora vai aumentar de R$ 3,75 para R$ 6 a partir da próxima segunda-feira (14)"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "22 de dezembro",
+    "incertezas": [
+      "Data do reajuste da tarifa não informada com precisão",
+      "Causa exata da suspensão da sessão de abertura de propostas não informada",
+      "Valor da dívida do sistema de transporte público não confirmado pela Prefeitura"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma suspensão de sessão de licitação de transporte público em Juiz de Fora, mas não menciona eventos de saúde, doenças, produtos contaminados ou desastres que afetem a população. O foco é na gestão de transporte público, que não se enquadra nas categorias de vigilância epidemiológica ou saúde pública definidas.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:50:46-03:00",
+      "tempo_inferencia_s": 27.85,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5599,
+      "tokens_saida": 432
+    }
+  },
+  {
+    "id_noticia": "9e02be99383100a38bbbebde5c787f267e4ad70c",
+    "evento": "Queda de nascimentos, mortes e divórcios em Juiz de Fora em 2025",
+    "evidencias": [
+      "Juiz de Fora registrou queda no número de nascimentos, morte se divórcios em 2025",
+      "Foram contabilizados 5.131 registros de nascimento, uma redução de aproximadamente 3,8% em relação ao ano anterior",
+      "Juiz de Fora registrou 1.125 divórcios e 2.730 casamentos em 2025"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "2025",
+    "incertezas": [
+      "Não há informação sobre a causa da queda",
+      "Não há informação sobre se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia relata dados estatísticos sobre nascimentos, mortes e divórcios em Juiz de Fora, mas não descreve um evento com risco coletivo para saúde ou serviços. É um relato de tendências estatísticas, não um evento concreto com impacto na saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:51:14-03:00",
+      "tempo_inferencia_s": 21.76,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5736,
+      "tokens_saida": 304
+    }
+  },
+  {
+    "id_noticia": "0cc3164bb3e3a5a5c2974d5fb4d6fdd6876e34f4",
+    "evento": "Presença de um motorista preso por dirigir caminhão roubado que carregava R$ 4 milhões em remédios",
+    "evidencias": [
+      "O motorista de um caminhão que transportava uma carga de remédios avaliada em R$ 4 milhões foi preso na MGC-393, na altura do km 1, em Pirapetinga, na Zona da Mata mineira, na quinta-feira (10)",
+      "A suspeita é que o veículo tenha sido roubado em Sapucaia, no Rio de Janeiro",
+      "Quando a corporação solicitou a parada do caminhão, o condutor de 49 anos parecia nervoso, conforme informações da PMRv"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Pirapetinga",
+      "Sapucaia"
+    ],
+    "data_evento": "na quinta-feira (10)",
+    "incertezas": [
+      "Localização exata do roubo não informada",
+      "Causa do nervosismo do condutor não informada",
+      "Se o caminhão foi realmente roubado em Sapucaia (Rio de Janeiro) ou se foi um roubo em Minas Gerais"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento de presenção de um motorista preso por dirigir um caminhão roubado com remédios, mas não há indicação de risco para saúde pública ou eventos que afetem a população em Minas Gerais. O roubo ocorreu em Sapucaia, no Rio de Janeiro, fora de Minas Gerais.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:51:36-03:00",
+      "tempo_inferencia_s": 23.11,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4940,
+      "tokens_saida": 401
+    }
+  },
+  {
+    "id_noticia": "5756a21ffd1b5971973636fe7dcf7aa5f3708ef9",
+    "evento": "Aumento da tarifa de ônibus em Juiz de Fora de R$ 3,75 para R$ 6, com paralisação dos serviços e dívida de R$ 136 milhões",
+    "evidencias": [
+      "A passagem de ônibus em Juiz de Fora vai passar de R$ 3,75 para R$ 6 a partir da próxima segunda-feira (14)",
+      "O aumento de 60% foi anunciado pela Prefeitura nesta quinta (10)",
+      "O consórcio afirma que a Prefeitura acumula uma dívida de R$ 136 milhões, valor atualizado até outubro deste ano"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "a partir da próxima segunda-feira (14)",
+    "incertezas": [
+      "Valor da dívida não confirmado pela Prefeitura",
+      "Causa do desequilíbrio financeiro não totalmente esclarecida",
+      "Nenhum caso de saúde ou evento de risco coletivo mencionado"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um aumento de tarifa e dívida financeira entre prefeitura e consórcio, mas não há evento de saúde, doença ou risco coletivo. O foco é financeiro e não é um evento de saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:51:59-03:00",
+      "tempo_inferencia_s": 23.95,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5522,
+      "tokens_saida": 356
+    }
+  },
+  {
+    "id_noticia": "9db94636791f1f9ef9d305827a314e75bbfcf550",
+    "evento": "Lista de eventos culturais e lazer em Juiz de Fora e região entre 11 e 13 de dezembro",
+    "evidencias": [
+      "O fim de semana chegou, e o g1 reuniu algumas opções de lazer para você curtir em Juiz de Fora e região entre os dias 11 e 13 de dezembro.",
+      "Juiz de Fora",
+      "Exposição | A Democratização do Olhar: Para além da Câmera",
+      "Exposição | Palavras no Silêncio",
+      "Exposição | Costurando Memórias",
+      "De Volta à Terra do Nunca",
+      "Ti Ti Ti da Resenha",
+      "Fest Box",
+      "Tori e Júlia Sízan + Sonora Urbis",
+      "Extravagâncias",
+      "Deu Onda - Summer Eletrohits 2",
+      "Jingle Rock",
+      "Savanna Birthday",
+      "Léo Hénry",
+      "360 nas Alturas",
+      "Sambasert",
+      "Back to 80's",
+      "The Cure | Tribute Rio",
+      "Funk You",
+      "Savanna Convida",
+      "Ingoma",
+      "Nosso Pagode | Tá na Mente",
+      "Grupo Tá na Mente se apresenta em Juiz de Fora neste domingo (13)"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "entre os dias 11 e 13 de dezembro",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma lista de eventos culturais e lazer em Juiz de Fora e região, sem mencionar doenças, produtos contaminados, desastres ou falhas de serviços. É uma agenda de eventos, não um evento epidemiológico ou de saúde coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:52:23-03:00",
+      "tempo_inferencia_s": 35.66,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6689,
+      "tokens_saida": 461
+    }
+  },
+  {
+    "id_noticia": "804a655cb784e211f05a9c5b7b3501d24f6cbcce",
+    "evento": "Resgate de filhote de cachorro-do-mato preso em piscina vazia em Muriaé, com família da espécie vista próximos",
+    "evidencias": [
+      "Um cachorro-do-mato ficou preso em uma piscina vazia de uma casa no bairro Vila Conceição, em Muriaé, na Zona da Mata mineira, na quinta-feira (10)",
+      "Quando os bombeiros chegaram ao local, havia um banco de madeira e uma tábua dentro da piscina, que foram colocados na tentativa de facilitar a saída do animal, mas sem sucesso",
+      "O proprietário do imóvel informou à corporação que o filhote teria entrado sozinho na piscina, mas não conseguiu sair. Ele relatou ter visto uma fêmea adulta e outros filhotes da espécie próximo à casa, que poderiam ser da família do cachorro-do-mato resgatado"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Muriaé"
+    ],
+    "data_evento": "na quinta-feira (10)",
+    "incertezas": [
+      "Não há informação sobre se o cachorro-do-mato é uma espécie que pode causar risco à saúde humana",
+      "Não há informação sobre se a família da espécie está em risco de saúde"
+    ],
+    "categorias": [
+      "epizootia"
+    ],
+    "justificativa": "O evento envolve um cachorro-do-mato (espécie silvestre) preso em piscina vazia, com família da espécie vista próximos. A espécie é considerada potencialmente relevante para vigilância por ser um animal silvestre que pode ter risco para a saúde humana, embora não haja confirmação de doença ou risco específico.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:52:58-03:00",
+      "tempo_inferencia_s": 26.55,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4943,
+      "tokens_saida": 436
+    }
+  },
+  {
+    "id_noticia": "f70fc7fe60259e61505d0b56d87e843fa375d300",
+    "evento": "Idoso de 71 anos admitiu ofensas homofóbicas a funcionário bancário em Juiz de Fora",
+    "evidencias": [
+      "Um funcionário de uma agência bancária, de 34 anos, relatou ter sido alvo de ofensas homofóbicas enquanto trabalhava, na terça-feira (8), no Centro de Juiz de Fora",
+      "De acordo com a PM, o idoso negou ter feito ofensas homofóbicas, mas admitiu parcialmente as agressões verbais",
+      "A Polícia Civil informou que o caso foi registrado como injúria e que, após oitiva, o idoso foi liberado"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na terça-feira (8)",
+    "incertezas": [
+      "Causa das ofensas homofóbicas não informada",
+      "Não se sabe se há risco para outras pessoas",
+      "O idoso admitiu parcialmente as agressões verbais, mas não foi claro se houve ofensas homofóbicas"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um caso de injúria homofóbica, mas não há indicação de risco coletivo para outras pessoas, já que é um caso individual com ação policial. A violência e crimes estão fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:53:25-03:00",
+      "tempo_inferencia_s": 22.22,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4917,
+      "tokens_saida": 357
+    }
+  },
+  {
+    "id_noticia": "70e93e901010f08529e269238dde15f402ef1c3c",
+    "evento": "Presas de 15 pessoas em operação contra facção criminosa ligada ao Comando Vermelho na Zona da Mata",
+    "evidencias": [
+      "Quinze pessoas foram presas durante uma operação contra uma organização criminosa ligada ao Comando Vermelho, realizada na manhã desta quinta-feira (10), em Tocantins, Ubá, e Visconde do Rio Branco, na Zona da Mata, e também em Itamonte, no Sul de Minas, e na cidade do Rio de Janeiro.",
+      "Batizada de 'Eldorado', a operação tem como objetivo combater a atuação do crime organizado, especialmente crimes relacionados ao tráfico de drogas e armas, homicídios, ameaças a agentes públicos e outras práticas violentas.",
+      "Ao todo, foram expedidos 25 mandados judiciais, sendo 12 de prisão preventiva e 13 de busca e apreensão."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Tocantins",
+      "Ubá",
+      "Visconde do Rio Branco",
+      "Itamonte",
+      "Sul de Minas",
+      "Rio de Janeiro"
+    ],
+    "data_evento": "nesta quinta-feira (10)",
+    "incertezas": [
+      "Causa das ameaças a policiais não informada",
+      "Se há risco para outras pessoas não informado"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma operação policial que prendeu pessoas ligadas ao Comando Vermelho, mas não menciona eventos de saúde, doenças ou riscos à saúde coletiva. O foco é crime organizado, não saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:53:47-03:00",
+      "tempo_inferencia_s": 27.02,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5448,
+      "tokens_saida": 406
+    }
+  },
+  {
+    "id_noticia": "a103013e26afe5772834253310c2732ae269ce32",
+    "evento": "Seis pessoas condenadas a penas que somam mais de 119 anos por integrar organização criminosa ligada ao Comando Vermelho em Visconde do Rio Branco",
+    "evidencias": [
+      "Seis pessoas foram condenadas na quarta-feira (9) a penas que, somadas, ultrapassam 119 anos de prisão por integrar uma organização criminosa ligada ao Comando Vermelho em Visconde do Rio Branco, na Zona da Mata mineira",
+      "De acordo com a investigação, os envolvidos também recrutavam adolescentes para vender entorpecentes e recorriam à violência para manter o domínio sobre a região",
+      "A Justiça também determinou que os seis condenados paguem, juntos, R$ 500 mil por danos morais coletivos causados à comunidade"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Visconde do Rio Branco"
+    ],
+    "data_evento": "na quarta-feira (9)",
+    "incertezas": [
+      "Causa da condenação não informada com detalhes",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve condenações de pessoas por crimes criminosa, mas não há relação com saúde, doenças ou eventos que afetem a população em termos de saúde. Eventos de violência e crimes estão fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:54:14-03:00",
+      "tempo_inferencia_s": 22.58,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5027,
+      "tokens_saida": 368
+    }
+  },
+  {
+    "id_noticia": "f0084686dbc34e7459bfa7ab7b482483ce3bc822",
+    "evento": "Concurso de queijo Minas Meia Cura em Juiz de Fora",
+    "evidencias": [
+      "Queijarias e laticínios da região participam da terceira edição do Concurso do Queijo Minas do APL do Caminho Novo e Zona da Mata",
+      "Este ano, o produto escolhido para a disputa é o Queijo Minas Meia Cura",
+      "As avaliações serão feitas por um júri especializado que irá analisar os quesitos: textura, aroma, sabor, conformidade do produto"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "nesta sexta-feira (11)",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "O evento é um concurso de queijos regionais promovido pela Prefeitura de Juiz de Fora, sem impacto na saúde pública ou risco coletivo. Não há indicação de doença, contaminação ou falha de serviço que afete pessoas.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:54:37-03:00",
+      "tempo_inferencia_s": 17.26,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5056,
+      "tokens_saida": 268
+    }
+  },
+  {
+    "id_noticia": "e1d2b597f1f3308127bf7d98a17b2f64c3bae2cb",
+    "evento": "Premiação de cafeterias no Festival Pé de Café 2026 em Juiz de Fora",
+    "evidencias": [
+      "A cafeteria Reza Brava conquistou o primeiro lugar geral na 3ª edição do Festival Pé de Café, em Juiz de Fora",
+      "O resultado foi anunciado durante a cerimônia de premiação realizada na noite d quarta-feira (9), na Estação São Pedro",
+      "Realizado entre 1º de outubro e 15 de novembro, o festival reuniu 41 cafeterias em 49 endereços da cidade"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "entre 1º de outubro e 15 de novembro",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento de premiação de cafeterias em Juiz de Fora, mas não relata um evento de saúde coletiva, como doença, contaminação ou falha de serviço. É uma ação de rotina de um festival de café, sem risco para a saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:54:54-03:00",
+      "tempo_inferencia_s": 23.26,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6016,
+      "tokens_saida": 292
+    }
+  },
+  {
+    "id_noticia": "eb38b3eac1fcda2d7ee5958ff2f51b3f1e638d41",
+    "evento": "Aumento da tarifa de ônibus em Juiz de Fora de R$ 3,75 para R$ 6 a partir da próxima segunda-feira (14)",
+    "evidencias": [
+      "A passagem de ônibus do transporte coletivo urbano de Juiz de Fora vai aumentar de R$ 3,75 para R$ 6 a partir da próxima segunda-feira (14)",
+      "O reajuste de 60% foi anunciado pela Prefeitura nas redes sociais e representa um acréscimo de R$ 2,25 no valor da tarifa, que estava congelada desde 2019",
+      "A Prefeitura determinou também a retomada dos horários e itinerários que estavam em vigor até o início de dezembro"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "a partir da próxima segunda-feira (14)",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve um aumento de tarifa de ônibus em Juiz de Fora, que é um evento concreto no município de Minas Gerais. No entanto, o evento não envolve risco à saúde coletiva, como doenças, produtos contaminados ou falhas de serviços de saúde. É uma mudança tarifária que não afeta a saúde pública diretamente.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:55:17-03:00",
+      "tempo_inferencia_s": 21.46,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5151,
+      "tokens_saida": 348
+    }
+  },
+  {
+    "id_noticia": "931024379530ccce230a13cc1347dd825a5ade79",
+    "evento": "Noivo chega ao casamento de bicicleta para manter tradição familiar com mais de 30 anos em São João del Rei",
+    "evidencias": [
+      "Em vez de chegar ao próprio casamento de carro ou em outro veículo tradicional, o noivo João Pedro Jacques escolheu uma bicicleta para ir até a Igreja de Nossa Senhora do Carmo, em São João del Rei, no Campo das Vertentes",
+      "Acompanhado do pai e dos irmãos, João Pedro repetiu o feito do pai que, há 32 anos, também foi de bicicleta ao próprio casamento, realizado na mesma igreja",
+      "Eu quis seguir a tradição que foi criada pelo meu pai. No meu casamento e no casamento do meu irmão, que foi há alguns anos , nós resolvemos juntar os irmãos e o meu pai e ir de bicicleta"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "São João del Rei"
+    ],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento específico: o noivo chegando ao casamento de bicicleta para manter uma tradição familiar. Não há risco coletivo ou evento de saúde, e o foco é uma história pessoal sem impacto para outras pessoas.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:55:39-03:00",
+      "tempo_inferencia_s": 22.92,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5456,
+      "tokens_saida": 337
+    }
+  },
+  {
+    "id_noticia": "e91bab79869a6ca7d6177ef789258f6882449a1d",
+    "evento": "Motociclista cai em buraco de água na Rua Belmiro Braga, Bairro Alto dos Passos, Juiz de Fora",
+    "evidencias": [
+      "Um motociclista de Juiz de Fora começou o dia literalmente no buraco depois de cair em uma cratera aberta na Rua Belmiro Braga, no Bairro Alto dos Passos, Zona Sul da cidade",
+      "Imagens de câmera de monitoramento registraram o momento em que ele, ao passar pela via, por volta das 7h da quarta-feira (8), cai na 'piscina' de água",
+      "A Companhia de Saneamento Municipal (Cesama) informou que suspendeu o funcionamento da Estação Elevatória de Água Tratada (EEAT) devido ao rompimento da rede de recalque da unidade"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "por volta das 7h da quarta-feira (8)",
+    "incertezas": [
+      "Causa exata do rompimento da rede de água não informada",
+      "Não se sabe se há risco para outras pessoas além do motociclista",
+      "Moto não foi removida do buraco (a notícia diz que foi retirada, mas não especifica se o buraco foi fechado)"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O evento envolveu um rompimento de rede de água que causou um buraco com água, resultando em um acidente com motociclista. A água acumulada no buraco foi interditada temporariamente, e a situação foi resolvida com reparos. É um dano físico à infraestrutura que afetou pessoas, mas não há risco coletivo direto além do acidente isolado.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:56:02-03:00",
+      "tempo_inferencia_s": 26.72,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5006,
+      "tokens_saida": 456
+    }
+  },
+  {
+    "id_noticia": "2fe5a13591ff9ff34ae2962e9d9a67a84ddae1e2",
+    "evento": "Indicação de maus-tratos a animais com resultado morte em Juiz de Fora, com histórico de violência psicológica do adotante",
+    "evidencias": [
+      "O homem de 58 anos indiciado por matar o cachorro Pablo, em Juiz de Fora, tem histórico de violência contra a esposa e o filho adotivo",
+      "Em um boletim de ocorrência registrado pela Polícia Militar em fevereiro de 2023, a mulher disse que o marido estava embriagado quando passou a ofendê-la",
+      "O cachorro Pablo, de 8 anos, morreu apenas duas horas após ser adotado do Canil Municipal de Juiz de Fora"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "em 12 de agosto de 2026",
+    "incertezas": [
+      "Causa da morte do cachorro não confirmada: golpe de instrumento perfurocortante ou queda",
+      "Não se sabe se há risco para outras pessoas além do cachorro"
+    ],
+    "categorias": [
+      "epizootia"
+    ],
+    "justificativa": "O evento envolve morte de um cachorro devido a maus-tratos, com histórico de violência psicológica do adotante. A morte do animal é um evento concreto em Minas Gerais (Juiz de Fora), que se enquadra na categoria epizootia por ser uma doença ou morte de animais com risco para saúde humana.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:56:28-03:00",
+      "tempo_inferencia_s": 24.69,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5423,
+      "tokens_saida": 387
+    }
+  },
+  {
+    "id_noticia": "58ff5c5be7dfaa841548c92cc131fc48a130cfad",
+    "evento": "Presão de homem suspeito de estupro e tortura de ex-companheira na presença da filha de 2 anos",
+    "evidencias": [
+      "Um homem de 25 anos foi preso nesta quarta-feira (9), em Cataguases, suspeito de estuprar e torturar a ex-companheira",
+      "Segundo a Polícia Civil, os crimes ocorreram na presença da filha do casal, de 2 anos",
+      "De acordo com as investigações, o suspeito teria entrado sem autorização na casa da vítima na noite do dia 5 de novembro"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cataguases"
+    ],
+    "data_evento": "nesta quarta-feira (9)",
+    "incertezas": [
+      "Causa da violência não informada",
+      "Nenhum caso de saúde ou risco coletivo mencionado"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um caso de violência doméstica com a presença de uma criança, mas não há menção a doenças, riscos à saúde coletiva ou eventos que afetem a população. A violência e crimes estão fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:56:53-03:00",
+      "tempo_inferencia_s": 18.75,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4924,
+      "tokens_saida": 312
+    }
+  },
+  {
+    "id_noticia": "afafec4f514302a053ce719edf90e3e42fcee397",
+    "evento": "Interdição cautelar de 58 caixas de chocolates e 452 outros produtos por divergências nas datas de validade em Juiz de Fora",
+    "evidencias": [
+      "A Divisão de Vigilância Sanitária (Divisa) de Juiz de Fora interditou cautelarmente 58 caixas de chocolates de diferentes sabores e lotes após identificar divergências entre as datas de validade impressas nas embalagens externas e nos produtos individuais",
+      "Durante a fiscalização, três caixas com 16 unidades cada, totalizando 48 chocolates, foram lacradas e recolhidas pela equipe da Divisão de Vigilância Sanitária para análise",
+      "Outros 452 produtos apreendidos"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "nesta quarta-feira (9)",
+    "incertezas": [
+      "Endereço do estabelecimento não informado",
+      "Quantidade total de produtos apreendidos não especificada (452 produtos)",
+      "Causa das divergências nas datas de validade não informada"
+    ],
+    "categorias": [
+      "produto_servico"
+    ],
+    "justificativa": "A Vigilância Sanitária interditou produtos por divergências nas datas de validade, o que indica risco de contaminação ou adulteração. Os produtos estão proibidos de ser comercializados, o que representa um evento de risco para a saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:57:12-03:00",
+      "tempo_inferencia_s": 23.33,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5298,
+      "tokens_saida": 372
+    }
+  },
+  {
+    "id_noticia": "5af63abde6d9ddbf43d9102baf9787c0be27a11b",
+    "evento": "Acidente de ônibus na BR-040 em Juiz de Fora resultando em cinco mortes e 23 feridos",
+    "evidencias": [
+      "Morreu nesta quarta-feira (9) a quinta vítima do acidente envolvendo um ônibus de viagem na madrugada de sábado (5), na BR-040, em Juiz de Fora",
+      "Segundo a Prefeitura de Juiz de Fora, ele morreu no início da tarde em decorrência de um choque séptico",
+      "Além dele, outras quatro pessoas morreram. Outras 23 pessoas ficaram feridas"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na madrugada de sábado (5)",
+    "incertezas": [
+      "Causa do acidente não informada",
+      "Idades das vítimas não detalhadas",
+      "Estado de saúde de algumas vítimas não informado"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O acidente causou mortes e feridos em Juiz de Fora, Minas Gerais, com estruturas atingidas (ônibus) e pessoas feridas, o que se enquadra no desastre. Não é uma previsão do tempo ou alerta meteorológico.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:57:35-03:00",
+      "tempo_inferencia_s": 21.03,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5224,
+      "tokens_saida": 335
+    }
+  },
+  {
+    "id_noticia": "a313d192eb6ab5e30949b1326ab7103989271168",
+    "evento": "Presão de um homem por receptação de notebooks furtados da MRS Logística",
+    "evidencias": [
+      "Um homem de 26 anos foi preso em flagrante pelo crime de receptação, após ser localizado com notebooks furtados da MRS Logística",
+      "Conforme a Polícia Civil, 12 aparelhos, avaliados em mais de R$ 250 mil, teriam sido furtados do almoxarifado da empresa por um funcionário que trabalhava na área de tecnologia da informação (TI)",
+      "O suspeito foi detido em um bairro da Zona Sul da cidade, na terça-feira (8)"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na terça-feira (8)",
+    "incertezas": [
+      "Causa do furto não informada: funcionário da empresa",
+      "Número de notebooks furtados não confirmado",
+      "Possível venda do outro suspeito não detalhado"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento de receptação de equipamentos em Juiz de Fora, mas não envolve doenças, riscos à saúde ou eventos que afetem a população em termos de saúde pública. O foco é criminalidade e não impacto na saúde coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:57:56-03:00",
+      "tempo_inferencia_s": 22.3,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5404,
+      "tokens_saida": 339
+    }
+  },
+  {
+    "id_noticia": "0f1a456c17db3a2195d259cc1905cba0c6917417",
+    "evento": "Presença de drogas apreendidas com passageira em ônibus interestadual na BR-116",
+    "evidencias": [
+      "Uma mulher foi presa transportando drogas em um ônibus interestadual na BR-116",
+      "A prisão aconteceu na terça-feira (8), durante uma abordagem da Polícia Militar em Orizânia, na Zona da Mata mineira",
+      "Com a passageira, os policiais encontraram uma barra de cocaína em uma sacola. Outros entorpecentes foram localizados na mala dela"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Orizânia"
+    ],
+    "data_evento": "na terça-feira (8)",
+    "incertezas": [
+      "Causa da prisão não informada",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento específico de prisão de uma mulher com drogas em ônibus interestadual, mas não há relação com saúde pública ou eventos que afetem a população em Minas Gerais. A prisão de drogas é um crime, não um evento de saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:58:19-03:00",
+      "tempo_inferencia_s": 18.19,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4961,
+      "tokens_saida": 299
+    }
+  },
+  {
+    "id_noticia": "2d8ea6c2f75b208e87382fa451053ec81856242a",
+    "evento": "Morte de um capitão veterano da Segunda Guerra Mundial aos 104 anos em Juiz de Fora",
+    "evidencias": [
+      "O capitão Nelson de Paula Reis, veterano da Segunda Guerra Mundial, morreu aos 104 anos em Juiz de Fora, na Zona da Mata mineira.",
+      "A morte ocorreu na terça-feira (8) por causas naturais.",
+      "O velório começou às 6h desta quarta-feira (9), na Capela nº 3 do Cemitério Parque da Saudade."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na terça-feira (8)",
+    "incertezas": [
+      "Causa da morte não informada: por causas naturais"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia relata a morte de um indivíduo, mas não há risco coletivo para outras pessoas, já que é um caso individual sem indicação de doença transmissível ou evento que afete a saúde coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:58:37-03:00",
+      "tempo_inferencia_s": 17.78,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5090,
+      "tokens_saida": 279
+    }
+  },
+  {
+    "id_noticia": "3cdaaaea8a393c6d609154805751e127cdc7b7e5",
+    "evento": "Chuvas causaram escorregamentos de taludes, desabamentos de muros e danos à via pública em Juiz de Fora, com o bairro Filgueiras mais afetado",
+    "evidencias": [
+      "Juiz de Fora sofreu novos impactos das chuvas. A cidade registrou 11 ocorrências entre a noite de terça-feira (8) e a manhã desta quarta (9)",
+      "O bairro Filgueiras, na região Nordeste, foi o mais afetado, com um total de oito registros",
+      "Entre as ocorrências estão seis escorregamentos de taludes, dois desabamentos de muros de divisa, um desabamento de muro de contenção, uma trinca em parede e uma ocorrência de danos à via pública"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "entre a noite de terça-feira (8) e a manhã desta quarta (9)",
+    "incertezas": [
+      "Número de pessoas afetadas não informado",
+      "Endereços das ocorrências não informados"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "As chuvas já causaram dano físico em Juiz de Fora: escorregamentos, desabamentos e interdições de vias. O evento é concreto e ocorre em Minas Gerais, com dano à população (via pública e áreas residenciais).",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:58:55-03:00",
+      "tempo_inferencia_s": 21.33,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4895,
+      "tokens_saida": 368
+    }
+  },
+  {
+    "id_noticia": "e3f3e4b47698a0bdf651020c8643adfaa5c2f411",
+    "evento": "Resgate de um tucano ferido e um cachorro preso em bueiro por bombeiros em Barbacena",
+    "evidencias": [
+      "Em um intervalo de 24 horas, o Corpo de Bombeiros resgatou um tucano ferido e um cachorro que estava preso dentro de um bueiro em Barbacena, na Zona da Mata mineira",
+      "O primeiro resgate aconteceu na manhã de segunda-feira (7), em uma residência no bairro Ipanema",
+      "Já na manhã de terça-feira (8), os bombeiros foram acionados para resgatar um cachorro que havia passado a noite dentro de um bueiro nas proximidades do antigo Clube Sílvio Raso, no bairro Terezinha"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Barbacena"
+    ],
+    "data_evento": "entre segunda-feira (7) e terça-feira (8)",
+    "incertezas": [
+      "Causa do ferimento do tucano não informada",
+      "Situação do cachorro após resgate não informada"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um resgate de animais por bombeiros em Barbacena, Minas Gerais. Não há menção a doenças ou riscos à saúde humana. Os resgates são eventos concretos, mas não se enquadram nas categorias de vigilância epidemiológica ou de saúde pública, pois não envolvem doenças ou riscos à saúde coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:59:16-03:00",
+      "tempo_inferencia_s": 21.46,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4855,
+      "tokens_saida": 378
+    }
+  },
+  {
+    "id_noticia": "03b36d3d527971cd5914fad22400824683c1896e",
+    "evento": "Interdição total da BR-040 após acidente com duas carretas carregadas com GLP e sucata em Santos Dumont",
+    "evidencias": [
+      "Um acidente envolvendo duas carretas deixou a BR-040 totalmente interditada, na altura do km 744, em Santos Dumont, nesta quarta-feira (9)",
+      "A rodovia se manteve bloqueada nos dois sentidos por quatro horas, teve o trânsito liberado em pare e siga, mas foi totalmente fechada novamente por volta das 18h, durante o transbordo da carga",
+      "Uma das carretas transportava sucata e a outra estava carregada com Gás Liquefeito de Petróleo (GLP)"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Santos Dumont"
+    ],
+    "data_evento": "nesta quarta-feira (9)",
+    "incertezas": [
+      "Causa exata do acidente não informada",
+      "Situação do condutor ferido: não se sabe se há risco para outras pessoas",
+      "Não há informação sobre possíveis danos à saúde pública"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O acidente causou interdição total da BR-040 por quatro horas, com retenção de 8km, o que representa dano à população por interrupção do trânsito. Não é uma previsão do tempo ou alerta meteorológico, mas um evento com impacto físico na infraestrutura.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:59:37-03:00",
+      "tempo_inferencia_s": 24.22,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4890,
+      "tokens_saida": 384
+    }
+  },
+  {
+    "id_noticia": "b7769da9a9b703c53be16f879dc4319d10745f4a",
+    "evento": "Presão de um suspeito de homicídio em Barroso, na Zona da Mata mineira",
+    "evidencias": [
+      "Um homem, de idade não informada, foi preso na noite de terça-feira (8) suspeito de cometer um homicídio em Barroso, na Zona da Mata mineira",
+      "A prisão ocorreu durante uma operação policial no bairro da Praia, mesmo local onde o crime foi registrado",
+      "De acordo com a Polícia Militar, na madrugada de terça-feira, um homem de 43 anos foi atingido por um disparo de arma de fogo no peito assim que chegou ao bairro"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Barroso"
+    ],
+    "data_evento": "na noite de terça-feira (8)",
+    "incertezas": [
+      "Idade do suspeito não informada",
+      "Causa da morte não confirmada (morte por disparo de arma de fogo)",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "O caso envolve homicídio, mas violência e crimes estão fora do escopo da vigilância em saúde pública. A notícia não menciona risco para a saúde coletiva ou eventos relacionados a doenças, produtos ou serviços de saúde.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:00:02-03:00",
+      "tempo_inferencia_s": 23.55,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4884,
+      "tokens_saida": 338
+    }
+  },
+  {
+    "id_noticia": "891ed895520e0ebb7bf4bff0e3ec907d3aba33ee",
+    "evento": "Morte de uma idosa em acidente de ônibus na BR-040, com quatro vítimas fatais",
+    "evidencias": [
+      "Trindade Neves da Silva está entre as quatro vítimas que morreram após o tombamento de um ônibus de viagem na BR-040, em Juiz de Fora, na madrugada de sábado (5).",
+      "A idosa voltava do Rio de Janeiro, onde havia ido atualizar a certidão de casamento e concluir o processo para emitir a nova carteira de identidade",
+      "Quando ela chegasse a São João del-Rei, ela pegaria outro ônibus para Resende Costa. Esse ônibus chegou à cidade às 8h da manhã, mas ela não apareceu."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na madrugada de sábado (5)",
+    "incertezas": [
+      "Causas do acidente ainda são investigadas pela Polícia Civil",
+      "Não se sabe se há risco para outras pessoas além das vítimas"
+    ],
+    "categorias": [],
+    "justificativa": "O acidente causou mortes e feridos em Juiz de Fora, Minas Gerais, mas não há indicação de doença ou produto contaminado, nem falha de serviço de saúde que afete coletividade. É um evento de acidente de trânsito com vítimas, fora do escopo de vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:00:25-03:00",
+      "tempo_inferencia_s": 28.25,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5470,
+      "tokens_saida": 373
+    }
+  },
+  {
+    "id_noticia": "537c81d3326a82e791987b516d1a47ca30a77d27",
+    "evento": "Morte de cachorro após adoção de 6 anos no canil, com suspeita de maus-tratos e ferimentos graves",
+    "evidencias": [
+      "O cachorro Pablo, morto duas horas após ser adotado do Canil Municipal de Juiz de Fora, pode ter sido atingido por uma machadinha",
+      "um laudo elaborado pela Faculdade de Medicina Veterinária da Universidade Federal de Juiz de Fora (UFJF) apontou que o animal, que tinha 8 anos, sofreu um ferimento causado por um instrumento perfurocortante e teve cinco costelas quebradas",
+      "O homem de 58 anos que o adotou foi indiciado por maus-tratos a animais com resultado morte, após a conclusão do inquérito na última sexta-feira (4)"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na última sexta-feira (4)",
+    "incertezas": [
+      "Causa exata do ferimento não confirmada: pode ter sido golpeado com machadinha",
+      "Versão do suspeito de que o cachorro caiu da janela não foi confirmada",
+      "Não se sabe se há risco para outros animais ou pessoas"
+    ],
+    "categorias": [
+      "epizootia"
+    ],
+    "justificativa": "O evento envolve morte de um cachorro com ferimentos graves, suspeita de maus-tratos e investigação policial, o que se enquadra na categoria epizootia (doenca ou morte de animais com risco para saúde humana).",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:00:53-03:00",
+      "tempo_inferencia_s": 28.8,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5138,
+      "tokens_saida": 408
+    }
+  },
+  {
+    "id_noticia": "0fc8ab60a586a0c493bdbbb544e98a6db8e24466",
+    "evento": null,
+    "evidencias": [
+      "Uma edição do MG1 que levou ao público os impactos da tragédia provocada pelas chuvas em Juiz de Fora conquistou o Prêmio Rede Globo 2026 na categoria melhor edição de telejornal local",
+      "A transmissão, apresentada de forma externa no Parque Burnier, colocou a equipe da TV Integração em meio a uma cidade marcada pela lama, pela destruição e pela busca por ajuda",
+      "A cerimônia foi realizada nesta terça-feira (8), no Rio de Janeiro"
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma edição de telejornal que conquistou um prêmio, mas não relata um evento concreto de saúde ou desastre com impacto imediato. É uma cobertura jornalística sobre uma tragédia passada (chuvas em Juiz de Fora em 2026), mas não há evento atual ou em andamento que mereça atenção da vigilância. O evento da tragédia já ocorreu e não há indicação de risco coletivo atual.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:01:22-03:00",
+      "tempo_inferencia_s": 27.34,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5990,
+      "tokens_saida": 316
+    }
+  },
+  {
+    "id_noticia": "18bc114defdfcb09d902f9d7723b6eba53597a13",
+    "evento": "Suspensão temporária das linhas semiexpressas de ônibus em Juiz de Fora, com impacto na mobilidade dos moradores",
+    "evidencias": [
+      "Linhas semiexpressas serão temporariamente suspensas, e ônibus vão parar em todos os pontos",
+      "Ao todo, são 10 linhas em operação neste formato na cidade",
+      "São eles: 304 (Caeté), 741 (Valadares), 743 (Toledos), 712 (Dias Tavares), 714 (Chapéu d’Uvas), 726 (Igrejinha), 729 (Paula Lima), 740 (Humaitá), 742 e 745 (Rosário de Minas)",
+      "Com isso, os coletivos voltam a se deslocar com paradas em todos os pontos do itinerário",
+      "Moradores de Torreões fizeram manifestação no fim da tarde desta terça-feira, fechando o entroncamento da MG-353, entre Torreões, Monte Verde, Santa Bárbara do Monte Verde e Rio Preto",
+      "A empresa de ônibus falou que vai cortar [os horários] 6h35, 20h40 e 22h45"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "nesta terça-feira (8)",
+    "incertezas": [
+      "Causa da suspensão não informada com detalhes",
+      "Impacto específico na saúde dos moradores não informado"
+    ],
+    "categorias": [
+      "desassistencia"
+    ],
+    "justificativa": "A suspensão temporária das linhas semiexpressas de ônibus em Juiz de Fora, com redução de horários, está afetando a mobilidade dos moradores, especialmente em áreas como Torreões, o que pode indicar uma falha no serviço de transporte público que atende muitas pessoas.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:01:50-03:00",
+      "tempo_inferencia_s": 34.22,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5214,
+      "tokens_saida": 492
+    }
+  },
+  {
+    "id_noticia": "7605c0ce7ba8dc2a32791aca77942ba9a1c8e8ac",
+    "evento": "Mudança na aeronave e horário de voo da Latam no Aeroporto Regional da Zona da Mata, com redução de passageiros e alteração para horário da tarde",
+    "evidencias": [
+      "Embraer E195-E2 passará a ser usado pela Latam no Aeroporto Regional da Zona da Mata — Foto: Gabriel Magacho/Aeroporto da Zona da Mata/Divulgação",
+      "A mudança teve início na segunda-feira (7), com a troca da aeronave Airbus A320 por um Embraer E195-E2. Com isso, há uma redução do número de passageiros, de 180 lugares para 136. O tempo da viagem segue em torno de 1 hora.",
+      "A grande mudança está no horário de partida e chegada do voo, que passa a ser à tarde, com pouso às 16h10 e decolagem às 16h50 ao Aeroporto Internacional de Guarulhos (SP). Reimplantada em março, a viagem, até então, acontecia pela manhã."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Goianá"
+    ],
+    "data_evento": "na segunda-feira (7)",
+    "incertezas": [
+      "Horários dos voos não confirmados para todos os dias",
+      "Não há informação sobre impacto na saúde pública"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma mudança operacional de voo da Latam no Aeroporto Regional da Zona da Mata, em Goianá, que não envolve eventos de saúde pública ou risco à população. É uma mudança de aeronave e horário, sem relação com doenças, produtos ou serviços de saúde.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:02:24-03:00",
+      "tempo_inferencia_s": 28.82,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5131,
+      "tokens_saida": 417
+    }
+  },
+  {
+    "id_noticia": "7e2a055de5f34fc35ac2ece926545567203495e5",
+    "evento": "Prédio interditado após queda de parte da fachada no Centro de Juiz de Fora",
+    "evidencias": [
+      "Um prédio foi interditado na Rua Benjamin Constant, no Centro de Juiz de Fora, nesta terça-feira (8), após parte da fachada ceder e cair sobre a calçada",
+      "De acordo com a prefeitura, com a queda de materiais da fachada na manhã desta terça-feira, a situação passou a representar risco para as pessoas que circulam pela região",
+      "As lojas que funcionam no prédio foram interditadas e devem permanecer fechadas até que os responsáveis adotem as medidas de segurança necessárias para garantir a segurança dos pedestres"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "nesta terça-feira (8)",
+    "incertezas": [
+      "Não há informações sobre feridos",
+      "O imóvel já havia sido interditado há alguns meses, após a fiscalização constatar a realização de uma obra sem licença para a construção de um novo andar no edifício",
+      "A situação das marquises na cidade é acompanhada com mais rigor desde novembro de 2024"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O evento é uma queda de parte da fachada de um prédio que causou interdição e risco para pessoas, com dano físico à estrutura do edifício. É um desastre que já causou dano à população (interdição de lojas e risco para pedestres).",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:02:53-03:00",
+      "tempo_inferencia_s": 30.02,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5202,
+      "tokens_saida": 408
+    }
+  },
+  {
+    "id_noticia": "922c76cedac65de948c27efc9c4f945a6070f37e",
+    "evento": "Empresa oferece 160 vagas de emprego para operadores de telemarketing em Juiz de Fora",
+    "evidencias": [
+      "A BrasilCenter, empresa de telemarketing, está com 160 vagas abertas para operadores de call center em Juiz de Fora",
+      "Candidatos interessados em participar do processo seletivo devem cadastrar o currículo pela internet, escolher a vaga desejada e realizar a primeira etapa on-line",
+      "Os benefícios das vagas incluem: assistência médica e odontológica, auxílio-creche, seguro de vida, vale-refeição, vale-transporte, participação nos lucros"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve vagas de emprego em Juiz de Fora, mas não relata um evento de saúde, doença ou risco coletivo. É uma ação de emprego, que não é relevante para vigilância em saúde conforme os princípios estabelecidos.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:03:23-03:00",
+      "tempo_inferencia_s": 20.1,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4777,
+      "tokens_saida": 293
+    }
+  },
+  {
+    "id_noticia": "841ffac86c718ce2245b9f826b1e7871b217211e",
+    "evento": "Redução de ônibus em Juiz de Fora causando dificuldade de deslocamento para trabalhadores",
+    "evidencias": [
+      "A última semana em Juiz de Fora foi marcada por uma crise no transporte público que impactou diretamente o dia a dia do trabalhador",
+      "Diante da redução dos ônibus em circulação, muitos relataram dificuldade de chegar ao trabalho e receio de demissão, descontos de salário e outras penalidades",
+      "Na manhã desta terça-feira (8), a Prefeitura de Juiz de Fora divulgou uma nova grade de horários das linhas de ônibus rurais e distritais"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "entre a terça-feira (1º) e a terça-feira (8)",
+    "incertezas": [
+      "Período exato da crise não informado com precisão",
+      "Números específicos de trabalhadores afetados não informados",
+      "Causa da redução de ônibus não informada (apenas mencionado atraso no pagamento do 13º salário)"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma crise no transporte público em Juiz de Fora que impactou trabalhadores, mas não há indicação de doença, agravo ou evento de saúde coletiva. O problema é de transporte público, que não se enquadra nas categorias de vigilância epidemiológica ou saúde pública definidas.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:03:43-03:00",
+      "tempo_inferencia_s": 33.08,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6233,
+      "tokens_saida": 387
+    }
+  },
+  {
+    "id_noticia": "a98b0ae1868e9e8fe2435f2d5c20434a6158ae99",
+    "evento": "Prorrogação do atendimento do Caminhão da Caixa em Juiz de Fora até 30 de dezembro",
+    "evidencias": [
+      "O atendimento do Caminhão da Caixa, em Juiz de Fora, foi prorrogado até o dia 30 de dezembro",
+      "O serviço funciona de segunda a sexta-feira, das 10h às 15h, na Praça Prefeito Tarcísio Delgado (antiga Praça Antônio Carlos), no Centro",
+      "O atendimento é destinado às famílias que já estão habilitadas no programa e têm um imóvel indicado"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "até o dia 30 de dezembro",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma prorrogação de um serviço de atendimento do programa Minha Casa, Minha Vida – Compra Assistida em Juiz de Fora, que é um serviço de rotina sem risco para a saúde ou outros eventos relevantes. Não há indicação de doença, contaminação ou dano coletivo.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:04:16-03:00",
+      "tempo_inferencia_s": 21.0,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4933,
+      "tokens_saida": 304
+    }
+  },
+  {
+    "id_noticia": "c922f6288b110380f628c18ba785c0b7aae3f971",
+    "evento": "Dois mecânicos ficaram feridos após serem prensados por um caminhão-trator durante manutenção em oficina às margens da BR-116 em Muriaé",
+    "evidencias": [
+      "Dois mecânicos ficaram feridos após serem prensados por um caminhão-trator enquanto faziam a manutenção do veículo, na segunda-feira (7), em uma oficina às margens da BR-116, em Muriaé, na Zona da Mata mineira.",
+      "Segundo o Corpo de Bombeiros, os profissionais trabalhavam sob a cabine do caminhão, que estava suspensa por dois macacos hidráulicos, quando o veículo se movimentou e caiu sobre eles.",
+      "Um dos trabalhadores sofreu uma lesão no tórax, enquanto o outro teve uma lesão na perna esquerda."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Muriaé"
+    ],
+    "data_evento": "na segunda-feira (7)",
+    "incertezas": [
+      "Causas do acidente ainda serão apuradas",
+      "Não há informação sobre risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um acidente de trabalho que causou ferimentos em mecânicos, mas não envolve risco coletivo para a população ou saúde pública. É um evento isolado de um caso individual, sem indicação de risco para outras pessoas.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:04:37-03:00",
+      "tempo_inferencia_s": 25.0,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4900,
+      "tokens_saida": 359
+    }
+  },
+  {
+    "id_noticia": "0440c17103759dccda40186bf9be8eedcad30c97",
+    "evento": "Acidente com ônibus rodoviário na BR-040 em Juiz de Fora, resultando em quatro mortos e 23 feridos",
+    "evidencias": [
+      "O acidente com um ônibus rodoviário na BR-040, em Juiz de Fora, deixou quatro mortos e 23 feridos na madrugada do último sábado (5)",
+      "O ônibus saiu de Niterói, no Rio de Janeiro, com destino a São João del Rei, na Zona da Mata mineira",
+      "O acidente aconteceu na altura do km 791, por volta das 3h, no bairro Vale dos Lírios, em Juiz de Fora"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na madrugada do último sábado (5)",
+    "incertezas": [
+      "Causa exata do acidente não confirmada",
+      "Nomes das vítimas não divulgados",
+      "Situação atual de saúde das vítimas não detalhada"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O acidente causou dano físico a pessoas (quatro mortos e 23 feridos) e estruturas (ônibus tombado), o que se enquadra no desastre. Não é uma previsão do tempo ou alerta meteorológico, mas um evento com dano concreto.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:05:02-03:00",
+      "tempo_inferencia_s": 28.99,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5869,
+      "tokens_saida": 362
+    }
+  },
+  {
+    "id_noticia": "c1884d9becfe3191c09bee5f8fc90ad41277ac12",
+    "evento": null,
+    "evidencias": [
+      "\"É espetacular o que eu vi agora em cena. Uma devoção cênica que não é da capital, é dentro de Minas Gerais. Estou muito emocionada\"",
+      "Foi com essas palavras que a atriz Fernanda Montenegro tocou artistas e espectadores ao homenagear o grupo de teatro Ponto de Partida diante do público, após o espetáculo do grupo mineiro de Barbacena",
+      "Conhecida como uma das grandes damas do teatro brasileiro, a atriz, de 97 anos, elogiou a qualidade do trabalho e a dedicação dos integrantes, que acumulam 45 anos de trajetória artística"
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "É uma notícia sobre uma homenagem de Fernanda Montenegro a um grupo de teatro mineiro, sem evento de saúde ou risco coletivo. Não há doença, contaminação, falha de serviço ou dano à saúde mencionado.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:05:31-03:00",
+      "tempo_inferencia_s": 23.25,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5536,
+      "tokens_saida": 287
+    }
+  },
+  {
+    "id_noticia": "a46b130ea20d9a89d5749de2434f97b3ffbe062e",
+    "evento": "Condenação da Prefeitura de Juiz de Fora a pagar R$ 300 mil em indenizações à família de um idoso que morreu após falha no atendimento médico em hospital público",
+    "evidencias": [
+      "A Prefeitura de Juiz de Fora, na Zona da Mata mineira, foi condenada a pagar R$ 300 mil em indenizações à família de um idoso que morreu após uma falha no atendimento médico em um hospital da rede pública",
+      "O relator do recurso, juiz convocado Marcelo Paulo Salgado, reconheceu a responsabilidade do Município pela negligência médica",
+      "A desembargadora Juliana Campos Horta abriu divergência e defendeu a manutenção dos R$ 50 mil para cada integrante da família"
+    ],
+    "doenca_agravo": [
+      "infarto do miocárdio",
+      "hipertensão arterial severa",
+      "Acidente Vascular Cerebral"
+    ],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "nesta segunda-feira (7)",
+    "incertezas": [
+      "Causa exata da morte não confirmada (apenas a morte foi registrada)",
+      "Relação entre a falha no atendimento e a morte não totalmente esclarecida (a sentença reconhece negligência, mas não confirma causalidade direta)",
+      "Não há informação sobre se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma condenação judicial por falha no atendimento médico, mas não indica um evento com risco coletivo para outras pessoas. A morte do paciente foi resultado de uma falha específica em um caso individual, sem evidência de que outros pacientes estejam em risco. A causa da morte está em investigação (não confirmada) e não há indicação de surto ou aumento de casos em uma população.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:05:54-03:00",
+      "tempo_inferencia_s": 33.64,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5634,
+      "tokens_saida": 468
+    }
+  },
+  {
+    "id_noticia": "9db753601372c384dbbdae2156c276b10623e3b0",
+    "evento": "Furto de obra de arte de Pablo Picasso do Museu de Arte Murilo Mendes (MAMM) em Juiz de Fora",
+    "evidencias": [
+      "Obra Sujet Poisson, de Pablo Picasso, furtada em museu de Juiz de Fora",
+      "A Polícia Federal foi acionada para apurar o caso",
+      "A Universidade Federal de Juiz de Fora (UFJF), responsável pelo museu, deu falta da peça na última quinta-feira (3) e acionou as autoridades após identificar indícios de furto"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na última quinta-feira (3)",
+    "incertezas": [
+      "Circunstâncias do furto não informadas",
+      "Possíveis suspeitos não identificados",
+      "Não há informações sobre as circunstâncias do furto ou possíveis suspeitos"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um furto de obra de arte em Juiz de Fora, mas não envolve doenças, produtos contaminados, eventos naturais ou falhas de serviços de saúde. O evento é específico (furto de obra) mas não se enquadra nas categorias de vigilância epidemiológica ou de saúde pública definidas.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:06:28-03:00",
+      "tempo_inferencia_s": 28.93,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6364,
+      "tokens_saida": 333
+    }
+  },
+  {
+    "id_noticia": "f4f5d440f844adc0a3190a02fa5d418bfee04459",
+    "evento": "Acidente de ônibus na BR-040 em Juiz de Fora que resultou em mortes e feridos, com família do Rio de Janeiro afetada",
+    "evidencias": [
+      "Anderson dos Santos é do Rio de Janeiro, mas está em Juiz de Fora desde sábado (5), quando soube que a filha e a esposa estavam entre as vítimas do acidente que matou quatro pessoas na BR-040",
+      "A filha dele, Kauane dos Santos, de 21 anos, permanece internada no Hospital de Pronto Socorro (HPS), enquanto a esposa, Kelly Cristina dos Santos, de 49 anos, já recebeu alta, mas reclama de dores e dificuldade de locomoção",
+      "O acidente aconteceu na madrugada de sábado (5), no km 791 da BR-040, em Juiz de Fora. O ônibus fazia o trajeto entre Niterói (RJ) e São João del Rei (MG) quando saiu da pista, desceu uma ribanceira e atingiu a Avenida Vereador Raymundo Hargreaves"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "sábado (5)",
+    "incertezas": [
+      "Gravidade da lesão ocular não confirmada",
+      "Necessidade de cirurgia não confirmada",
+      "Causas do acidente ainda investigadas pela Polícia Civil"
+    ],
+    "categorias": [],
+    "justificativa": "O acidente de ônibus na BR-040 em Juiz de Fora resultou em mortes e feridos, mas não há indicação de doença ou agravo específico. O evento é um acidente de trânsito com dano físico, mas não se enquadra nas categorias de vigilância epidemiológica ou serviços de saúde, já que não há risco coletivo para saúde ou ambiente. O foco é um evento isolado de acidente, sem impacto em serviços de saúde coletivos ou doenças.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:06:57-03:00",
+      "tempo_inferencia_s": 34.11,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5608,
+      "tokens_saida": 498
+    }
+  },
+  {
+    "id_noticia": "50c2369683010eff4d48c591066ac65fda0abe5a",
+    "evento": "Carro cai em ribanceira de 12 metros após batida na BR-267, em Bicas, resultando em três pessoas feridas",
+    "evidencias": [
+      "Três pessoas ficaram feridas em um acidente entre dois carros na BR-267, em Bicas",
+      "Segundo o Corpo de Bombeiros, após a batida, um dos veículos saiu da pista e caiu em uma ribanceira de aproximadamente 12 metros",
+      "A motorista de um dos carros relatou dores na região cervical e no braço direito"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Bicas"
+    ],
+    "data_evento": null,
+    "incertezas": [
+      "Causa do acidente não informada",
+      "Situação do trânsito no local não informada"
+    ],
+    "categorias": [],
+    "justificativa": "O acidente resultou em feridos, mas não há indicação de dano à população coletiva ou eventos que atingam serviços de saúde. É um acidente de trânsito com feridos, mas não se enquadra em nenhuma categoria de vigilância epidemiológica ou de serviços públicos.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:07:31-03:00",
+      "tempo_inferencia_s": 18.67,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4913,
+      "tokens_saida": 303
+    }
+  },
+  {
+    "id_noticia": "5cf9b145b2beacbf8a13616d66ae4d27f9fb8e03",
+    "evento": "Tombamento de ônibus que deixou 15 feridos na Rodovia Hamilton Vieira Mendes, em Cruzeiro, no interior paulista",
+    "evidencias": [
+      "Um ônibus que saiu de Andrelândia com destino a São Paulo tombou e deixou 15 pessoas feridas na madrugada desta segunda-feira (7), na Rodovia Hamilton Vieira Mendes (SP-052), em Cruzeiro, no interior paulista.",
+      "O ônibus transportava 31 pessoas. O documento, atualizado à tarde, corrigiu a informação inicial de 29 passageiros.",
+      "15 pessoas precisaram de atendimento médico e foram encaminhadas para hospitais de Cruzeiro e Lorena."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cruzeiro"
+    ],
+    "data_evento": "na madrugada desta segunda-feira (7)",
+    "incertezas": [
+      "Localização exata do tombamento não informada",
+      "Causa do acidente não confirmada",
+      "Condições mecânicas do ônibus não informadas"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O acidente causou feridos e danos à infraestrutura (placas de sinalização arrancadas), o que se enquadra no desastre. O evento ocorreu em Cruzeiro, no interior paulista, fora de Minas Gerais.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:07:50-03:00",
+      "tempo_inferencia_s": 23.63,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5398,
+      "tokens_saida": 356
+    }
+  },
+  {
+    "id_noticia": "0d17b6390f54c0d9a170d63e829221fd1aea7bed",
+    "evento": null,
+    "evidencias": [
+      "Depois de um fim de semana com temperatura mais amena, os termômetros tendem a entrar em ligeira elevação ao longo da semana em Juiz de Fora e região.",
+      "A chuva, que caiu de forma praticamente ininterrupta entre sábado e domingo, tende a ser menos frequente, mas ainda continua em forma de pancadas isoladas, por vezes fortes.",
+      "Um alerta do Instituto Nacional de Meteorologia (Inmet) estima precipitações de até 50 milímetros ao dia, acompanhadas de rajadas de vento entre 40 a 60 km/h, em várias partes de Minas, incluindo Campo das Vertentes e Zona da Mata."
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "É um texto sobre previsão do tempo e alertas meteorológicos, que não relata um evento concreto (como dano físico ou impacto na saúde). Segundo os princípios, previsão do tempo e alertas meteorológicos estão fora do escopo.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:08:13-03:00",
+      "tempo_inferencia_s": 18.58,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4994,
+      "tokens_saida": 292
+    }
+  },
+  {
+    "id_noticia": "b0c8b4c28a7db7cf12eea556d4a13c21cbc35f8d",
+    "evento": "Morte de um cachorro após suspeita de maus-tratos por parte de um homem que o adotou no Canil Municipal de Juiz de Fora",
+    "evidencias": [
+      "Um homem de 58 anos foi indiciado pela Polícia Civil por suspeita de matar um cachorro com um objeto semelhante a uma machadinha e jogá-lo pela janela do segundo andar de uma residência em Juiz de Fora",
+      "O cachorro, chamado Pablo, tinha 8 anos, deficiência visual e vivia havia aproximadamente seis anos no abrigo",
+      "Pablo foi encontrado ferido em um beco próximo à casa do suspeito, no Bairro Mariano Procópio"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "cerca de duas horas após ser adotado no dia 12 de agosto",
+    "incertezas": [
+      "Causa da morte não confirmada: lesão no tórax incompatível com a versão do suspeito",
+      "Não se sabe se há risco para outros animais ou pessoas",
+      "Nome do suspeito não divulgado"
+    ],
+    "categorias": [
+      "epizootia"
+    ],
+    "justificativa": "O evento envolve a morte de um cachorro com suspeita de maus-tratos, o que se enquadra na categoria epizootia (doenca ou morte de animais com risco para a saúde humana). A morte do cachorro foi confirmada por necropsia e há indícios de agressão, mesmo que a causa não esteja totalmente esclarecida.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:08:32-03:00",
+      "tempo_inferencia_s": 26.09,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5291,
+      "tokens_saida": 409
+    }
+  },
+  {
+    "id_noticia": "c62c3b539ce6d1f9781ce5b087acb7d10f9d6861",
+    "evento": "Apreensão de droga (cocaína, crack, skunk e haxixe) em Bom Jardim de Minas, com destino para Juiz de Fora",
+    "evidencias": [
+      "Um homem de 35 anos foi preso em flagrante e uma grande quantidade de droga foi apreendida no km 1 da MG-457, em Bom Jardim de Minas, na madrugada desta segunda-feira (7)",
+      "Conforme a Polícia Militar Rodoviária (PMRv), os entorpecentes saíram de Guarulhos (SP) e tinham como destino a cidade de Juiz de Fora",
+      "Os policiais perceberam cheiro característico de maconha, fizeram buscas pelo carro e encontraram 2 kg de pasta-base de cocaína, 2kg de crack, 2kg de skunk e duas porções de haxixe, assim como R$ 1.266 em dinheiro e dois aparelhos celulares"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Bom Jardim de Minas"
+    ],
+    "data_evento": "na madrugada desta segunda-feira (7)",
+    "incertezas": [
+      "Destino final não confirmado: a terceira pessoa ainda não foi identificada",
+      "Não há informação sobre possíveis consequências para a saúde pública"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma apreensão de droga em Bom Jardim de Minas, mas não há relação com eventos de saúde pública, doenças ou riscos à saúde coletiva. É um evento de segurança pública, fora do escopo da vigilância em saúde.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:08:58-03:00",
+      "tempo_inferencia_s": 24.63,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4961,
+      "tokens_saida": 409
+    }
+  },
+  {
+    "id_noticia": "2d6e11a07abd111d6f3c6ce512b36d81254a6c13",
+    "evento": "Redução da oferta de ônibus em Juiz de Fora, com bloqueios de ruas por moradores",
+    "evidencias": [
+      "Moradores de Juiz de Fora relatam falta de ônibus em diferentes bairros da cidade nesta segunda-feira (7)",
+      "Na manhã desta segunda, moradores do bairro Igrejinha, na Zona Norte da cidade, fecharam a BR-267 com pneus e cones em protesto pela falta de transporte público",
+      "Na programação da nova grade, disponível no site da Prefeitura de Juiz de Fora, apenas a linha 726 aparece com saídas de Igrejinha em direção ao Centro nos dias úteis, nos horários de 6h05, 6h15, 8h30, 8h50, 9h10 e 11h25, no turno da manhã. No entanto, as viagens não estariam seguindo o cronograma"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "nesta segunda-feira (7)",
+    "incertezas": [
+      "Horários não estão sendo cumpridos conforme a nova grade",
+      "Número de bairros afetados não informado",
+      "Causa da redução de viagens não informada (apenas mencionado pagamento do 13º salário)"
+    ],
+    "categorias": [
+      "desassistencia"
+    ],
+    "justificativa": "Há uma falha no serviço de transporte público que está afetando a população, com relatos de falta de ônibus e bloqueios de ruas. A categoria desassistencia inclui falhas de serviços que deixam a população sem atendimento.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:09:22-03:00",
+      "tempo_inferencia_s": 33.31,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6350,
+      "tokens_saida": 423
+    }
+  },
+  {
+    "id_noticia": "ef41cf6d3974df940dd9a9c969142b38e7708ef4",
+    "evento": null,
+    "evidencias": [
+      "Na ceia de Natal, tem quem espere o ano inteiro por ela: a rabanada!",
+      "A receita foi a queridinha dos participantes da enquete do MG1 e liderou a votação, com 25,54% dos votos.",
+      "O salpicão também conquistou muitos fãs e ficou em segundo lugar, com 21,21%."
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "É uma enquete sobre receitas tradicionais de Natal, sem eventos concretos como surtos, casos ou dano à saúde. Não há evento específico em Minas Gerais que mereça atenção da vigilância.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:09:56-03:00",
+      "tempo_inferencia_s": 15.94,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5197,
+      "tokens_saida": 214
+    }
+  },
+  {
+    "id_noticia": "73c852b4fbe769300b61f41bbcb5c837dc8be371",
+    "evento": "Acidente envolvendo três carros na BR-116, em Miradouro, na Zona da Mata mineira, resultando em ferimentos de Bispo Dom Edson",
+    "evidencias": [
+      "Bispo Dom Edson, de 62 anos, da Diocese de Leopoldina, ficou ferido em um acidente envolvendo três carros na BR-116, em Miradouro, na Zona da Mata mineira, no último sábado (5)",
+      "Ele foi levado ao hospital, recebeu alta neste domingo (6) e passa bem",
+      "De acordo com a concessionária EcoRioMinas, responsável pelo trecho, o acidente começou quando um dos veículos invadiu a contramão e atingiu o carro em que estava o bispo"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Leopoldina",
+      "Miradouro"
+    ],
+    "data_evento": "no último sábado (5)",
+    "incertezas": [
+      "Causa do acidente não informada",
+      "Nenhum outro ferido foi mencionado além do bispo"
+    ],
+    "categorias": [],
+    "justificativa": "O acidente envolveu três carros e resultou em ferimentos, mas não há indicação de risco coletivo para a saúde ou serviços de saúde. É um evento de violência (acidente) que não se enquadra nas categorias de vigilância em saúde pública, conforme o escopo de Minas Gerais e as regras de relevância.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:10:12-03:00",
+      "tempo_inferencia_s": 22.2,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4833,
+      "tokens_saida": 367
+    }
+  },
+  {
+    "id_noticia": "d72da5d70ab18913f59989e2b9dffc9667a6e222",
+    "evento": null,
+    "evidencias": [
+      "Morreu aos 81 anos Chiquinho Mota, criador do concurso Miss Gay Brasil, Patrimônio Imaterial de Juiz de Fora",
+      "Ele morreu na noite de domingo (6), em decorrência de embolia pulmonar, e foi sepultado no Cemitério Parque da Saudade, no fim da tarde desta segunda-feira (7)",
+      "A morte foi confirmada pelo perfil oficial do Miss Brasil Gay nas redes sociais"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na noite de domingo (6)",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia relata a morte de uma pessoa, mas não há evento com risco coletivo para outras pessoas. É uma notícia de obituário sem indicação de doença transmissível, produto contaminado ou falha de serviço que afete muitas pessoas.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:10:34-03:00",
+      "tempo_inferencia_s": 19.39,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5585,
+      "tokens_saida": 251
+    }
+  },
+  {
+    "id_noticia": "364cfbe874a593451f1cc7010ace394e7dc7764b",
+    "evento": "Morte de uma idosa após explosão de gás que causou queimaduras graves, com danos em imóveis vizinhos",
+    "evidencias": [
+      "Morreu neste domingo (6) Vânia das Mercês de Oliveira, de 76 anos, que estava internada após ser atingida por uma explosão de gás na casa onde morava, no Bairro Parque Guarani, em Juiz de Fora",
+      "Vânia sofreu queimaduras graves no acidente, que aconteceu na última quinta-feira (3)",
+      "A morte foi confirmada pela filha, Juliana Cristina de Souza"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "nesta segunda-feira (7)",
+    "incertezas": [
+      "Causa da explosão não confirmada: suspeita de vazamento de gás de cozinha",
+      "Não há informação sobre risco para outras pessoas além do imóvel danificado"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento específico de explosão de gás que causou morte de uma pessoa, mas não há indicação de risco coletivo para outras pessoas além do imóvel danificado. O evento ocorre em Juiz de Fora, Minas Gerais, mas não se enquadra em nenhuma categoria de vigilância (não é desastre, pois não há dano à população ou estruturas atingidas além do imóvel; não é produto/serviço, pois não há contaminado ou produto irregular; não é doença, pois não há doença transmissível ou agravo).",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:10:53-03:00",
+      "tempo_inferencia_s": 25.05,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5157,
+      "tokens_saida": 408
+    }
+  },
+  {
+    "id_noticia": "55c3e251fc9fe30844e38e1e754d438efbe03456",
+    "evento": "Mais de 54 mil eleitores de Juiz de Fora não justificaram ausência no 1º turno das eleições de 2026",
+    "evidencias": [
+      "Mais de 54 mil eleitores que faltaram ao primeiro turno das eleições de 2026 não justificaram a ausência dentro do prazo estabelecido pela Justiça Eleitoral",
+      "O período para regularizar a situação foi encerrado na quinta-feira (3)",
+      "dos 72.877 eleitores que não compareceram às urnas, 54.210 ainda não apresentaram justificativa"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na quinta-feira (3)",
+    "incertezas": [
+      "Não há informação sobre impacto na saúde pública",
+      "Não há informação sobre risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia relata um evento de ausências eleitorais não justificadas, mas não há relação com saúde pública ou eventos que afetem a saúde coletiva. É um tema eleitoral, fora do escopo de vigilância em saúde.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:11:18-03:00",
+      "tempo_inferencia_s": 22.03,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5565,
+      "tokens_saida": 303
+    }
+  },
+  {
+    "id_noticia": "ea94f3d19b84f123514371b27afc24c37f2ebceb",
+    "evento": "Acidente de ônibus na BR-040 em Juiz de Fora com quatro mortos e 23 feridos",
+    "evidencias": [
+      "Os quatro mortos no acidente com ônibus rodoviário na BR-040, em Juiz de Fora, na madrugada de sábado (5), são três homens e uma mulher, de idades entre 53 e 87 anos, todos naturais de cidades da Zona da Mata e Campo das Vertentes",
+      "Todos eram passageiros que viajavam de Niterói, no Rio de Janeiro, com destino a São João del Rei, na Zona da Mata mineira",
+      "O acidente aconteceu na altura do km 791, por volta das 3h, no bairro Vale dos Lírios, em Juiz de Fora"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na madrugada de sábado (5)",
+    "incertezas": [
+      "Causa do acidente ainda desconhecida",
+      "Números de feridos não confirmados (23 pessoas feridas, mas 13 receberam alta médica no sábado)"
+    ],
+    "categorias": [],
+    "justificativa": "O acidente é um evento de trânsito que causou mortes e feridos, mas não envolve doenças ou produtos contaminados. Como a notícia não menciona risco coletivo para saúde (não há doença transmissível ou produto contaminado), e o evento é de violência (acidente de ônibus), está fora do escopo de vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:11:40-03:00",
+      "tempo_inferencia_s": 26.05,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5470,
+      "tokens_saida": 399
+    }
+  },
+  {
+    "id_noticia": "8f7797ff7da541a4befb428c0548b76a466a1fb2",
+    "evento": "Projeto de preservação de muriquis-do-norte em Conceição do Ibitipoca, distrito de Lima Duarte, com transferência de fêmeas para ampliar a população",
+    "evidencias": [
+      "Adicione o g1 como Fonte Preferida no Google",
+      "Um novo projeto dos pesquisadores em parceria com instituições nacionais e internacionais destinou um financiamento de aproximadamente R$ 5,6 milhões para a preservação da espécie no Brasil, especialmente em Conceição do Ibitipoca, distrito de Lima Duarte.",
+      "Entre as ações do projeto está a transferência de fêmeas isoladas para outros grupos de muriquis-do-norte, com o objetivo de favorecer a reprodução e ampliar a diversidade genética."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Conceição do Ibitipoca"
+    ],
+    "data_evento": "em janeiro de 2027",
+    "incertezas": [
+      "Número de animais transferidos não informado",
+      "Causa de suscetibilidade a doenças não informada"
+    ],
+    "categorias": [],
+    "justificativa": "O projeto relata ações de preservação de muriquis-do-norte em Conceição do Ibitipoca, Minas Gerais, mas não há evento de saúde coletiva ou risco para pessoas. É uma iniciativa de conservação de espécie, não um evento com impacto na saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:12:07-03:00",
+      "tempo_inferencia_s": 23.38,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5322,
+      "tokens_saida": 361
+    }
+  },
+  {
+    "id_noticia": "36bab608d39d00d04dc62ddd292be5ffbab7460b",
+    "evento": "Acidente de ônibus na BR-040 em Juiz de Fora com 4 mortes e 23 feridos",
+    "evidencias": [
+      "Alguns dos passageiros arremessados para fora do ônibus que capotou na BR-040, em Juiz de Fora, estavam sem cinto de segurança, segundo a Polícia Rodoviária Federal (PRF)",
+      "Quatro pessoas morreram e outras 23 ficaram feridas",
+      "O acidente aconteceu por volta das 3h de sábado (5)"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "por volta das 3h de sábado (5)",
+    "incertezas": [
+      "Causa do acidente ainda desconhecida",
+      "Situação dos feridos em detalhes específicos não informados"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O acidente causou dano físico a pessoas (morte e ferimentos) e envolveu estruturas (ônibus) que foram atingidas, caracterizando um desastre. Não é uma previsão do tempo ou alerta meteorológico, mas um evento com impacto imediato na população.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:12:30-03:00",
+      "tempo_inferencia_s": 21.82,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5324,
+      "tokens_saida": 313
+    }
+  },
+  {
+    "id_noticia": "2c1c7ab1a61e4f30a8144eb1d02cfa0d99cdc4dd",
+    "evento": "Furto de obra de arte de Pablo Picasso do Museu de Arte Murilo Mendes (MAMM) em Juiz de Fora",
+    "evidencias": [
+      "Uma obra do artista espanhol Pablo Picasso foi furtada do Museu de Arte Murilo Mendes (MAMM), em Juiz de Fora",
+      "A Universidade Federal de Juiz de Fora (UFJF), responsável pelo espaço, deu falta da peça na última quinta-feira (3) e acionou as autoridades após identificar indícios de furto",
+      "O objeto é uma peça de cerâmica em formato de peixe, feita de barro policromado e decorada em tons de terracota, preto e branco"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na última quinta-feira (3)",
+    "incertezas": [
+      "Circunstâncias do furto não informadas",
+      "Possíveis suspeitos não identificados",
+      "Status da investigação não confirmado (não há retorno da Polícia Federal até a última atualização)"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia relata um furto de obra de arte em Juiz de Fora, Minas Gerais. Porém, o evento não envolve risco à saúde pública, doença, produto contaminado ou serviços de saúde. É um caso de furto de arte, fora do escopo de vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:12:52-03:00",
+      "tempo_inferencia_s": 24.37,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5451,
+      "tokens_saida": 365
+    }
+  },
+  {
+    "id_noticia": "50019a30d9c878ba7607ad6271bfb2e127f12081",
+    "evento": "Capotamento de ônibus na BR-040 em Juiz de Fora com 4 mortes e 23 feridos",
+    "evidencias": [
+      "Um dos passageiros do ônibus que capotou na madrugada deste sábado (5), na BR-040, em Juiz de Fora, relatou os momentos de tensão que viveu durante o acidente",
+      "Quatro pessoas morreram e outras 23 ficaram feridas",
+      "O ônibus seguia de Niterói (RJ) para São João del-Rei (MG) quando, por volta das 3h, saiu da pista, desceu uma ribanceira e parou na avenida Vereador Raymundo Hargreaves, no bairro Vale dos Lírios, em Juiz de Fora"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na madrugada deste sábado (5)",
+    "incertezas": [
+      "Causa do acidente ainda desconhecida",
+      "Situação dos feridos em detalhes específicos não informados"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O acidente causou dano físico a pessoas e estruturas (ônibus) em Juiz de Fora, Minas Gerais, com mortes e feridos. É um evento natural (capotamento) que já causou dano à população, não uma previsão do tempo ou alerta meteorológico.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:13:16-03:00",
+      "tempo_inferencia_s": 25.64,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5566,
+      "tokens_saida": 370
+    }
+  },
+  {
+    "id_noticia": "bde5f29968bddccf868c434049dc167ca87ad3da",
+    "evento": "Atendimento restrito ao HPS de Juiz de Fora para casos de urgência após acidente na BR-040 com mortes e feridos",
+    "evidencias": [
+      "O Hospital de Pronto Socorro (HPS) de Juiz de Fora está com atendimento restrito a casos de urgência neste sábado (5), após um grave acidente envolvendo um ônibus rodoviário na BR-040",
+      "Segundo o Corpo de Bombeiros, quatro pessoas morreram e 23 ficaram feridas",
+      "A orientação da Prefeitura é que pacientes com demandas clínicas procurem a Unidade Básica de Saúde (UBS) de referência ou a Unidade de Pronto Atendimento (UPA) Santa Luzia"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "nestes sábado (5)",
+    "incertezas": [
+      "Número total de vítimas não informado",
+      "Situação atual das vítimas não detalhada",
+      "Causa do acidente não informada"
+    ],
+    "categorias": [
+      "desassistencia"
+    ],
+    "justificativa": "O HPS de Juiz de Fora está com atendimento restrito para casos de urgência devido a um acidente com mortes e feridos, o que representa uma falha no serviço de saúde que afeta a população local.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:13:42-03:00",
+      "tempo_inferencia_s": 22.82,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5104,
+      "tokens_saida": 348
+    }
+  },
+  {
+    "id_noticia": "2714df55d4e5f6ff6e2163786f2b344b69b469ed",
+    "evento": "Acidente com carro, caminhonete e carreta carregada de abóboras na MG-133, próximo a Piau",
+    "evidencias": [
+      "Um acidente envolvendo um carro, uma caminhonete e uma carreta carregada de abóboras foi registrado na noite de sexta-feira (4), na MG-133, próximo a Piau",
+      "Com a batida, o carro e a caminhonete saíram da pista e atingiram um talude às margens da rodovia. Já a carreta tombou e espalhou a carga de abóboras pela pista, prejudicando o trânsito no trecho",
+      "Quando o Corpo de Bombeiros chegou ao local, os cinco envolvidos já estavam fora dos veículos e haviam sido avaliados pelo Samu. Nenhum deles precisou ser levado ao hospital"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Piau"
+    ],
+    "data_evento": "na noite de sexta-feira (4)",
+    "incertezas": [
+      "Não há informação sobre o número de pessoas afetadas além dos cinco ocupantes",
+      "Não há informação sobre o impacto na saúde pública"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O acidente causou dano físico à estrada e ao trânsito, com a carreta tombando e espalhando abóboras pela pista. É um evento natural (acidente) que causou dano à infraestrutura e trânsito, dentro do escopo de desastre.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:14:05-03:00",
+      "tempo_inferencia_s": 24.03,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4835,
+      "tokens_saida": 399
+    }
+  },
+  {
+    "id_noticia": "15863e2338d9d7810c0beac20e551c9a9f7fbc77",
+    "evento": "Ônibus rodoviário capota na BR-040 em Juiz de Fora, causando quatro mortes e 23 feridos",
+    "evidencias": [
+      "Quatro pessoas morreram e outras 23 ficaram feridas após um ônibus rodoviário capotar na madrugada deste sábado (5), na BR-040, em Juiz de Fora",
+      "O acidente aconteceu na altura do km 791, por volta das 3h, no bairro Vale dos Lírios",
+      "Ao todo, 27 pessoas estavam no ônibus, sendo 26 passageiros e o motorista"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na madrugada deste sábado (5)",
+    "incertezas": [
+      "Causa do acidente ainda desconhecida",
+      "Não há informações sobre risco para outras pessoas além dos feridos e mortos",
+      "Não se sabe se há impacto na saúde pública coletiva além do acidente"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um acidente rodoviário com mortes e feridos, mas não envolve doenças, produtos ou serviços contaminados, falhas de saúde ou desastres naturais. O acidente é um evento concreto, mas não se enquadra nas categorias de vigilância epidemiológica ou saúde pública, pois não há risco coletivo de saúde além do evento imediato. O escopo é Minas Gerais, e Juiz de Fora está no estado.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:14:29-03:00",
+      "tempo_inferencia_s": 33.16,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6759,
+      "tokens_saida": 391
+    }
+  },
+  {
+    "id_noticia": "57f74879303543fc12b63640c00aae9922623284",
+    "evento": null,
+    "evidencias": [
+      "Uma árvore gigante, personagem de 'O Senhor dos Anéis', chamou a atenção de quem passou pela Comic Con Experience (CCXP), um dos maiores eventos de cultura pop do mundo, que acontece em São Paulo até domingo (6).",
+      "Por trás da fantasia de Entesposas , personagem da obra de J.R.R. Tolkien, está a museóloga Luciana Scanapieco Queiroz, de 39 anos, de Juiz de Fora, que confeccionou a própria roupa para participar do evento.",
+      "O trabalho levou cerca de um mês para ficar pronto. Ela diz que contou com a ajuda da mãe e aproveitou as horas vagas para montar cada detalhe da fantasia."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento cultural (CCXP) em que uma fã criou uma fantasia de personagem de 'O Senhor dos Anéis'. Não há evento de saúde, doença ou risco coletivo. É um texto explicativo sobre uma ação individual de um fã, sem impacto na saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:15:02-03:00",
+      "tempo_inferencia_s": 23.5,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5574,
+      "tokens_saida": 326
+    }
+  },
+  {
+    "id_noticia": "a873feafd0d9fbeeb790d8b663898e362c4c0b42",
+    "evento": "Maquinista preso por 20 horas no trem após chuva em Matias Barbosa, com paralisação de ônibus em Juiz de Fora",
+    "evidencias": [
+      "Um funcionário da MRS Logística foi resgatado no último domingo (29) após passar 20 horas no interior de uma composição ferroviária, em Matias Barbosa",
+      "A forte correnteza do curso d’água impedia a passagem pela via. Por isso, a equipe precisou percorrer cerca de três quilômetros a pé para chegar ao trabalhador",
+      "Motoristas do transporte público de Juiz de Fora paralisaram as atividades na última terça-feira (1º)"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Matias Barbosa",
+      "Juiz de Fora"
+    ],
+    "data_evento": "no último domingo (29)",
+    "incertezas": [
+      "Local de difícil acesso não especificado",
+      "Causa da paralisação de ônibus não confirmada",
+      "Nível de alerta máximo não detalhado"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A chuva causou alagamentos e deslizamentos em Juiz de Fora, com alerta máximo de deslizamentos. O maquinista foi preso por 20 horas devido à chuva, o que é um evento com dano à população. O evento ocorre em Minas Gerais (Juiz de Fora e Matias Barbosa são cidades de Minas Gerais).",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:15:25-03:00",
+      "tempo_inferencia_s": 26.21,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5436,
+      "tokens_saida": 387
+    }
+  },
+  {
+    "id_noticia": "9f23e891a1ac50bf7157099ef2fda50e403d1c22",
+    "evento": "Disponibilização de ônibus especiais para estudantes do Pism 2027 na UFJF",
+    "evidencias": [
+      "A Prefeitura de Juiz de Fora informou vai disponibilizar linhas extras para atender estudantes que vão fazer as provas do Programa de Ingresso Seletivo Misto 2027 (Pism), da Universidade Federal de Juiz de Fora (UFJF)",
+      "As provas acontecem no sábado (5) e no domingo (6) à tarde",
+      "O exame acontece na semana marcada por paralisações do transporte público"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "no sábado (5) e no domingo (6)",
+    "incertezas": [
+      "Causa da paralisação do transporte público não informada",
+      "Nenhum risco à saúde ou segurança coletiva identificado"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve ações de transporte público para estudantes do Pism 2027, mas não menciona risco à saúde, doença, contaminação ou evento que afete a população. É uma medida de transporte, não um evento de saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:15:52-03:00",
+      "tempo_inferencia_s": 32.22,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 7509,
+      "tokens_saida": 313
+    }
+  },
+  {
+    "id_noticia": "096f179f92cd14119ab521b4c39a59466e8bb0d2",
+    "evento": "Aumento de casos de Covid-19 em Juiz de Fora, com crescimento de 8 para 253 casos em um mês e falta de vacinas em várias UBSs",
+    "evidencias": [
+      "Quase 70% dos casos de Covid-19 registrados em Juiz de Fora em 2026 ocorreram no mês de novembro",
+      "entre janeiro e novembro foram confirmados 362 casos da doença no município. Desse total, 253 tiveram início dos sintomas no último mês",
+      "O aumento também chama atenção na comparação com o mês de outubro, quando haviam sido registrados oito casos. Em um mês, o número saltou para 253, crescimento de mais de 3.000%"
+    ],
+    "doenca_agravo": [
+      "covid-19"
+    ],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "entre janeiro e novembro",
+    "incertezas": [
+      "Número exato de casos em novembro não informado",
+      "Falta de vacinas em oito UBSs, mas não se sabe se há outras unidades afetadas",
+      "Causa do aumento não informada",
+      "Não há informação sobre a relação com a vacinação ou a transmissão local"
+    ],
+    "categorias": [
+      "perfil_epidemiologico",
+      "desassistencia"
+    ],
+    "justificativa": "A notícia descreve um aumento significativo de casos de Covid-19 em Juiz de Fora (de 8 para 253 casos em um mês) e falta de vacinas em várias unidades de saúde, o que indica um evento epidemiológico com risco para a população.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:16:24-03:00",
+      "tempo_inferencia_s": 27.7,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5401,
+      "tokens_saida": 421
+    }
+  },
+  {
+    "id_noticia": "215877e465ce55f415e19ecf3a22bed5d8fe0b73",
+    "evento": "Realização de provas do Pism 2027 com mais de 42 mil candidatos em cinco cidades do Estado de Minas Gerais",
+    "evidencias": [
+      "Mais de 42 mil estudantes fazem,as provas dos módulos I, II e III do Programa de Ingresso Seletivo Misto (Pism) 2027 da Universidade Federal de Juiz de Fora (UFJF) neste sábado (5) e domingo (6)",
+      "Nesta edição, o processo seletivo registrou 42.406 inscritos, sendo 20.176 no módulo I; 13.365 no módulo II; e 8.865 no módulo III",
+      "As provas são aplicadas em cinco cidades: Juiz de Fora concentra mais da metade dos candidatos, com 22.019 inscritos; seguida por Petrópolis (6.928), Governador Valadares (6.200), Muriaé (4.397) e Três Rios (2.862)"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora",
+      "Petrópolis",
+      "Governador Valadares",
+      "Muriaé",
+      "Três Rios"
+    ],
+    "data_evento": "nestes sábado (5) e domingo (6)",
+    "incertezas": [
+      "Candidatos com provas em áreas afetadas por obras de trânsito não informados",
+      "Não há informação sobre possíveis riscos à saúde dos candidatos durante o evento",
+      "Não se sabe se há interdições de áreas que possam afetar a saúde pública"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve a realização de provas do Pism 2027, um processo seletivo universitário, em cinco cidades do Estado de Minas Gerais. Não há menção a doenças, produtos contaminados, desastres ou falhas de serviços de saúde que possam afetar a população. É uma ação de rotina de ingresso em universidades, sem risco coletivo para saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:16:51-03:00",
+      "tempo_inferencia_s": 37.85,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6091,
+      "tokens_saida": 536
+    }
+  },
+  {
+    "id_noticia": "bdb687132a5afe1c2f606899beb6571c2db37bb6",
+    "evento": "Descumprimento dos novos horários de ônibus em Juiz de Fora, com passageiros relatando redução de viagens e dificuldade para chegar ao trabalho",
+    "evidencias": [
+      "Novos horários dos ônibus em Juiz de Fora foram divulgados no site da Prefeitura nesta sexta-feira (4)",
+      "Em Torreões, na zona rural, moradores afirmam que convivem com a redução de viagens e a dificuldade para chegar ao trabalho pelo quarto dia seguido",
+      "Na manhã desta sexta-feira, a equipe da TV Integração percorreu as ruas do Centro, constatou pontos de ônibus lotados e ouviu os usuários do transporte público. Por volta das 10h, flagrou ônibus deixando os passageiros e, na sequência, seguindo em direção à garagem"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "nesta sexta-feira (4)",
+    "incertezas": [
+      "Não há informação sobre a causa do descumprimento",
+      "Não há detalhes sobre a quantidade de passageiros afetados",
+      "Não há informação sobre ações específicas para resolver o problema"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um problema de transporte público em Juiz de Fora, mas não envolve doenças, produtos contaminados, eventos naturais ou falhas de serviços de saúde que afetem a população. O transporte público é um serviço de infraestrutura, não um serviço de saúde, e não há risco coletivo à saúde humana mencionado.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:17:29-03:00",
+      "tempo_inferencia_s": 27.45,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5396,
+      "tokens_saida": 407
+    }
+  },
+  {
+    "id_noticia": "ff1d622330515dd18308e09962e230b367038921",
+    "evento": "Investigação da Polícia Federal e da Controladoria-Geral da União sobre fraude no Programa Farmácia Popular em Viçosa, com prejuízo estimado de R$ 1,5 milhão",
+    "evidencias": [
+      "A Operação Red Friday, da Polícia Federal (PF), investiga suspeita de fraude na distribuição de medicamentos do Programa Farmácia Popular em Viçosa, na Zona da Mata mineira. O prejuízo estimado é de R$ 1,5 milhão.",
+      "Entre as irregularidades apuradas estão: registros de vendas de medicamentos em nome de pessoas falecidas ou que não moravam no município, uso de falsos registros profissionais (CRMs) e quantidade de vendas muito superior em comparação com estabelecimentos da região.",
+      "A filha de uma senhora idosa que fez a denúncia. Ela mora no Rio de Janeiro e não tinha adquirido medicamento em Viçosa. Quando foi procurar a Farmácia Popular, constava que tinha pegado o remédio lá."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Viçosa"
+    ],
+    "data_evento": "nesta sexta-feira (4)",
+    "incertezas": [
+      "Causa da fraude não confirmada",
+      "Números exatos de pessoas envolvidas não informados",
+      "Se os médicos realmente emitiram as receitas ou se foram falsificadas"
+    ],
+    "categorias": [
+      "produto_servico"
+    ],
+    "justificativa": "A Operação Red Friday investiga fraude no Programa Farmácia Popular, que envolve produtos contaminados ou irregularmente distribuídos, com prejuízo estimado de R$ 1,5 milhão. A fraude inclui registros falsos de vendas e uso de CPFs, o que pode representar risco à saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:17:57-03:00",
+      "tempo_inferencia_s": 32.01,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5803,
+      "tokens_saida": 459
+    }
+  },
+  {
+    "id_noticia": "7e4a67b6d6d2ee26ac63a66c709474ace2a5cfd8",
+    "evento": "Desabamento da estrutura de garagem em Além Paraíba, causado por erosão provocada pela cheia do Rio Limeiro",
+    "evidencias": [
+      "Parte da estrutura de uma casa desabou no Bairro Vila Laroca, em Além Paraíba, na Zona da Mata mineira, na noite de quarta-feira (3)",
+      "O incidente ocorreu após um processo de erosão no terreno, provocado pela cheia do Rio Limeiro em decorrência das fortes chuvas que atingiram a região",
+      "a estrutura da garagem desabou e atingiu um carro que estava estacionado no local"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Além Paraíba"
+    ],
+    "data_evento": "na noite de quarta-feira (3)",
+    "incertezas": [
+      "Causa exata do desabamento não confirmada",
+      "Necessidade de perícia técnica para determinar a movimentação do veículo",
+      "Como a erosão foi provocada pelas fortes chuvas"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O desabamento da estrutura de garagem em Além Paraíba, na Zona da Mata mineira, causou dano físico a um veículo, com a intervenção do Corpo de Bombeiros e Defesa Civil. É um evento natural (erosão provocada por chuvas) que já causou dano à população (veículo danificado).",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:18:29-03:00",
+      "tempo_inferencia_s": 22.64,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4939,
+      "tokens_saida": 365
+    }
+  },
+  {
+    "id_noticia": "64b2936391136a7a8355ebac200d1763cc712ff8",
+    "evento": null,
+    "evidencias": [
+      "O fim de semana será de tempo instável na Zona da Mata mineira, com previsão de céu nublado, pancadas de chuva e trovoadas isoladas.",
+      "Segundo a climatologista Anete Fernandes, a umidade que vem do oceano e a formação de áreas de instabilidade favorecem a ocorrência de chuva e mantêm o céu nublado neste sábado (5).",
+      "No domingo (6), a previsão continua sendo de céu nublado, com pancadas de chuva e trovoadas isoladas."
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "É uma previsão do tempo para a Zona da Mata mineira, sem eventos concretos já ocorridos ou em andamento. Não há dano físico ou impacto na saúde coletiva confirmado, apenas previsão meteorológica.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:18:51-03:00",
+      "tempo_inferencia_s": 17.48,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5000,
+      "tokens_saida": 259
+    }
+  },
+  {
+    "id_noticia": "f6a38b69417182bd504fe45ccfcacc5a0550ca38",
+    "evento": "Carreta tomba e bloqueia trânsito na Rua Henrique de Novais, em Juiz de Fora",
+    "evidencias": [
+      "Uma carreta tombou na noite desta quinta-feira (3) na Rua Henrique de Novais, no bairro Nossa Senhora de Lourdes, em Juiz de Fora",
+      "O veículo permaneceu no local durante a manhã desta sexta-feira (4) e só foi retirado à tarde",
+      "De acordo com a Prefeitura de Juiz de Fora, agentes de trânsito isolaram o trecho do cruzamento com a Rua Padre Guilherme ainda durante a noite"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "na noite desta quinta-feira (3)",
+    "incertezas": [
+      "Número de pessoas afetadas não informado"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A carreta tombou e bloqueou trânsito em Juiz de Fora, causando interrupção de trânsito e isolamento da rede elétrica para retirada do veículo. É um evento com dano à população (trânsito bloqueado) e estruturas (rede elétrica) que já ocorreu.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:19:09-03:00",
+      "tempo_inferencia_s": 19.56,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4766,
+      "tokens_saida": 324
+    }
+  },
+  {
+    "id_noticia": "558a5276a52417954e443a214e00668a4e152b7a",
+    "evento": "Inauguração da iluminação de Natal do Palácio Barbosa Lima com apresentações musicais e culto ecumênico",
+    "evidencias": [
+      "Câmara Municipal de Juiz de Fora inaugura, nesta sexta-feira (4), a iluminação de Natal do Palácio Barbosa Lima, localizado no Parque Halfeld, no Centro da cidade",
+      "A abertura contará com a apresentação do Coral Orquestra Escola CEMHFA, do Conservatório Estadual de Música Haidée França Americano. Em seguida, será realizado um culto ecumênico com a participação do padre Pierre",
+      "O encerramento da programação está previsto para as 20h, com um show da banda Beatles Forever"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "nesta sexta-feira (4)",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma inauguração de evento cultural e uma campanha de Natal, sem relação com saúde pública ou eventos de risco coletivo. Não há doenças, produtos contaminados, falhas de serviços ou desastres relacionados à saúde.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:19:29-03:00",
+      "tempo_inferencia_s": 20.01,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5018,
+      "tokens_saida": 312
+    }
+  },
+  {
+    "id_noticia": "8a96c01f89aa2aad5b0da083a9203e670486b752",
+    "evento": "Pesquisador localiza e devolve imagem sacra desaparecida há décadas em Conceição da Barra de Minas",
+    "evidencias": [
+      "A devolução da imagem de São Vicente Ferrer à Igreja Matriz de Nossa Senhora da Conceição, em Conceição da Barra de Minas, nesta quarta-feira (2), foi resultado de uma investigação iniciada há mais de uma década pelo pesquisador Matheus Teixeira",
+      "A peça do século XVIII, desaparecida havia décadas, foi localizada em um leilão on-line após anos de pesquisas conduzidas pelo servidor público da secretaria de turismo de São João del Rei e estudante de história para identificar e rastrear bens do patrimônio religioso da cidade",
+      "Hoje, o levantamento aponta o desaparecimento de cerca de 20 imagens sacras, oito jogos de peças de prata, dois forros históricos, quatro telas e três quadros ligados ao patrimônio religioso do município"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Conceição da Barra de Minas"
+    ],
+    "data_evento": "nesta quarta-feira (2)",
+    "incertezas": [
+      "Quantas peças foram localizadas além da imagem de São Vicente Ferrer",
+      "Se há outras peças desaparecidas que não foram localizadas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um trabalho de pesquisa para localizar peças religiosas desaparecidas, mas não há evento de saúde, doença ou risco coletivo. É um relato de atividade cultural e histórica sem impacto na saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:19:49-03:00",
+      "tempo_inferencia_s": 28.01,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5383,
+      "tokens_saida": 424
+    }
+  },
+  {
+    "id_noticia": "78a51f60a6ad05cac16c5199a6dc68836faba1ac",
+    "evento": "Lista de eventos culturais e de lazer para Juiz de Fora e região entre 04 e 06 de dezembro",
+    "evidencias": [
+      "O fim de semana chegou, e o g1 reuniu algumas opções de lazer para você curtir em Juiz de Fora e região entre esta sexta-feira (4) e domingo (6).",
+      "Fique por dentro de shows, exposições, espetáculos de teatro, festivais e muito mais para aproveitar nos próximos dias.",
+      "Juiz de Fora"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "entre esta sexta-feira (4) e domingo (6)",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma lista de eventos culturais e de lazer para Juiz de Fora e região, sem mencionar doenças, riscos à saúde ou eventos que causem dano à população. É uma lista de ações de lazer e eventos culturais, que não se enquadram em categorias de vigilância epidemiológica.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:20:17-03:00",
+      "tempo_inferencia_s": 28.9,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 7051,
+      "tokens_saida": 291
+    }
+  },
+  {
+    "id_noticia": "8cb7563218cd345320c61dda514bc02f3d7ac359",
+    "evento": "Explosão causada por acúmulo de gás de cozinha em casa de Juiz de Fora, resultando em ferimento grave de idosa",
+    "evidencias": [
+      "A explosão que deixou uma idosa de 74 anos gravemente ferida no Bairro Parque Guarani, em Juiz de Fora, pode ter sido causada pelo acúmulo de gás de cozinha dentro da residência durante toda a noite",
+      "A suspeita é do Corpo de Bombeiros, que atendeu a ocorrência na madrugada desta quinta-feira (3)",
+      "De acordo com os bombeiros, a explosão não teria sido provocada pelo botijão, mas pelo gás que vazou e ficou concentrado dentro da casa"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "nesta quinta-feira (3)",
+    "incertezas": [
+      "Causa exata do vazamento não informada",
+      "Não se sabe se há risco para outras pessoas além da idosa",
+      "Possível origem do vazamento na conexão do botijão de gás"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A explosão causou dano físico em uma residência e danos em veículos e imóveis vizinhos, com uma pessoa gravemente ferida. É um evento natural (acúmulo de gás) que já causou dano à população, dentro do escopo de Minas Gerais.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:20:46-03:00",
+      "tempo_inferencia_s": 24.87,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5251,
+      "tokens_saida": 381
+    }
+  },
+  {
+    "id_noticia": "e4967621af4e07ee812fe9255ff4a387d28e5817",
+    "evento": "Presão de homem por manter companheira em cárcere privado para se apropriar de benefícios assistenciais",
+    "evidencias": [
+      "Um homem de 38 anos foi preso suspeito de manter a companheira de 30 anos em cárcere privado em São Geraldo, na Zona da Mata mineira",
+      "Segundo a Polícia Civil, ele teria levado a vítima de Ubá para o município para se apropriar dos benefícios assistenciais recebidos por ela, em razão de sua condição de vulnerabilidade psíquica",
+      "A mulher havia desaparecido após deixar uma unidade hospitalar em Ubá, onde ficou internada em uma Unidade de Terapia Intensiva (UTI) por complicações de saúde relacionadas a agressões"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "São Geraldo"
+    ],
+    "data_evento": "na manhã de quarta-feira (2)",
+    "incertezas": [
+      "Causa da alteração do estado mental não informada",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um caso de violência doméstica com prisão preventiva, mas a notícia não menciona risco coletivo ou evento de saúde. A violência e crimes estão fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:21:10-03:00",
+      "tempo_inferencia_s": 22.31,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5076,
+      "tokens_saida": 352
+    }
+  },
+  {
+    "id_noticia": "1a1d068f019492e69d9c68320986afee8580224e",
+    "evento": "Readequação do quadro de horários dos ônibus em Juiz de Fora devido a paralizações de três dias",
+    "evidencias": [
+      "Diante da situação do transporte coletivo de Juiz de Fora, que chegou ao terceiro dia de paralizações ou horários alterados, uma reunião realizada na tarde desta quinta-feira (3) buscou definir novos rumos sobre a operação do serviço na cidade.",
+      "Conforme nota emitida pela prefeitura, uma reunião realizada pelo Conselho Gestor dos Transportes Coletivos Urbanos deliberou pela necessidade imediata de uma otimização do sistema, que consistirá, em um primeiro momento, numa readequação do quadro de horários.",
+      "Ainda conforme a prefeitura, o novo quadro de horários, que será cumprido rigorosamente pela concessionária, estará disponível para consulta a partir das 5h da manhã desta sexta (4) pelo site www.pjf.mg.gov.br/onibus/itinerario."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "nesta quinta-feira (3)",
+    "incertezas": [
+      "Detalhes da readequação não informados",
+      "Quantidade de linhas em operação não informada",
+      "Período de paralizações não especificado (apenas mencionado como terceiro dia)"
+    ],
+    "categorias": [
+      "desassistencia"
+    ],
+    "justificativa": "A readequação de horários ocorre em resposta a paralizações de transporte coletivo por três dias, o que indica uma falha no serviço de transporte público que afeta a população. A categoria desassistencia se aplica porque há interrupção ou sobrecarga de serviços que deixa a população sem atendimento adequado.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:21:33-03:00",
+      "tempo_inferencia_s": 28.97,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5246,
+      "tokens_saida": 452
+    }
+  },
+  {
+    "id_noticia": "8d7b4b4a4565fd42820624e77fc779dd234d374a",
+    "evento": "Homem preso suspeito de agredir companheira, enteado de 9 anos e esfaquear cachorro",
+    "evidencias": [
+      "Um homem de 33 anos foi preso em flagrante suspeito de agredir a companheira, de 30 anos, o enteado, de 9, e ferir o cachorro da família com golpes de faca",
+      "O caso aconteceu na quarta-feira (2), em Matias Barbosa",
+      "A mulher contou que o companheiro estava agressivo e sob efeito de drogas",
+      "O homem foi levado à Policlínica Municipal para atendimento médico e, em seguida, apresentado à autoridade policial"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Matias Barbosa"
+    ],
+    "data_evento": "na quarta-feira (2)",
+    "incertezas": [
+      "Causa da agressão não informada",
+      "Histórico de agressões e envolvimento anterior em homicídio não confirmado",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um caso de violência doméstica com agressões físicas, mas não há indicação de risco coletivo ou evento de saúde que afete outras pessoas. A violência e crimes estão fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:22:02-03:00",
+      "tempo_inferencia_s": 22.88,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5173,
+      "tokens_saida": 352
+    }
+  },
+  {
+    "id_noticia": "f3e46ea9eac9de7788ae2750d14ddbc9e55dae34",
+    "evento": null,
+    "evidencias": [
+      "A votação foi realizada nos campi de Viçosa, Florestal e Rio Paranaíba e contabilizou 4.520 votos de professores, técnicos-administrativos e estudantes",
+      "Na apuração, cada categoria teve o mesmo peso, equivalente a um terço do resultado final",
+      "O resultado será homologado pelo Colégio Eleitoral no dia 11 de dezembro (sexta-feira)"
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "É uma notícia sobre eleição de reitora de universidade, sem evento de saúde ou risco coletivo. Não há menção a doenças, produtos contaminados, desastres ou falhas de serviços de saúde.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:22:25-03:00",
+      "tempo_inferencia_s": 14.51,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4812,
+      "tokens_saida": 228
+    }
+  },
+  {
+    "id_noticia": "85d43c44a8f525c3e57a05ba87f70c110783d9d9",
+    "evento": "Deu branco na prova durante o Pism 2027, com orientações para recuperação da memória",
+    "evidencias": [
+      "Eu estudei, sei a matéria, mas, na hora da prova, parece que esqueci tudo!",
+      "Mais de 42 mil estudantes estão inscritos para fazer as provas do Programa de Ingresso Seletivo Misto (Pism) da Universidade Federal de Juiz de Fora (UFJF) marcadas para este sábado (5) e domingo (6)",
+      "O chamado “branco” pode ser uma resposta do organismo ao estresse e à ansiedade"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "este sábado (5) e domingo (6)",
+    "incertezas": [
+      "Causa exata do 'branco' não informada",
+      "Nenhum caso confirmado de problema na memória",
+      "Não há informação sobre impacto na saúde dos estudantes"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um fenômeno comum (deu branco) durante provas, mas não relata um evento específico como surto, caso confirmado ou dano à saúde coletiva. É um texto explicativo sobre como lidar com a ansiedade na prova, sem indicar um evento concreto que ocorreu ou esteja ocorrendo em Minas Gerais.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:22:39-03:00",
+      "tempo_inferencia_s": 25.7,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5855,
+      "tokens_saida": 357
+    }
+  },
+  {
+    "id_noticia": "c55a9e7c9ddfb13f0bfeaeff509663b8c746e00b",
+    "evento": "Redução prolongada do serviço de ônibus em Juiz de Fora, com impacto na população",
+    "evidencias": [
+      "Moradores de Torreões, na zona rural de Juiz de Fora, sofrem os impactos da redução da oferta de ônibus pelo terceiro dia consecutivo",
+      "De acordo com os moradores, apenas um veículo da linha 519 tem circulado pelo bairro. Dessa forma, os passageiros contarm apenas com quatro viagens em direção ao Centro ao longo do dia, com intervalo que varia de três a cinco horas",
+      "Na terça-feira (1º), a operação do transporte público coletivo na cidade foi totalmente interrompida por mais de 12 horas, quando os motoristas paralisaram as atividades alegando atraso no pagamento do 13º salário"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "neste quinta-feira (3)",
+    "incertezas": [
+      "Quantidade exata de ônibus em circulação não informada",
+      "Causa da redução do serviço não confirmada",
+      "Horário exato das últimas viagens não informado",
+      "Nível de impacto na saúde dos trabalhadores não informado"
+    ],
+    "categorias": [
+      "desassistencia"
+    ],
+    "justificativa": "Há uma redução prolongada do serviço de ônibus em Juiz de Fora, que está afetando a capacidade de trabalho de moradores. A categoria desassistencia inclui falhas no serviço de saúde, mas também falhas em serviços essenciais que afetam a população. Este é um serviço essencial que está com falha, causando impacto na população.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T01:23:05-03:00",
+      "tempo_inferencia_s": 28.32,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5702,
+      "tokens_saida": 428
+    }
+  }
+]
