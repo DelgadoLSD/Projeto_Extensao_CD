@@ -36,6 +36,11 @@ TIMEOUT_S = 300
 # Quantas vezes chamar o LLM quando a resposta vier com formato inválido.
 TENTATIVAS = 2
 
+# Quantas vezes chamar o Ollama quando ele responder com erro interno (5xx),
+# e quanto esperar entre as tentativas.
+TENTATIVAS_SERVIDOR = 3
+ESPERA_SERVIDOR_S = 15
+
 RAIZ_GP2 = Path(__file__).resolve().parent.parent
 PASTA_PROMPTS = RAIZ_GP2 / "prompts"
 RAIZ_REPO = RAIZ_GP2.parent

@@ -90,15 +90,24 @@ def _chamar_ollama(modelo: str, sistema: str, usuario: str) -> tuple[str, dict]:
         "stream": False,
         "options": config.OPCOES_GERACAO,
     }
-    try:
-        r = requests.post(f"{config.OLLAMA_URL}/api/chat", json=corpo, timeout=config.TIMEOUT_S)
-    except requests.ConnectionError as e:
-        raise RuntimeError(
-            f"Não foi possível conectar ao Ollama em {config.OLLAMA_URL}. Ele está aberto?"
-        ) from e
+    # Erros 5xx do Ollama costumam ser passageiros (o processo do modelo caiu
+    # ou ficou sem memória e é recarregado): espera e tenta de novo.
+    for tentativa in range(1, config.TENTATIVAS_SERVIDOR + 1):
+        try:
+            r = requests.post(f"{config.OLLAMA_URL}/api/chat", json=corpo, timeout=config.TIMEOUT_S)
+        except requests.ConnectionError as e:
+            raise RuntimeError(
+                f"Não foi possível conectar ao Ollama em {config.OLLAMA_URL}. Ele está aberto?"
+            ) from e
+        if r.status_code < 500 or tentativa == config.TENTATIVAS_SERVIDOR:
+            break
+        print(f"  Ollama respondeu {r.status_code} ({_erro_do_ollama(r)}); "
+              f"nova tentativa em {config.ESPERA_SERVIDOR_S} s")
+        time.sleep(config.ESPERA_SERVIDOR_S)
     if r.status_code == 404:
         raise RuntimeError(f"Modelo {modelo!r} não encontrado. Rode: ollama pull {modelo}")
-    r.raise_for_status()
+    if r.status_code >= 400:
+        raise RuntimeError(f"O Ollama respondeu {r.status_code}: {_erro_do_ollama(r)}")
     info = r.json()
     return info["message"]["content"], info
 
@@ -106,3 +115,11 @@ def _chamar_ollama(modelo: str, sistema: str, usuario: str) -> tuple[str, dict]:
 def _saida(noticia: dict, campos: dict, metadados: dict) -> dict:
     """Monta a saída final: id, campos do LLM na ordem do prompt e metadados."""
     return {"id_noticia": noticia.get("id"), **campos, "metadados": metadados}
+
+
+def _erro_do_ollama(r) -> str:
+    """Mensagem de erro que o Ollama manda no corpo da resposta."""
+    try:
+        return r.json().get("error") or r.text[:300]
+    except ValueError:
+        return r.text[:300] or "sem detalhes"

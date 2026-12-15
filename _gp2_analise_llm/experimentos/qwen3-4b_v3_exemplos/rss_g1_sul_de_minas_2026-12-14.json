@@ -1,0 +1,2241 @@
+[
+  {
+    "id_noticia": "586a8d3b20f38c52e5b19d67dc3c8526fd0ce1f8",
+    "evento": "Chuva forte causou alagamentos e danos estruturais em casas do bairro Jardim Primavera em Areado, MG",
+    "evidencias": [
+      "Uma chuva forte provocou alagamentos e estragos na tarde de domingo (13), em Areado (MG)",
+      "Um dos locais mais atingidos foi o bairro Jardim Primavera. Uma casa foi invadida pela água e sofreu danos estruturais",
+      "Chuva derruba lavanderia de casa de Areado — Foto: Redes sociais"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Areado"
+    ],
+    "data_evento": "na tarde de domingo (13)",
+    "incertezas": [
+      "Número de pessoas afetadas não informado",
+      "Causa da enxurrada não informada",
+      "Intervenções da prefeitura não resolvidas",
+      "Muro construído de forma inadequada"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A chuva já causou dano físico em Minas Gerais: alagamentos, danos estruturais em casas e movimentação de objetos. Não é uma previsão do tempo, mas um evento com estruturas atingidas.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:09:21-03:00",
+      "tempo_inferencia_s": 21.39,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5236,
+      "tokens_saida": 331
+    }
+  },
+  {
+    "id_noticia": "9c788611f2df5d7b8f0b8381635d92e1829930ff",
+    "evento": "Morte de uma mulher de 21 anos em acidente de moto com caminhão na Rodovia Fernão Dias, em Camanducaia, MG",
+    "evidencias": [
+      "Uma mulher de 21 anos morreu em acidente entre uma moto e uma carreta, na Rodovia Fernão Dias (BR-381), em Camanducaia (MG), na tarde de domingo (13).",
+      "De acordo com a Polícia Rodoviária Federal (PRF), os veículos bateram lateralmente. O acidente aconteceu na pista sentido a São Paulo.",
+      "A motociclista foi socorrida por uma equipe da concessionária Motiva Minas_SP, mas morreu no local."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Camanducaia"
+    ],
+    "data_evento": "na tarde de domingo (13)",
+    "incertezas": [
+      "Identidade da vítima não divulgada até a publicação",
+      "Causa do acidente não informada"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um acidente de moto com caminhão que resultou em morte, mas não há indicação de doença ou agravo específico, nem de risco coletivo para saúde. A morte é individual e não envolve doença transmissível ou produto contaminado. O acidente é um evento isolado sem impacto em serviços de saúde coletivos.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:09:42-03:00",
+      "tempo_inferencia_s": 20.95,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4847,
+      "tokens_saida": 347
+    }
+  },
+  {
+    "id_noticia": "8d218734f21a47ac2825c231cd173431ca752bc8",
+    "evento": "Cancelamento da queima de fogos de Réveillon de 2027 na Praça Pedro Sanches em Poços de Caldas",
+    "evidencias": [
+      "A Prefeitura de Poços de Caldas(MG) anunciou que não irá realizar a tradicional queima de fogos de Réveillon na Praça Pedro Sanches neste ano",
+      "Entre as prioridades estão as intervenções que estão sendo realizadas na Avenida Santo Antônio, onde parte do muro de contenção do córrego desmoronou",
+      "A prefeitura afirma ainda que a decisão do cancelamento da festa também leva em consideração o cenário financeiro enfrentado pelo município e alega que tem cerca de R$ 80 milhões em recursos retidos do Fundo de Participação dos Municípios (FPM)"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Poços de Caldas"
+    ],
+    "data_evento": "neste ano",
+    "incertezas": [
+      "Quais obras ou locais estão sendo retomadas",
+      "Quais cargos de confiança serão exonerados",
+      "Causa exata do desmoronamento do muro de contenção do córrego",
+      "Quais dívidas previdenciárias estão sendo pagas com os recursos retidos"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O cancelamento da queima de fogos de Réveillon é uma decisão da prefeitura de Poços de Caldas em resposta a danos causados pelas fortes chuvas recentes, que já resultaram em desmoronamento de muros e necessidade de intervenções na infraestrutura. O evento é um desastre porque já causou dano físico à cidade (muros desmoronados) e afeta a população local.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:10:03-03:00",
+      "tempo_inferencia_s": 27.21,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4927,
+      "tokens_saida": 441
+    }
+  },
+  {
+    "id_noticia": "78c4653dc9adc7feb488bbbea2bcd2902ed11bf7",
+    "evento": null,
+    "evidencias": [
+      "Em comemoração aos seus 95 anos completados em março deste ano, as Thermas Antônio Carlos, um dos principais patrimônios históricos e turísticos de Poços de Caldas, estão realizando a exposição \"Águas Termais de Poços: Memória, Cultura e Desenvolvimento\"",
+      "São quase cem peças históricas, entre fotografias, documentos, plantas arquitetônicas e instrumentos utilizados nos antigos tratamentos termais",
+      "O conjunto de 24 fotografias foi recuperado a partir de negativos originais em chapas de vidro"
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "É uma notícia sobre uma exposição histórica e turística em Poços de Caldas, sem eventos de saúde ou risco coletivo. Não há menção a doenças, contaminação, surtos ou falhas de serviços de saúde.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:10:31-03:00",
+      "tempo_inferencia_s": 20.56,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5595,
+      "tokens_saida": 273
+    }
+  },
+  {
+    "id_noticia": "62f819014204f401fd010849736b7c0ba2da653c",
+    "evento": "Explicação sobre a técnica da dupla poda e seus impactos na produção de vinhos de inverno no Brasil",
+    "evidencias": [
+      "Os vinhos de inverno, produzidos a partir da técnica da dupla poda, têm conquistado espaço no mercado brasileiro pela qualidade e pelas características que apresentam",
+      "A explicação está no processo de cultivo, que exige mais tempo, manejo e investimento dos produtores",
+      "A dupla poda mudou o calendário da produção de uvas no Brasil. Em vez de colher os frutos durante o verão, período tradicional de safra em boa parte do país, os produtores conseguem realizar a colheita no inverno, quando as condições climáticas são mais favoráveis à qualidade da bebida"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "São Sebastião do Paraíso",
+      "Cordislândia"
+    ],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma explicação técnica sobre a dupla poda e seus impactos na produção de vinhos, sem relatar um evento concreto como surto, caso isolado ou dano à saúde. É um texto explicativo sobre a técnica agrícola, não um evento epidemiológico ou de saúde coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:10:51-03:00",
+      "tempo_inferencia_s": 31.09,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 7018,
+      "tokens_saida": 334
+    }
+  },
+  {
+    "id_noticia": "21380ba1a5c300929b5a81b2685e9c20e695f117",
+    "evento": "Homem condenado a indenizar vizinha por jogar pedras e pedaços de telha contra ela durante discussão em Varginha (MG)",
+    "evidencias": [
+      "Um homem foi condenado a indenizar uma vizinha em R$ 3 mil por danos morais e a pagar outros R$ 740 em despesas médicas por jogar pedras e pedaços de telha contra ela durante uma discussão em Varginha (MG)",
+      "Em outubro de 2024, uma nova discussão terminou em violência. Segundo a vítima, o homem arremessou pedras e pedaços de telha contra ela e acertou a cabeça dela.",
+      "A Justiça de primeira instância, na Comarca de Varginha, condenou o réu ao pagamento de R$ 3 mil por danos morais e ao ressarcimento de R$ 740 pelas despesas médicas"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Varginha"
+    ],
+    "data_evento": "em outubro de 2024",
+    "incertezas": [
+      "Causa da lesão não confirmada com exame médico",
+      "Não há informação sobre se há risco para outras pessoas",
+      "Alegação de legítima defesa foi rejeitada, mas não há detalhes sobre a relação com o marido da vizinha"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um caso de violência entre vizinhos com condenação judicial, mas não envolve doenças, produtos contaminados, desastres ou falhas de serviços de saúde. É um caso individual de violência que não indica risco coletivo para outras pessoas, conforme os princípios de vigilância.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:11:22-03:00",
+      "tempo_inferencia_s": 29.19,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5527,
+      "tokens_saida": 436
+    }
+  },
+  {
+    "id_noticia": "6e3d0b035e25690406ca8b02aa6058adf26034e1",
+    "evento": "Corpo de homem desaparecido é encontrado em rio na zona rural de Poço Fundo, MG",
+    "evidencias": [
+      "O corpo de um homem de 69 anos que estava desaparecido desde quarta-feira (9) foi encontrado neste domingo (13) em um rio na zona rural de Poço Fundo (MG)",
+      "O Corpo de Bombeiros encerrou as buscas após localizar a vítima em um ponto de difícil acesso",
+      "A Polícia Civil de Minas Gerais (PCMG) informou que o corpo foi encaminhado ao Posto Médico-Legal (PML), onde serão realizados exames de necropsia para auxiliar na identificação da causa da morte"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Poço Fundo"
+    ],
+    "data_evento": "desde quarta-feira (9) até domingo (13)",
+    "incertezas": [
+      "Causa da morte não informada: aguarda exames de necropsia",
+      "Circunstâncias do caso não informadas: aguarda resultados dos exames"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é a localização do corpo de um homem desaparecido, mas não há indicação de doença, produto contaminado ou evento de saúde coletiva. O caso é individual e não envolve risco para outras pessoas, já que não há relação com doença transmissível ou exposição que possa afetar outros. A notícia não menciona nenhum evento de saúde coletiva ou risco para a população.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:11:51-03:00",
+      "tempo_inferencia_s": 23.52,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4895,
+      "tokens_saida": 382
+    }
+  },
+  {
+    "id_noticia": "429dcf6d9c38ed301bb5962afdb74ef063021adc",
+    "evento": null,
+    "evidencias": [
+      "'Caravana do Vinho': bastidores das gravações — Foto: Jonatam Marinho/EPTV",
+      "A equipe da EPTV percorreu cidades de Minas Gerais e de São Paulo para gravar o especial 'Caravana do Vinho'",
+      "O g1 Sul de Minas reúne, em uma galeria de fotos, registros dos bastidores da produção, com imagens das uvas, dos produtores entrevistados, das paisagens e dos momentos de gravação, além de detalhes e ângulos que não foram exibidos no programa"
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "É um texto explicativo sobre a produção de vinhos, com fotos e descrição de gravações de um programa especial. Não relata um evento concreto de saúde ou risco coletivo, como casos de doença ou contaminação.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:12:15-03:00",
+      "tempo_inferencia_s": 16.19,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4842,
+      "tokens_saida": 257
+    }
+  },
+  {
+    "id_noticia": "fa77eed7e767e5d9b27ee4b6d6941f61346eac9c",
+    "evento": "Carreta carregada de peixe tomba na Rodovia Fernão Dias em Carmo da Cachoeira, MG, causando interdição temporária e derramamento de peixe congelado",
+    "evidencias": [
+      "Uma carreta carregada de peixe tombou na manhã deste domingo (13), no km 723 da Rodovia Fernão Dias (BR-381), em Carmo da Cachoeira (MG)",
+      "Com o tombamento, toda a carga de peixe congelado foi derramada na pista",
+      "a rodovia foi totalmente interditada às 11h11 para o atendimento da ocorrência e a limpeza do trecho"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Carmo da Cachoeira"
+    ],
+    "data_evento": "na manhã deste domingo (13)",
+    "incertezas": [
+      "Número de pessoas feridas não informado com detalhes",
+      "Causa do tombamento não informada",
+      "Quantidade de peixe derramado não informada"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O acidente causou interdição temporária de uma rodovia em Minas Gerais, com derramamento de peixe congelado e congestionamento de 4 quilômetros, indicando dano físico à infraestrutura e tráfego.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:12:31-03:00",
+      "tempo_inferencia_s": 21.61,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4941,
+      "tokens_saida": 354
+    }
+  },
+  {
+    "id_noticia": "4e2d0def970ef8970f45b01265eaf7beb8112f3a",
+    "evento": "Jovem grávida presa suspeita de matar padrasto esfaqueado em Silvianópolis (MG)",
+    "evidencias": [
+      "Uma mulher grávida de cinco meses foi presa suspeita de matar o padrasto esfaqueado na noite de sábado (12), em Silvianópolis (MG)",
+      "Conforme registro policial, Nirseu Maximiano, de 65 anos, foi encontrado caído desacordado na Rua João Marcílio da Cruz",
+      "A mulher contou que os dois participavam de um churrasco em casa quando começaram a discutir"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Silvianópolis"
+    ],
+    "data_evento": "na noite de sábado (12)",
+    "incertezas": [
+      "Causa da morte não informada: o corpo foi encaminhado à UBS e morreu menos de uma hora depois",
+      "Causa da agressão não informada: a suspeita atribuiu os ferimentos à briga",
+      "Não se sabe se há risco para outras pessoas: a jovem está grávida e tem lesões leves"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um crime de violência (morte por esfaqueamento) em Minas Gerais, mas violência e crimes estão fora do escopo da vigilância pública conforme os princípios estabelecidos.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:12:53-03:00",
+      "tempo_inferencia_s": 24.3,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5260,
+      "tokens_saida": 366
+    }
+  },
+  {
+    "id_noticia": "ece8e0828b9f58047f89b961b5f1ac1d17515004",
+    "evento": null,
+    "evidencias": [
+      "José Lopes Viana, de 78 anos, o Zepetto, sempre soube o que queria fazer: fabricar brinquedos.",
+      "O nome Zepetto vem de uma união de Zé, apelido de José Lopes, e Gepetto, o famoso carpinteiro que criou o Pinóquio na clássica história infantil.",
+      "A marca foi criada em 1974, em Belo Horizonte, para onde Zé Lopes mudou-se na infância com a família."
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve a história pessoal e a trajetória de José Lopes Viana, criador da marca Zepetto, sem relatar um evento concreto (como surto, aumento de casos, morte ou dano à saúde). É um texto explicativo sobre um indivíduo e sua história, sem eventos que possam ser relevantes para a vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:13:17-03:00",
+      "tempo_inferencia_s": 22.64,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5850,
+      "tokens_saida": 285
+    }
+  },
+  {
+    "id_noticia": "76fe18643bb3e05bac1bed0ff0cfe331d3fec4d2",
+    "evento": "Cachorrinha de 23 anos que se tornou mascote de um lar de idosos em Varginha (MG), com histórico de 20 anos de convivência com a tutora",
+    "evidencias": [
+      "Uma moradora de quatro patas conquistou um lugar especial no Lar São Vicente de Paulo, em Varginha (MG)",
+      "Aos 23 anos, Pipoca é a mascote da instituição e recebe diariamente o carinho dos idosos e funcionários",
+      "Em setembro deste ano, Dona Laide morreu após enfrentar uma pneumonia. A perda também afetou Pipoca. Alguns dias depois, a cachorrinha sofreu um acidente vascular cerebral (AVC), recebeu tratamento e se recuperou"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Varginha"
+    ],
+    "data_evento": null,
+    "incertezas": [
+      "Causa do AVC não informada",
+      "Situação atual da saúde de Pipoca não detalhada"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento de convivência de uma cachorrinha com idosos em um lar de Varginha, MG, mas não relata um evento de saúde coletiva ou risco para outras pessoas. É uma história pessoal sem impacto em saúde pública coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:13:40-03:00",
+      "tempo_inferencia_s": 22.96,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5384,
+      "tokens_saida": 331
+    }
+  },
+  {
+    "id_noticia": "0bbdf3c749f97947e3280afbffaefa6f7765c73d",
+    "evento": "Clientes adotam videiras para produzir vinho personalizado com música",
+    "evidencias": [
+      "Você adotaria uma videira? A ideia da vinícola Mirantus, em Espírito Santo do Pinhal (SP), explora uma experiência diferente que mistura turismo, tecnologia e participação do consumidor.",
+      "Na vinícola Mirantus, o cliente pode adotar uma videira e depois de um ano ter seu próprio vinho — Foto: Reprodução EPTV",
+      "Quem adota a videira pode acompanhar presencialmente o seu desenvolvimento, realizar todas as etapas de manejo e desfrutar do espaço da vinícola sem taxa de visita."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Espírito Santo do Pinhal"
+    ],
+    "data_evento": null,
+    "incertezas": [
+      "Município não informado: SP (São Paulo) não é Minas Gerais"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma iniciativa de uma vinícola em Espírito Santo do Pinhal (SP), que não está em Minas Gerais. Eventos fora de Minas Gerais estão fora do escopo, mesmo que sejam de saúde ou outros temas.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:14:03-03:00",
+      "tempo_inferencia_s": 22.99,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5695,
+      "tokens_saida": 309
+    }
+  },
+  {
+    "id_noticia": "4f49a0e75ff20b64aba9179dca60c44b40d62714",
+    "evento": "Cooperados da Casmil votam dissolução da cooperativa para liquidar dívida de R$ 120 milhões",
+    "evidencias": [
+      "Os cooperados da Cooperativa Agropecuária do Sudoeste Mineiro (Casmil) vão decidir, no domingo (13), se a empresa será dissolvida e liquidada",
+      "A proposta será votada em assembleia e tem como objetivo negociar as dívidas da cooperativa, que atualmente chegam a cerca de R$ 120 milhões",
+      "Fundada no fim da década de 1940, a Casmil tem hoje 2.130 cooperados, que poderão votar a favor ou contra a dissolução"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Passos (MG)"
+    ],
+    "data_evento": "no domingo (13)",
+    "incertezas": [
+      "Causa da crise financeira não informada",
+      "Situação dos bens envolvidos em disputas judiciais não detalhada",
+      "Nível de risco para a população local não informado"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento concreto: a votação de cooperados para dissolver a cooperativa Casmil devido a dívida. Porém, não há relação com doenças, produtos contaminados, desastres ou falhas de serviços de saúde. O evento é financeiro e agrário, fora do escopo de vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:14:26-03:00",
+      "tempo_inferencia_s": 28.28,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5919,
+      "tokens_saida": 377
+    }
+  },
+  {
+    "id_noticia": "24be3f3177867111d0d43ec657580a2a3dc1ac4a",
+    "evento": "Homem morre após carro bater contra caminhão na BR-459, em Congonhal",
+    "evidencias": [
+      "Um homem de 67 anos morreu após o carro que dirigia bater contra um caminhão na noite de sexta-feira (11), na BR-459, em Congonhal, no Sul de Minas",
+      "O motorista do automóvel ficou preso às ferragens. Quando as equipes chegaram ao local, ele já estava sem sinais vitais, conforme constatado pela equipe médica do Serviço de Atendimento Móvel de Urgência (Samu) de Pouso Alegre",
+      "Homem morre após carro bater contra caminhão na BR-459, em Congonhal — Foto: Redes sociais"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Congonhal"
+    ],
+    "data_evento": "na noite de sexta-feira (11)",
+    "incertezas": [
+      "Causa do acidente não informada",
+      "Nenhum ferimento aparente no motorista do caminhão"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um acidente de trânsito que resultou em morte de uma pessoa. Como a notícia não menciona risco coletivo (como doenças ou danos à saúde pública), e o foco é em um evento isolado sem impacto em serviços de saúde ou população, ele não se enquadra nas categorias de vigilância. Além disso, violência e crimes estão fora do escopo.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:14:54-03:00",
+      "tempo_inferencia_s": 23.43,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4856,
+      "tokens_saida": 381
+    }
+  },
+  {
+    "id_noticia": "fe6e59afe6135460a9a621bcb7d8415b50c7f7e5",
+    "evento": "Morte de um jovem de 21 anos após acidente de motocicleta em Itajubá, MG",
+    "evidencias": [
+      "Um jovem de 21 anos morreu na manhã deste sábado (12) após sofrer um acidente de motocicleta em Itajubá (MG)",
+      "A ocorrência foi registrada por volta das 7h, na Avenida dos Pontoneiros, na estrada que liga o município a Maria da Fé, próximo ao Parque Municipal",
+      "O jovem morava no bairro Goiabal e seguia para o trabalho, em uma empresa da cidade"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Itajubá"
+    ],
+    "data_evento": "na manhã deste sábado (12)",
+    "incertezas": [
+      "Causa da morte não informada: ferimentos no rosto e no tronco",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um acidente de motocicleta que resultou em morte de um jovem em Itajubá, MG. Não há indicação de doença ou risco coletivo, apenas um evento individual de acidente. De acordo com os princípios, um caso individual só é relevante se indicar risco para outras pessoas, mas aqui não há evidência de risco coletivo.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:15:17-03:00",
+      "tempo_inferencia_s": 22.89,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5018,
+      "tokens_saida": 344
+    }
+  },
+  {
+    "id_noticia": "a5b6b388aace3241dce97fd5a6708bcc8c568b92",
+    "evento": "Cassação dos diplomas do prefeito e do vice-prefeito de Alfenas por irregularidades eleitorais",
+    "evidencias": [
+      "A Justiça Eleitoral determinou a cassação dos diplomas do prefeito de Alfenas (MG), Fábio Marques Florêncio (PT), e do vice-prefeito, Eliacim do Carmo Lourenço (PCdoB), por abuso de poder político e econômico durante as eleições municipais de 2024",
+      "A sentença foi proferida pela 8ª Zona Eleitoral de Alfenas, pelo juiz eleitoral Nelson Marques da Silva, em uma ação movida pelo Ministério Público Eleitoral (MPE)",
+      "O juiz considerou que houve uso da estrutura administrativa, de servidores e de recursos públicos para promover eventos de grande repercussão durante o período eleitoral"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Alfenas"
+    ],
+    "data_evento": "nesta sexta-feira (11)",
+    "incertezas": [
+      "A decisão é de primeira instância e ainda cabe recurso",
+      "Não há informação sobre a data de trânsito em julgado",
+      "Não se sabe se houve recurso efetivo ou se a decisão foi reformada pelo TRE-MG"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma decisão judicial de cassação de diplomas por irregularidades eleitorais, mas não envolve eventos de saúde, doenças ou riscos à população. É uma questão de direito eleitoral, fora do escopo de vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:15:40-03:00",
+      "tempo_inferencia_s": 31.4,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6031,
+      "tokens_saida": 403
+    }
+  },
+  {
+    "id_noticia": "ba8967ac76038e222c6cbf92ab26068075c869dc",
+    "evento": "Relatório estatístico de nascimentos, casamentos, divórcios e óbitos em municípios do Sul de Minas para o ano de 2025",
+    "evidencias": [
+      "Os números do ano passado mostram em relação a 2024: - 👶 Nascimentos: Pouso Alegre registrou crescimento de 59,2%. A taxa passou de 7,6 para 12,1 por mil habitantes.",
+      "Aumento de nascimentos",
+      "O crescimento da população é um dos fatores que ajudam a explicar o aumento no número de nascimentos registrados em Pouso Alegre."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Sul de Minas"
+    ],
+    "data_evento": "2025",
+    "incertezas": [
+      "Não há evento concreto: são dados estatísticos para o ano de 2025, que ainda não ocorreu"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia apresenta um relatório estatístico de dados para o ano de 2025, que ainda não ocorreu. Não há evento concreto ou atualmente acontecendo, apenas projeções ou dados futuros. Eventos futuros não são relevantes para vigilância pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:16:12-03:00",
+      "tempo_inferencia_s": 21.6,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5193,
+      "tokens_saida": 324
+    }
+  },
+  {
+    "id_noticia": "ce3c95ccd1d68c562622378b62a467da2f50025c",
+    "evento": "Cliente de Pouso Alegre (MG) recebe indenização de R$ 177 mil por defeitos nos freios de carro zero quilômetro",
+    "evidencias": [
+      "Uma consumidora de Pouso Alegre (MG) será indenizada em mais de R$ 177 mil após problemas recorrentes nos freios de um carro zero quilômetro",
+      "Comprado por R$ 160 mil em março de 2023, um Hyundai New Creta apresentou falhas pouco mais de um mês após a aquisição",
+      "O relator do recurso, desembargador Cavalcante Motta, não acolheu os argumentos"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Pouso Alegre"
+    ],
+    "data_evento": "em abril de 2023",
+    "incertezas": [
+      "Data exata da decisão judicial não informada",
+      "Detalhes sobre o período de utilização do veículo não informados"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um caso específico de indenização por defeitos em um carro zero quilômetro, mas não envolve doenças, produtos contaminados ou eventos que afetem a saúde coletiva. É uma questão de consumo e responsabilidade civil, fora do escopo de vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:16:33-03:00",
+      "tempo_inferencia_s": 25.75,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5447,
+      "tokens_saida": 333
+    }
+  },
+  {
+    "id_noticia": "c57f9c1b6658ae0ba2c1ec793a74c5a78dd38895",
+    "evento": "Mudança de hábitos após infarto leva produtor mineiro a criar vinho premiado em Londres",
+    "evidencias": [
+      "Uma mudança de hábitos depois de um problema de saúde acabou dando origem a um vinho que entrou para a história da produção brasileira",
+      "O vi Isabela Syrah 2023, produzido pela Vinícola Maria Maria, propriedade de Eduardo Junqueira, recebeu 96 pontos de um total de 100 e medalha de ouro na edição de 2025 da competição",
+      "O resultado colocou o vinho mineiro em destaque entre os rótulos avaliados por especialistas de diferentes países"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Boa Esperança"
+    ],
+    "data_evento": "2025",
+    "incertezas": [
+      "Causa do infarto não informada",
+      "Não há informação sobre risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento pessoal do produtor rural Eduardo Junqueira, mas não há indicação de doença transmissível, produto contaminado ou evento coletivo que afete outras pessoas. O vinho é um produto não contaminado e não há risco para a saúde coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:16:59-03:00",
+      "tempo_inferencia_s": 29.86,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6534,
+      "tokens_saida": 323
+    }
+  },
+  {
+    "id_noticia": "2b3f88107e06a02565c22d66167f3663f6721198",
+    "evento": "Operação de combate à pesca ilegal no Sul de Minas com apreensão de redes, pescado e presos",
+    "evidencias": [
+      "Cinco pessoas foram presas durante uma operação de combate à pesca ilegal realizada pela Polícia Militar de Meio Ambiente em cidades do Sul de Minas",
+      "Entre terça-feira (8) e esta sexta-feira (11), os militares apreenderam 222 redes de pesca, que totalizam 6.579 metros quadrados, além de 34 quilos de pescado, dois jequis, 45 anzóis de espera e três molinetes",
+      "A operação também resultou na apreensão de dois veículos, sendo um deles com o chassi adulterado, uma embarcação, um motor de popa e uma ave silvestre nativa"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Sul de Minas"
+    ],
+    "data_evento": "entre terça-feira (8) e esta sexta-feira (11)",
+    "incertezas": [
+      "Não há informação sobre impacto na saúde pública ou risco para a população"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma operação de fiscalização de pesca ilegal, mas não menciona nenhum evento que afete a saúde pública ou o ambiente de forma que gere risco coletivo. Não há doenças, produtos contaminados ou falhas de serviços que impactem a população. A operação é de fiscalização ambiental e não está relacionada a saúde humana ou animais.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:17:29-03:00",
+      "tempo_inferencia_s": 25.88,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4883,
+      "tokens_saida": 392
+    }
+  },
+  {
+    "id_noticia": "e7ebc01fced0a7ac0fbb9601a4304aa73752e804",
+    "evento": "Suspensão por tempo indeterminado dos processos de licenciamento de mineração de terras raras em Poços de Caldas e Caldas, no Sul de Minas Gerais",
+    "evidencias": [
+      "O Tribunal de Contas do Estado de Minas Gerais (TCE-MG) suspendeu por tempo indeterminado os processos de licenciamento dos projetos de mineração de terras raras Colossus, em Poços de Caldas, e Caldeira, em Caldas, ambos no Sul de Minas.",
+      "A decisão foi tomada na quinta-feira (10).",
+      "O relator determinou, por meio de uma medida cautelar, que a Secretaria de Estado de Meio Ambiente e Desenvolvimento Sustentável (Semad) e a Fundação Estadual do Meio Ambiente (Feam) suspendam o andamento dos processos de licenciamento até que sejam cumpridas seis determinações estabelecidas pelo Tribunal"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Poços de Caldas",
+      "Caldas"
+    ],
+    "data_evento": "na quinta-feira (10)",
+    "incertezas": [
+      "Não há informação sobre impactos diretos na saúde pública",
+      "Não há detalhes sobre a relação com doenças ou riscos à saúde humana",
+      "Não há informações sobre a causa da suspensão específica para saúde pública"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma decisão judicial de suspensão de licenciamento de mineração de terras raras, mas não menciona nenhum evento que afete a saúde pública ou ambiente de forma direta. Não há indicação de doenças, riscos à saúde ou impactos em pessoas. O evento é uma ação administrativa de licenciamento, não um evento de saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:17:55-03:00",
+      "tempo_inferencia_s": 34.49,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6247,
+      "tokens_saida": 444
+    }
+  },
+  {
+    "id_noticia": "204da7047ead76668407c72908a83923e2dd67f5",
+    "evento": "Acesso à Serra da Tormenta em Carmo do Rio Claro interditado até segunda-feira devido a deslizamento de pedras e risco à rede elétrica",
+    "evidencias": [
+      "O acesso ao topo da Serra da Tormenta, em Carmo do Rio Claro (MG), continuará interditado até segunda-feira (14)",
+      "A estrada foi bloqueada depois que pedras deslizaram e atingiram a via, oferecendo riscos a quem frequenta a região",
+      "A Prefeitura informou que será necessária uma operação para retirar uma rocha que ameaça atingir um poste da rede elétrica"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Carmo do Rio Claro"
+    ],
+    "data_evento": "até segunda-feira (14)",
+    "incertezas": [
+      "Data exata da liberação não informada",
+      "Não há informação sobre o número de pessoas afetadas"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O deslizamento de pedras causou interdição de acesso em uma região de Minas Gerais, com risco à rede elétrica e bloqueio para veículos e pedestres. É um evento natural com dano à infraestrutura que afeta a população.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:18:29-03:00",
+      "tempo_inferencia_s": 19.94,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4840,
+      "tokens_saida": 325
+    }
+  },
+  {
+    "id_noticia": "3b831f4584a9c7b026441f8e8b128e97f342bf7a",
+    "evento": "Presão de suspeito de homicídio em Pouso Alegre, MG",
+    "evidencias": [
+      "O suspeito de matar um homem de 34 anos a tiros no bairro Nossa Senhora Guadalupe, em Pouso Alegre (MG), foi preso na quinta-feira (10)",
+      "O crime aconteceu na última segunda-feira (7), em frente a uma escola municipal, no momento em que Silas Gonçalves deixava as filhas no local",
+      "O investigado, de 42 anos, se apresentou à delegacia acompanhado dos advogados, onde foi cumprido o mandado de prisão temporária que estava em aberto"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Pouso Alegre"
+    ],
+    "data_evento": "na última segunda-feira (7)",
+    "incertezas": [
+      "Causa da morte não informada: aguarda laudo",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "O caso envolve um homicídio com suspeito preso, mas violência e crimes estão fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:18:49-03:00",
+      "tempo_inferencia_s": 19.5,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4927,
+      "tokens_saida": 305
+    }
+  },
+  {
+    "id_noticia": "585fcbd56ef7ed0001c2fe6b2df5a21eea9c142a",
+    "evento": "Corpo de homem encontrado após caiaque virar em represa em Itumirim, MG",
+    "evidencias": [
+      "O corpo do homem de 44 anos que desapareceu após um caiaque virar em uma represa nas proximidades da Gruta Santo Antônio, em Itumirim (MG), foi encontrado na manhã desta sexta-feira (11).",
+      "As buscas começaram na última terça-feira (8) e mobilizaram equipes de mergulho do Corpo de Bombeiros, que também realizaram trabalhos de varredura na superfície da água.",
+      "Segundo os bombeiros, o corpo foi localizado a aproximadamente 300 metros do ponto onde o homem havia sido visto pela última vez."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Itumirim"
+    ],
+    "data_evento": "na manhã desta sexta-feira (11)",
+    "incertezas": [
+      "Causa do afogamento não confirmada",
+      "Circunstâncias do afogamento serão investigadas"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é a localização do corpo de um homem após desaparecimento em represa, mas não há relação com saúde pública ou risco coletivo. É um evento de segurança ou acidente individual sem impacto em saúde coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:19:09-03:00",
+      "tempo_inferencia_s": 19.74,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4820,
+      "tokens_saida": 331
+    }
+  },
+  {
+    "id_noticia": "6999d6a9f3ec3f3e7a73c416f1addedf74ffba14",
+    "evento": "Presão de um homem que chutou e quebrou imagem de Jesus em loja religiosa em Lavras (MG)",
+    "evidencias": [
+      "O homem que chutou e quebrou uma imagem de Jesus em uma loja de artigos religiosos em Lavras (MG) foi preso na noite de quinta-feira (10)",
+      "A ação foi registrada por câmeras de monitoramento (veja no vídeo acima)",
+      "O crime ocorreu no dia 16 de novembro, conforme uma funcionária do estabelecimento"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Lavras"
+    ],
+    "data_evento": "no dia 16 de novembro",
+    "incertezas": [
+      "Causa do ato não informada: não há indícios de intolerância religiosa",
+      "Mandado de prisão em aberto: não se sabe se foi por outro crime ou por este"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um ato criminoso registrado por câmeras, mas não envolve doença, produto contaminado ou falha de serviço que afete coletividade. A Polícia Civil investiga como crime de dano, sem relação com saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:19:28-03:00",
+      "tempo_inferencia_s": 20.36,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4981,
+      "tokens_saida": 309
+    }
+  },
+  {
+    "id_noticia": "ed4f410c037b40ef53dfbaaa0b174dd7b21c190a",
+    "evento": "Moradores cobram transparência sobre projetos de mineração de terras raras em Poços de Caldas",
+    "evidencias": [
+      "Moradores de Poços de Caldas participaram da última reunião do ano da Comissão Especial de Estudos sobre Terras Raras, na Câmara Municipal, na quinta-feira (10) e cobraram transparência sobre os projetos de mineração que querem se instalar na cidade.",
+      "Durante o encontro, moradores e grupos organizados cobraram esclarecimentos sobre os empreendimentos e questionaram o andamento dos processos de licenciamento ambiental.",
+      "Em nota, a Prefeitura de Poços de Caldas informou que acompanha as discussões e respeita as manifestações da população."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Poços de Caldas"
+    ],
+    "data_evento": "na quinta-feira (10)",
+    "incertezas": [
+      "Não há informação sobre a relação com saúde ou impactos diretos na população",
+      "Não há detalhes sobre os projetos específicos ou riscos ambientais confirmados"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma reunião de moradores que cobram transparência sobre projetos de mineração de terras raras, mas não menciona impactos diretos na saúde ou ambiente que sejam relevantes para a vigilância. O foco é na demanda por transparência, não em um evento de saúde coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:19:49-03:00",
+      "tempo_inferencia_s": 24.03,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5054,
+      "tokens_saida": 372
+    }
+  },
+  {
+    "id_noticia": "d447306dcc6fa87d38f25c9dfb798cabed020e2b",
+    "evento": null,
+    "evidencias": [
+      "A EPTV exibe nesta sexta-feira (11), às 23h, logo depois do Globo Repórter, o programa especial 'Caravana do Vinho'",
+      "A viagem percorre vinícolas de Minas Gerais e de São Paulo para conhecer produtores que apostam nos vinhos de inverno",
+      "'Caravana do Vinho': motorhome percorre quase 2 mil km em programa da EPTV sobre produção de vinhos"
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "É um texto explicativo sobre a produção de vinhos de inverno e a técnica da dupla poda, sem relatar um evento concreto (como casos de doença, contaminação, falha de serviço) ou um evento específico em Minas Gerais. O programa é uma ação de TV sem impacto direto na saúde pública coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:20:13-03:00",
+      "tempo_inferencia_s": 20.08,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5574,
+      "tokens_saida": 264
+    }
+  },
+  {
+    "id_noticia": "d563073a7efbfd0bbf93afeeaa338b4c69376ef1",
+    "evento": "Programação natalina com atrações culturais e musicais em várias cidades do Sul de Minas",
+    "evidencias": [
+      "Durante todo o mês de dezembro, a programação natalina toma conta do Sul de Minas com decoração, apresentações musicais e teatrais",
+      "Neste fim de semana, várias cidades têm atrações especiais",
+      "A agenda de lazer e cultura do fim de semana conta ainda com concertos musicais à luz de velas e festival gastroômico"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Extrema",
+      "Guaxupé",
+      "Monte Verde",
+      "Poços de Caldas"
+    ],
+    "data_evento": "12 de dezembro a 13 de dezembro",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma programação cultural e de lazer para o Natal em várias cidades do Sul de Minas, sem mencionar eventos de saúde ou risco coletivo. Não há doenças, produtos contaminados ou falhas de serviços de saúde relacionados.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:20:33-03:00",
+      "tempo_inferencia_s": 23.36,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6135,
+      "tokens_saida": 279
+    }
+  },
+  {
+    "id_noticia": "36b653da884380bdb638df9e63fdb4d70ae2257a",
+    "evento": "Acordo entre Prefeitura de Três Corações e Hospital São Sebastião para manter pronto atendimento com valor R$ 1,193 milhão",
+    "evidencias": [
+      "A Prefeitura de Três Corações (MG) e a Fundação Hospitalar São Sebastião fecharam um acordo de manutenção no valor R$ 1,193 milhão para manter o serviço de pronto atendimento",
+      "O valor é R$ 76 mil abaixo do que era pago anteriormente, mas bem acima da proposta inicial da prefeitura, que havia oferecido R$ 600 mil",
+      "Após a análise da planilha de custos apresentada pelo hospital e uma rodada de negociações, as partes chegaram ao novo valor"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Três Corações"
+    ],
+    "data_evento": "prevista para o primeiro semestre de 2027",
+    "incertezas": [
+      "Data de início do acordo não informada",
+      "Não há informação sobre possíveis impactos na saúde pública imediatos"
+    ],
+    "categorias": [
+      "desassistencia"
+    ],
+    "justificativa": "O acordo resolve um impasse sobre o custeio do pronto atendimento, evitando redução de serviços. A prefeitura continua responsável pelo custeio, enquanto o hospital mantém os serviços de urgência e emergência. A UPA será inaugurada no primeiro semestre de 2027 para assumir o pronto atendimento.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:20:56-03:00",
+      "tempo_inferencia_s": 23.34,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5011,
+      "tokens_saida": 366
+    }
+  },
+  {
+    "id_noticia": "8769c81cffcabe496d54dfc657ef8ca21ae7c598",
+    "evento": "Três pessoas da mesma família indiciadas por estelionato contra um idoso em São Sebastião do Paraíso (MG), com saques fraudulentos de mais de R$ 5 mil",
+    "evidencias": [
+      "Três pessoas da mesma família foram indiciadas por estelionato contra um idoso de 70 anos em São Sebastião do Paraíso (MG)",
+      "O crime aconteceu em 8 de maio de 2026, quando o aposentado foi abordado em uma casa lotérica, na região central da cidade",
+      "Com o cartão e a senha, os suspeitos realizaram três saques fraudulentos em um caixa eletrônico de uma instituição bancária e em outra casa lotérica do município. O valor retirado ultrapassou R$ 5 mil"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "São Sebastião do Paraíso"
+    ],
+    "data_evento": "8 de maio de 2026",
+    "incertezas": [
+      "Causa da fraude não informada",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um caso de estelionato com fraude financeira, mas não envolve doença, produto contaminado ou falha de serviço que atenda muitas pessoas. É um crime individual sem risco coletivo para a saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:21:20-03:00",
+      "tempo_inferencia_s": 23.18,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5196,
+      "tokens_saida": 351
+    }
+  },
+  {
+    "id_noticia": "aa293c727961fb5bd2efa1039d61549fdff6fd16",
+    "evento": "Vereadores de Pouso Alegre recebem auxílio alimentação natalino de R$ 2,7 mil, 440% maior que o abono de Natal dos servidores da prefeitura",
+    "evidencias": [
+      "Os 15 vereadores de Pouso Alegre (MG) vão receber um auxílio alimentação natalino de R$ 2,7 mil neste mês de dezembro",
+      "O valor é 440% maior que o abono de Natal concedido aos servidores da Prefeitura, que recebem R$ 500",
+      "A concessão foi estabelecida por meio de uma portaria da Mesa Diretora da Câmara, assinada em 1º de dezembro"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Pouso Alegre"
+    ],
+    "data_evento": "neste mês de dezembro",
+    "incertezas": [
+      "Impacto financeiro total da medida não informado",
+      "Não há informação sobre a causa do aumento do benefício",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento de benefício financeiro para vereadores, mas não há indicação de doença, produto contaminado, desastre ou falha de serviço que afete a saúde coletiva. O evento é específico de um município, mas não se enquadra em nenhuma categoria de vigilância epidemiológica ou de saúde pública coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:21:43-03:00",
+      "tempo_inferencia_s": 25.38,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5393,
+      "tokens_saida": 372
+    }
+  },
+  {
+    "id_noticia": "9fc04f1fe247f40434916d1e0d4e50df9b912839",
+    "evento": "Interdição temporária da Estrada da Serra da Tormenta em Carmo do Rio Claro devido a deslizamento de pedras",
+    "evidencias": [
+      "A estrada que dá acesso ao topo da Serra da Tormenta, em Carmo do Rio Claro (MG), deve ser liberada entre esta quinta-feira (10) e sexta-feira (11), segundo a prefeitura",
+      "O desmoronamento aconteceu em um ponto localizado logo após o trecho conhecido como Telemig",
+      "Equipes da Defesa Civil e de engenharia da prefeitura estão no local para avaliar as condições de segurança"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Carmo do Rio Claro"
+    ],
+    "data_evento": "entre esta quinta-feira (10) e sexta-feira (11)",
+    "incertezas": [
+      "Não há informação sobre quantas pessoas foram afetadas ou se houve danos materiais específicos",
+      "Não há detalhes sobre a causa exata do desmoronamento (apenas 'pedras deslizaram')"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A interdição da estrada em Carmo do Rio Claro é resultado de um deslizamento de pedras que causou riscos à segurança, com possibilidade de novos deslizamentos. O evento já causou dano à estrutura e afeta a população local e turistas, sendo um desastre que requer avaliação de segurança.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:22:08-03:00",
+      "tempo_inferencia_s": 23.92,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5062,
+      "tokens_saida": 374
+    }
+  },
+  {
+    "id_noticia": "9637ed8ee7262f0bdb8decd7b2601f8a590fea4e",
+    "evento": "Furtos e vandalismo em decorações de Natal em sete cidades do Sul de Minas",
+    "evidencias": [
+      "Pelo menos sete cidades do Sul de Minas registraram furtos ou atos de vandalismo contra a decoração de Natal neste ano",
+      "Em Passos, um dos municípios afetados, os casos ocorreram na Avenida da Moda nos dias 3 e 6 de dezembro",
+      "Em Boa Esperança e Nepomuceno, os enfeites foram destruídos menos de 24 horas depois da inauguração da decoração natalina"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Passos",
+      "Boa Esperança",
+      "Nepomuceno",
+      "Guaxupé",
+      "Monte Belo",
+      "Alpinópolis",
+      "São Sebastião do Paraíso"
+    ],
+    "data_evento": "nos dias 3 e 6 de dezembro",
+    "incertezas": [
+      "Causa dos furtos e vandalismos não informada",
+      "Quantidade de prejuízos não informada",
+      "Se há risco para outras pessoas além dos responsáveis pelos furtos"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve furtos e vandalismo em decorações de Natal em sete cidades do Sul de Minas, mas não há relação com doenças, produtos, serviços, animais ou desastres que afetem a saúde coletiva. Eventos de violência e crimes estão fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:22:32-03:00",
+      "tempo_inferencia_s": 26.99,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5492,
+      "tokens_saida": 390
+    }
+  },
+  {
+    "id_noticia": "9ae998f82a2cfd2d4b56e8e1affc6456810e6bfb",
+    "evento": "Condenação de um jovem a 37 anos e 6 meses de prisão por feminicídio de namorada queimada em São Tomé das Letras (MG)",
+    "evidencias": [
+      "O jovem Kauê Magalhães Justino, de 20 anos, foi condenado a 37 anos e 6 meses de prisão pelo feminicídio da namorada, a professora Luana Leal Silva Rocha, de 26 anos",
+      "Ela morreu após ter o corpo queimado em dezembro de 2025, em São Tomé das Letras (MG)",
+      "O crime aconteceu em 5 de dezembro de 2025, no distrito de Sobradinho"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "São Tomé das Letras"
+    ],
+    "data_evento": "no fim da tarde desta quinta-feira (10)",
+    "incertezas": [
+      "Causa da morte não informada: foi reconhecida a agravante de motivo torpe, mas não há detalhes sobre a causa específica"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um caso de feminicídio com detalhes do crime, mas não há indicação de risco coletivo para outras pessoas. É um crime individual sem relação com saúde pública ou eventos que afetem a população em larga escala.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:22:59-03:00",
+      "tempo_inferencia_s": 23.92,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5408,
+      "tokens_saida": 348
+    }
+  },
+  {
+    "id_noticia": "b58f269fa51ff228f8f000c314742e31c57ae579",
+    "evento": "Aumento de casos de Covid-19 em municípios do Sul de Minas, com reforço de vacinação e medidas preventivas",
+    "evidencias": [
+      "Os casos de Covid-19 voltaram a crescer em municípios do Sul de Minas, principalmente em novembro",
+      "Em Pouso Alegre, até setembro, foram 29 casos de Covid-19. Em novembro, outras 88 pessoas testaram positivo",
+      "Em Varginha, a prefeitura divulgou um alerta epidemiológico após o aumento das confirmações. Entre janeiro e o fim de novembro, foram registrados 229 casos. Em menos de 10 dias, o número subiu para 276, uma alta de aproximadamente 20%"
+    ],
+    "doenca_agravo": [
+      "covid-19"
+    ],
+    "localidade": [
+      "Pouso Alegre",
+      "Passos",
+      "Varginha",
+      "Poços de Caldas"
+    ],
+    "data_evento": "em novembro",
+    "incertezas": [
+      "Total de casos não informado para Poços de Caldas",
+      "Não há informação sobre internações ou mortes em Pouso Alegre",
+      "Causa da variante não informada"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "Há um aumento de casos de Covid-19 em municípios do Sul de Minas, com dados específicos para quatro cidades. O evento é concreto e ocorre em Minas Gerais, dentro do escopo da vigilância.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:23:23-03:00",
+      "tempo_inferencia_s": 30.28,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6018,
+      "tokens_saida": 388
+    }
+  },
+  {
+    "id_noticia": "63103c0cf67f1d756d06dd3962db8e1aae319a22",
+    "evento": "Aposentados de Delfim Moreira (MG) relatam cobranças indevidas de serviços não contratados em contas bancárias, comprometendo recebimento de benefícios",
+    "evidencias": [
+      "Aposentados de Delfim Moreira (MG) denunciam descontos indevidos e contratos de serviços que afirmam não ter contratado em contas bancárias",
+      "Muitos só perceberam o problema quando tentaram sacar a aposentadoria ou a pensão e descobriram que estavam com saldo devedor no cheque especial",
+      "Descontava plano de celular, nem celular eu tenho, [descontava] relógio, é bastante coisa que nem existe"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Delfim Moreira"
+    ],
+    "data_evento": "não informado",
+    "incertezas": [
+      "Número específico de clientes afetados não informado (apenas 86 em análise)",
+      "Causa das cobranças não informada",
+      "Quando começou o problema não informado"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento em que aposentados de Delfim Moreira (MG) relatam cobranças indevidas de serviços não contratados, comprometendo o recebimento de benefícios. Não há indicação de doença, produto contaminado ou evento natural. O evento é coletivo (mais de 100 clientes) e ocorre em Minas Gerais, mas não se enquadra nas categorias definidas (não é produto/serviço contaminado, não é doença, não é desastre ou desassistência).",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:23:53-03:00",
+      "tempo_inferencia_s": 29.11,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5524,
+      "tokens_saida": 418
+    }
+  },
+  {
+    "id_noticia": "11babc37642bfb6b855fab643a56dee8c62f4ae9",
+    "evento": "Chuva forte causou quedas de árvores, alagamentos, danos à rede elétrica e desbarrancamento de muros em cidades do Sul de Minas Gerais",
+    "evidencias": [
+      "A chuva que atingiu cidades do Sul de Minas na noite desta quarta-feira (9) provocou queda de árvores, alagamentos, danos à rede elétrica e o desbarrancamento de um muro",
+      "Em Poços de Caldas, pelo menos dez árvores caíram",
+      "De acordo com a DME Distribuição, até o início da noite, aproximadamente 708 unidades consumidoras estavam sem fornecimento de energia no Residencial Mantiqueira"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Poços de Caldas",
+      "Pouso Alegre",
+      "Itajubá",
+      "Machado",
+      "Andradas",
+      "São Tiago"
+    ],
+    "data_evento": "na noite desta quarta-feira (9)",
+    "incertezas": [
+      "Número de pessoas desalojadas não informado",
+      "Risco de desabamento não confirmado em alguns locais",
+      "Causa exata dos alagamentos não informada"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A chuva já causou dano físico em Minas Gerais: quedas de árvores, alagamentos, danos à rede elétrica e desbarrancamento de muros, com registros em múltiplas cidades do Sul de Minas. Não é uma previsão do tempo, mas um evento com estruturas atingidas e pessoas afetadas.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:24:22-03:00",
+      "tempo_inferencia_s": 33.6,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6426,
+      "tokens_saida": 421
+    }
+  },
+  {
+    "id_noticia": "24abf07a7eca138e9d8c9e3717f1ab0893743370",
+    "evento": "Homem oferece R$ 100 mil a policiais para evitar prisão durante operação contra tráfico de drogas em Jacutinga (MG)",
+    "evidencias": [
+      "Um homem foi preso em flagrante após oferecer R$ 100 mil a policiais militares para evitar a prisão durante uma operação contra o tráfico de drogas, nesta quarta-feira (9), em Jacutinga (MG)",
+      "Durante a operação, uma mulher e dois homens foram presos por suspeita de tráfico de drogas e associação para o tráfico",
+      "Ainda conforme a PM, um dos suspeitos ofereceu R$ 100 mil aos militares para não ser preso e acabou autuado em flagrante por corrupção ativa"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Jacutinga"
+    ],
+    "data_evento": "nesta quarta-feira (9)",
+    "incertezas": [
+      "Causa da corrupção não informada",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um caso de corrupção ativa envolvendo policiais e suspeitos de tráfico de drogas, mas não há relação com saúde ou risco coletivo. A notícia não menciona doenças, produtos contaminados ou eventos que afetem a saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:24:56-03:00",
+      "tempo_inferencia_s": 21.81,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4904,
+      "tokens_saida": 342
+    }
+  },
+  {
+    "id_noticia": "1241e833d14adb6b0dab2ba3cd8594e5dd9498aa",
+    "evento": "Prejuízo financeiro de mais de R$ 5,7 milhões causado por ataque cibernético ao IPREM de Machado",
+    "evidencias": [
+      "O prejuízo causado pelo ataque cibernético ao Instituto de Previdência dos Servidores Públicos do Município de Machado (IPREM) já ultrapassa R$ 5,7 milhões",
+      "Inicialmente, a estimativa era de R$ 4,7 milhões. No entanto, após uma análise mais detalhada das contas e dos documentos, foram identificadas novas movimentações financeiras não autorizadas",
+      "Segundo o advogado do IPREM, Diego Marini, as transações começaram no dia 9 de outubro e foram identificadas pela equipe no dia 16 do mesmo mês"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Machado"
+    ],
+    "data_evento": "no dia 9 de outubro",
+    "incertezas": [
+      "Causa do ataque não informada",
+      "Destino dos recursos não informado",
+      "Quem foi responsável pelo ataque não informado"
+    ],
+    "categorias": [],
+    "justificativa": "O ataque cibernético causou prejuízo financeiro em um instituto de previdência, mas não há relação com saúde, doenças ou eventos que afetem a população. O evento é específico de um instituto financeiro, não de saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:25:18-03:00",
+      "tempo_inferencia_s": 23.76,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5060,
+      "tokens_saida": 359
+    }
+  },
+  {
+    "id_noticia": "1d43bf0671715856c78203d0efb61a71ae39943b",
+    "evento": "Dois motociclistas morrem em acidentes de trânsito envolvendo caminhão e carro em cidades do Sul de Minas",
+    "evidencias": [
+      "Dois motociclistas morreram em acidentes de trânsito registrados nesta quarta-feira (9), em cidades do Sul de Minas",
+      "Em Alpinópolis, o acidente aconteceu na MGC-265, na altura do km 542",
+      "Geovane não resistiu aos ferimentos e morreu no local"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Alpinópolis",
+      "Passos"
+    ],
+    "data_evento": "nesta quarta-feira (9)",
+    "incertezas": [
+      "Causa exata do acidente não informada",
+      "Nenhum dos acidentes envolveu uma causa conhecida de risco para saúde coletiva"
+    ],
+    "categorias": [],
+    "justificativa": "Os acidentes envolveram mortes de motociclistas, mas são casos individuais de acidentes de trânsito sem relação com doenças ou riscos coletivos. A notícia não menciona risco para outras pessoas ou eventos que afetem a saúde coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:25:42-03:00",
+      "tempo_inferencia_s": 21.09,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5027,
+      "tokens_saida": 314
+    }
+  },
+  {
+    "id_noticia": "1869bf369ce6317d7a8ef0531b71e8f88ae77326",
+    "evento": null,
+    "evidencias": [
+      "O quadro 'Barato da Cozinha', da EPTV, afiliada da Rede Globo, segue mostrando opções gostosas e em conta para o Natal.",
+      "A receita desta quarta-feira (9), é um assado com farofa, prato clássico da ceia, mas o preparo usa copa lombo, uma carne mais barata, mas que é deliciosa.",
+      "Copa lombo assado com farofa crocante de bacon e frutas em calda é uma opção gostosa e barata para o Natal — Foto: Guto Moreira/EPTV"
+    ],
+    "doenca_agravo": [],
+    "localidade": [],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "É um texto explicativo sobre uma receita culinária para a ceia de Natal, sem relatar um evento concreto como surto, aumento de casos ou dano à saúde. Não há informações sobre doenças, produtos contaminados ou eventos que afetem a saúde coletiva.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:26:03-03:00",
+      "tempo_inferencia_s": 21.53,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5580,
+      "tokens_saida": 277
+    }
+  },
+  {
+    "id_noticia": "44f1d5c77b9ac85be65ad4cc87a405693d6c6358",
+    "evento": "Desabamento de muro durante forte chuva que atingiu casa em Ipuiúna, MG",
+    "evidencias": [
+      "Um morador de Ipuiúna (MG) teve parte da casa atingida pelo desabamento de um muro durante a forte chuva que atingiu a cidade na tarde de terça-feira (8)",
+      "O muro com grade pertence a uma empresa do setor de transportes e ficava em uma área onde são guardados veículos",
+      "Na manhã desta quarta-feira (9), José Luiz conseguiu avaliar melhor os estragos"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Ipuiúna"
+    ],
+    "data_evento": "na tarde de terça-feira (8)",
+    "incertezas": [
+      "Causa do desabamento não informada",
+      "Quantidade de pessoas afetadas não informada",
+      "Possível risco para outros imóveis não informado"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O desabamento de muro durante forte chuva causou dano a uma casa em Ipuiúna, MG, com estruturas atingidas e possíveis riscos para outros imóveis. É um evento natural com dano físico confirmado.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:26:24-03:00",
+      "tempo_inferencia_s": 22.23,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5262,
+      "tokens_saida": 318
+    }
+  },
+  {
+    "id_noticia": "7853f42f91a2f31d779f4c43fa7031609204bff7",
+    "evento": "Engavetamento entre quatro carretas na BR-381 (Rodovia Fernão Dias) em Extrema, MG, que deixou uma pessoa morta e outra ferida",
+    "evidencias": [
+      "Uma pessoa morreu e outra ficou ferida em um engavetamento entre quatro carretas na manhã desta quarta-feira (9) na BR-381, conhecida como Rodovia Fernão Dias, em Extrema (MG).",
+      "Segundo a concessionária Motiva Minas-SP, o Centro de Controle Operacional foi acionado às 7h11 para atender à ocorrência, na altura do km 947, no sentido São Paulo.",
+      "O acidente provocou a interdição total da pista. O trecho foi liberado às 12h16, mas chegou a registrar 20 km de congestionamento."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Extrema"
+    ],
+    "data_evento": "nesta quarta-feira (9)",
+    "incertezas": [
+      "Número de pessoas feridas não informado (apenas uma pessoa morta e outra ferida mencionada)",
+      "Causa do engavetamento não divulgada",
+      "Não há informações sobre as vítimas além do estado de saúde"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O engavetamento entre quatro carretas causou morte e ferimento, interdição da pista e congestionamento de 20 km em Extrema, MG. É um evento natural (acidente de trânsito) que causou dano à população com pessoas feridas e interdição de estrada.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:26:47-03:00",
+      "tempo_inferencia_s": 24.7,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4801,
+      "tokens_saida": 413
+    }
+  },
+  {
+    "id_noticia": "9f9739d84f0c59420f831273e84c63b5202789e7",
+    "evento": "Sul de Minas registra mais de 4 mil casos de escabiose (sarna humana) em 50 municípios",
+    "evidencias": [
+      "O Sul de Minas registra 4.242 casos de escabiose, doença popularmente conhecida como sarna humana, em 50 municípios em 2026, até esta quarta-feira (9)",
+      "Segundo o balanço, Passos(MG) lidera em número de registros, com 1.276 casos",
+      "Em Boa Esperança, onde 56 casos foram contabilizados, a prefeitura divulgou um comunicado com a recomendação de que pais e responsáveis antecipem as férias escolares das crianças matriculadas em creches e Centros Municipais de Educação Infantil (Cemeis)"
+    ],
+    "doenca_agravo": [
+      "escabiose",
+      "sarna humana"
+    ],
+    "localidade": [
+      "Sul de Minas"
+    ],
+    "data_evento": "até esta quarta-feira (9)",
+    "incertezas": [
+      "A SES-MG não conta com um balanço individual de casos de escabiose",
+      "A doença não está na lista das que devem ser informadas obrigatoriamente às autoridades de saúde",
+      "Número de casos por município não detalhado",
+      "Causa da doença não informada"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "O Sul de Minas registra um aumento significativo de casos de escabiose (sarna humana) em 50 municípios, com dados de levantamento exclusivo da EPTV. A doença é transmitida por contato direto e objetos contaminados, o que indica risco coletivo. A Secretaria de Estado de Saúde de Minas Gerais não informa casos individualmente, mas há registros de surtos em 70 municípios mineiros.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:27:11-03:00",
+      "tempo_inferencia_s": 30.9,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5321,
+      "tokens_saida": 470
+    }
+  },
+  {
+    "id_noticia": "917f50813d3a72f58ea4d2f283c8d535f66dbd74",
+    "evento": "Solicitação da SC Minas Transportes Ltda. ao Governo de Minas Gerais para suspensão temporária e encerramento de trechos de ônibus no Sul de Minas",
+    "evidencias": [
+      "A empresa SC Minas Transportes Ltda. solicitou ao Governo de Minas Gerais a suspensão temporária e a paralisação definitiva de várias linhas intermunicipais de ônibus no Sul de Minas",
+      "As alterações impactam 12 cidades da região",
+      "A SC Minas pediu o arquivamento de autorizações de transporte parcial (ATPs) referentes a três trechos atendidos pela linha 3131"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Sul de Minas"
+    ],
+    "data_evento": "5 de dezembro",
+    "incertezas": [
+      "Motivos dos pedidos não informados com detalhes",
+      "Confirmação de autorização pelo Estado não confirmada",
+      "Impacto para os passageiros não detalhado"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma solicitação da empresa SC Minas ao governo para alterações nas linhas de ônibus, mas não há evento concreto de saúde ou risco coletivo. As alterações são administrativas e não envolvem doenças, produtos contaminados ou dano à saúde da população.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:27:42-03:00",
+      "tempo_inferencia_s": 24.17,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5266,
+      "tokens_saida": 349
+    }
+  },
+  {
+    "id_noticia": "4d1bcb60bdfbf5ed59a3f132897911a4a7e49a11",
+    "evento": "Homem desaparece após caiaque virar em represa em Itumirim",
+    "evidencias": [
+      "Um homem de aproximadamente 44 anos está desaparecido desde a tarde de terça-feira (8), depois que o caiaque em que estava virou em uma represa nas proximidades da Gruta Santo Antônio, em Itumirim (MG)",
+      "A ocorrência foi registrada às 15h50. Segundo os bombeiros, a vítima usava colete salva-vidas, mas submergiu e não foi mais vista",
+      "Uma equipe da 2ª Companhia de Bombeiros de Lavras foi enviada ao local com equipamentos específicos para buscas aquáticas e mergulho"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Itumirim"
+    ],
+    "data_evento": "desde a tarde de terça-feira (8)",
+    "incertezas": [
+      "Causa do acidente não informada",
+      "Não se sabe se há risco para outras pessoas",
+      "As circunstâncias em que o caiaque virou ainda não foram esclarecidas"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um desaparecimento de uma pessoa em Itumirim, MG, mas não há relação com saúde pública ou doenças. É um evento de segurança pessoal, não coletivo, e não envolve risco para a saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:28:06-03:00",
+      "tempo_inferencia_s": 22.65,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4911,
+      "tokens_saida": 360
+    }
+  },
+  {
+    "id_noticia": "2527d1fcb279e1003352ceeda24f6c8323bfd3ca",
+    "evento": "Suspensão dos atendimentos pelo SUS na Santa Casa de Jacutinga devido a impasse financeiro com médicos",
+    "evidencias": [
+      "A suspensão dos atendimentos pelo Sistema Único de Saúde (SUS) na Santa Casa de Jacutinga (MG) tem prejudicado pacientes que dependem dos serviços de saúde no município",
+      "A paralisação dos partos agendados e das cirurgias eletivas começou após um impasse entre a prefeitura e o corpo clínico da unidade",
+      "O prefeito, a decisão de suspender os serviços tem caráter financeiro. De acordo com ele, o município é responsável pelo pagamento dos salários dos médicos, e a média mensal é de 25 partos e oito cirurgias eletivas, com custo de R$ 450 mil"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Jacutinga"
+    ],
+    "data_evento": "em novembro",
+    "incertezas": [
+      "Data exata da suspensão não informada",
+      "Causa exata do impasse não informada",
+      "Quando os médicos receberão o salário atrasado",
+      "Se há risco para outras pessoas além das gestantes"
+    ],
+    "categorias": [
+      "desassistencia"
+    ],
+    "justificativa": "Há uma suspensão dos atendimentos pelo SUS em uma unidade de saúde pública em Jacutinga, com impacto na população que depende do serviço, indicando falha no sistema de saúde local.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:28:29-03:00",
+      "tempo_inferencia_s": 28.9,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5837,
+      "tokens_saida": 377
+    }
+  },
+  {
+    "id_noticia": "7a4cfb264e3d3f434bf684c2f79c3a58cf9bcedc",
+    "evento": "Atleta de Poços de Caldas (MG) apresenta sintomas de leptospirose após participar de corrida de obstáculos na lama em Atibaia (SP)",
+    "evidencias": [
+      "O que era para ser uma competição divertida, que desafiava o condicionamento físico, se transformou um grave problema de saúde para o supervisor de loja Joziel Cassimiro da Silva, de 39 anos.",
+      "Morador de Poços de Caldas (MG), ele esteve na Brutus Race, uma corrida de obstáculos em meio à lama, e ficou doente, com suspeita de leptospirose.",
+      "A prova foi realizada em 8 de novembro, em Atibaia (SP). Dias depois, dezenas de participantes foram notificados com suspeita de leptospirose."
+    ],
+    "doenca_agravo": [
+      "leptospirose"
+    ],
+    "localidade": [
+      "Poços de Caldas",
+      "Atibaia"
+    ],
+    "data_evento": "8 de novembro",
+    "incertezas": [
+      "Localização exata do evento não informada (Atibaia é em SP, não em MG)",
+      "Causa da leptospirose não confirmada (suspeita de contato com lama)",
+      "Diagnóstico ainda em investigação (não confirmado até janeiro)",
+      "Não há relação comprovada entre a corrida e os casos (organização diz que é a primeira vez com relatos)"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "O atleta de Poços de Caldas (MG) apresentou sintomas de leptospirose após participar de corrida em Atibaia (SP), com suspeita de contato com lama. Embora a doença não tenha sido confirmada até janeiro, a suspeita de leptospirose em um evento em que houve contato com lama já é relevante para vigilância, já que é uma doença transmissível com risco coletivo.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:28:58-03:00",
+      "tempo_inferencia_s": 40.46,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6932,
+      "tokens_saida": 483
+    }
+  },
+  {
+    "id_noticia": "98dcc6e1cb4370a7fc51fde116d61c413b41e84a",
+    "evento": "Mulher baleada pelo ex-marido em Campos Gerais (MG) com filho atingido e suspeito tentando suicídio",
+    "evidencias": [
+      "A mulher de 53 anos baleada pelo ex-marido, de 59, durante uma tentativa de feminicídio na zona rural de Campos Gerais (MG), tinha uma medida protetiva contra ele e era acompanhada por uma equipe da Polícia Militar",
+      "O filho dela, de 31 anos, também foi atingido ao tentar protegê-la",
+      "Após os disparos, o homem tentou tirar a própria vida"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Campos Gerais"
+    ],
+    "data_evento": "na tarde de segunda-feira (7)",
+    "incertezas": [
+      "Causa da morte não informada: os três continuam internados",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um ato de violência com feridos, mas violência e crimes estão fora do escopo da vigilância em saúde pública conforme os princípios estabelecidos.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:29:38-03:00",
+      "tempo_inferencia_s": 21.3,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5345,
+      "tokens_saida": 294
+    }
+  },
+  {
+    "id_noticia": "eb5a01d8a27eabbd315f85c4e3d81cedfceb79f1",
+    "evento": "Chuva forte causou alagamentos, queda de árvores e desabamentos em Ipuiúna, MG",
+    "evidencias": [
+      "Uma forte chuva atingiu Ipuiúna (MG) na tarde desta terça-feira (8) e voltou a provocar estragos e transtornos no município.",
+      "O temporal causou alagamentos, queda de árvores e desabamentos.",
+      "três árvores caíram em diferentes pontos da cidade: na BR-459, na Rodovia JK de Oliveira e na Rua Uriel Rezende Alvim."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Ipuiúna"
+    ],
+    "data_evento": "na tarde desta terça-feira (8)",
+    "incertezas": [
+      "Número de famílias afetadas não informado",
+      "Quantidade de danos materiais não informado"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A chuva já causou dano físico em Ipuiúna, MG: alagamentos, queda de árvores e desabamentos de estruturas, com equipes da Defesa Civil e Prefeitura mobilizadas. É um evento com dano concreto, não uma previsão do tempo.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:30:00-03:00",
+      "tempo_inferencia_s": 20.55,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4964,
+      "tokens_saida": 318
+    }
+  },
+  {
+    "id_noticia": "9e931022e28b9d30c55cb6c2ac5199316972c3bb",
+    "evento": "Cheia do Rio Sapucaí em Paraguaçu (MG) que preocupa moradores e pode comprometer acesso a comunidades rurais",
+    "evidencias": [
+      "A cheia do Rio Sapucaí mantém moradores de Paraguaçu (MG) em alerta",
+      "No bairro Ilha das Garças, na zona rural, o volume de água está elevado e preocupa quem vive próximo ao rio",
+      "O trecho foi acompanhado pela equipe da EPTV, afiliada à TV Globo, nesta terça-feira (8)"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Paraguaçu"
+    ],
+    "data_evento": "nesta terça-feira (8)",
+    "incertezas": [
+      "Nível exato da água não informado",
+      "Quantidade de moradores afetados não informada",
+      "Possível dano à estrada não confirmado",
+      "Risco de invasão de casas não confirmado"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A cheia do Rio Sapucaí já causou dano em Minas Gerais: água elevada em bairro rural, risco de comprometimento de estrada que liga comunidades e orientações do Corpo de Bombeiros para evacuação. É um evento natural com impacto na população.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:30:20-03:00",
+      "tempo_inferencia_s": 22.65,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5266,
+      "tokens_saida": 333
+    }
+  },
+  {
+    "id_noticia": "e95210ab28ee245cd4b55f84d47cb0a02b478079",
+    "evento": "Poços de Caldas e Varginha recebem certificação por eliminar transmissão vertical do HIV e hepatite B",
+    "evidencias": [
+      "Poços de Caldas e Varginha estão entre os municípios mineiros reconhecidos pelo Ministério da Saúde pelos avanços no controle da transmissão vertical do HIV e da hepatite B",
+      "Poços de Caldas foi certificada pela eliminação da transmissão vertical do HIV e recebeu o selo ouro para hepatite B. Já Varginha recebeu a certificação pela eliminação da transmissão vertical do HIV e o selo prata para hepatite B",
+      "Ela também destacou que o município está há quase 30 anos sem registrar casos de transmissão vertical do HIV"
+    ],
+    "doenca_agravo": [
+      "HIV",
+      "hepatite B"
+    ],
+    "localidade": [
+      "Poços de Caldas",
+      "Varginha"
+    ],
+    "data_evento": "na última sexta-feira (4)",
+    "incertezas": [
+      "Data de início da eliminação não informada",
+      "Causa da eliminação não informada"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "Poços de Caldas e Varginha receberam certificação pelo Ministério da Saúde por eliminar a transmissão vertical do HIV e hepatite B, o que indica avanço no controle de doenças transmissíveis. A eliminação de transmissão vertical é um indicador epidemiológico relevante.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:30:43-03:00",
+      "tempo_inferencia_s": 23.99,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5183,
+      "tokens_saida": 356
+    }
+  },
+  {
+    "id_noticia": "a168c06794735b927b775f7c14bf75266669ad53",
+    "evento": "Horários especiais de funcionamento do comércio nas cidades do Sul de Minas durante o mês de dezembro",
+    "evidencias": [
+      "O comércio nas cidades do Sul de Minas terá horários especiais de funcionamento durante o mês de dezembro, com programação diferenciada para o período de Natal",
+      "Os horários e dias mudam conforme a cidade",
+      "9, 10 e 11 de dezembro: das 9h às 21h"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Sul de Minas"
+    ],
+    "data_evento": "dezembro",
+    "incertezas": [
+      "Cidades específicas do Sul de Minas não informadas",
+      "Horários variam conforme cidade e não há detalhamento de quais cidades"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve horários especiais de funcionamento do comércio em cidades do Sul de Minas durante o mês de dezembro, mas não há evento de saúde, doença ou dano à população. É uma informação de comércio e horários, fora do escopo de vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:31:07-03:00",
+      "tempo_inferencia_s": 20.1,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5271,
+      "tokens_saida": 291
+    }
+  },
+  {
+    "id_noticia": "d32098c79705ff4e8d296fcf1e88d97947dad77d",
+    "evento": "Condenação da empresa Davis Coffee por uso indevido de selo de qualidade da Abic, com pagamento de indenizações e contribuição associativa",
+    "evidencias": [
+      "O Tribunal de Justiça de Minas Gerais (TJMG) manteve sentença da Comarca de Lambari, no Sul do estado, condenando a empresa Davis Coffee Atacadista de Café por uso indevido de selo de pureza e qualidade da Associação Brasileira da Indústria de Café (Abic)",
+      "Com a condenação, a empresa terá que pagar R$ 10 mil em danos morais e R$ 2.425 em danos materiais à associação, além do pagamento de parcelas mensais de R$ 485 a título de contribuição associativa até que seja comprovada judicialmente a retirada do selo dos seus produtos",
+      "Na ação, a Abic alegou que a Davis Coffee utilizou o selo sem autorização ou vínculo associativo com a entidade para distribuir a marca \"Café Atibaiense\""
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Lambari"
+    ],
+    "data_evento": "não informado",
+    "incertezas": [
+      "Data da condenação não informada",
+      "Não se sabe se há risco para outros consumidores",
+      "Causa da violação não detalhada"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve uma condenação judicial por uso indevido de selo de qualidade, mas não envolve doenças, produtos contaminados ou eventos que possam afetar a saúde coletiva. É uma questão de direitos de marca e propriedade industrial, fora do escopo de vigilância epidemiológica.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:31:27-03:00",
+      "tempo_inferencia_s": 30.0,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5531,
+      "tokens_saida": 432
+    }
+  },
+  {
+    "id_noticia": "8b9e2639cb18a3e478250f29f6a75dfdadc9071f",
+    "evento": "Mãe e filho baleados durante tentativa de feminicídio em Campos Gerais, MG",
+    "evidencias": [
+      "Uma mãe de 53 anos e o filho dela, de 31, foram baleados durante uma tentativa de feminicídio na tarde desta segunda-feira (7), na Comunidade Capoeirinha, zona rural de Campos Gerais (MG)",
+      "O homem escondeu o carro em um cafezal e foi a pé até a casa da ex-esposa",
+      "O filho passou por cirurgia"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Campos Gerais"
+    ],
+    "data_evento": "nesta segunda-feira (7)",
+    "incertezas": [
+      "Causa da morte não informada",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um caso de violência doméstica que resultou em ferimentos graves. Como a notícia não menciona risco coletivo (como doença transmissível ou produto contaminado) e o foco é violência, que está fora do escopo da vigilância em saúde pública, a notícia é não relevante.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:31:57-03:00",
+      "tempo_inferencia_s": 20.59,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5099,
+      "tokens_saida": 296
+    }
+  },
+  {
+    "id_noticia": "715223b05297ac092961206baa102ab263a5392c",
+    "evento": "Morte de dois pessoas (fazendeiro e funcionário) em Campestre, MG, com suspeita de homicídio",
+    "evidencias": [
+      "O velório municipal de Campestre (MG) ficou lotado nesta segunda-feira (7) durante a despedida do produtor rural Evaldo José de Oliveira, de 56 anos, e do funcionário dele, Gustavo Augusto da Silva, de 27",
+      "Os dois foram mortos com ferimentos no rosto e na cabeça, que, segundo a Polícia Militar, teriam sido provocados por um objeto cortante",
+      "O caseiro José Augusto Rocha da Silva, de 23 anos, foi preso suspeito de cometer o duplo homicídio"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Campestre"
+    ],
+    "data_evento": "nesta segunda-feira (7)",
+    "incertezas": [
+      "Causa exata do crime não confirmada (aguarda investigação)",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia relata mortes de dois indivíduos com suspeita de homicídio, mas não há indicação de doença, produto contaminado ou evento que afete a saúde coletiva. O foco é crime, que está fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:32:18-03:00",
+      "tempo_inferencia_s": 24.61,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5485,
+      "tokens_saida": 343
+    }
+  },
+  {
+    "id_noticia": "7b0a2f84f721af43aee1ae341281cbc4336d871d",
+    "evento": "Homem baleado ao deixar filhas em escola morre em Pouso Alegre, MG",
+    "evidencias": [
+      "Um homem de 34 anos morreu após ser baleado na cabeça e no braço na tarde desta segunda-feira (7), no bairro Nossa Senhora Guadalupe, em Pouso Alegre (MG)",
+      "O crime aconteceu por volta das 13h, em frente a uma escola municipal, no momento em que a vítima deixava as filhas no local",
+      "Silas Gonçalves tinha 34 anos — Foto: Redes sociais"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Pouso Alegre"
+    ],
+    "data_evento": "nesta segunda-feira (7)",
+    "incertezas": [
+      "Suspeito ainda não localizado",
+      "Causa do crime não informada",
+      "Não há informações sobre risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um homicídio com morte de uma pessoa, mas violência e crimes estão fora do escopo da vigilância em saúde pública conforme os princípios estabelecidos.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:32:42-03:00",
+      "tempo_inferencia_s": 19.27,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4950,
+      "tokens_saida": 294
+    }
+  },
+  {
+    "id_noticia": "2f8973a60eacbba72bf6033cb7c3973c2f2be7c7",
+    "evento": "Homem identificado como pessoa em situação de rua que chutou e quebrou imagem de Jesus em loja religiosa em Lavras (MG)",
+    "evidencias": [
+      "A Polícia Civil investiga o caso de um homem que foi flagrado por câmeras de segurança chutando e quebrando uma imagem de Jesus em uma loja de artigos religiosos em Lavras (MG)",
+      "O caso aconteceu no dia 16 de novembro, segundo uma funcionária do estabelecimento",
+      "A Polícia Civil informou ainda que, até o momento, não foram identificados indícios de que a ação tenha sido motivada por intolerância religiosa"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Lavras"
+    ],
+    "data_evento": "16 de novembro",
+    "incertezas": [
+      "Motivo da ação não identificado (não há indícios de intolerância religiosa, mas pode haver outros motivos)",
+      "Nome do suspeito não divulgado",
+      "Não há informações sobre possíveis consequências para a comunidade ou risco coletivo"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um ato de violência física contra um objeto religioso, mas não envolve doença, produto contaminado, falha de serviço ou dano coletivo que afete a saúde pública. A Polícia Civil investiga como crime de dano, mas não há indicação de risco para a saúde coletiva ou evento que gere preocupação em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:33:01-03:00",
+      "tempo_inferencia_s": 22.3,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4820,
+      "tokens_saida": 370
+    }
+  },
+  {
+    "id_noticia": "6340e52add57c0a93e70e17026d41f124622c0be",
+    "evento": "Manifestação de dezenas de instituições assistenciais para cobrar regularização de repasses financeiros atrasados da Prefeitura de Poços de Caldas",
+    "evidencias": [
+      "Dezenas de profissionais de instituições assistenciais fizeram uma manifestação nesta segunda-feira (7), em Poços de Caldas (MG), para cobrar a regularização dos repasses financeiros da Prefeitura às entidades que mantêm convênios com o município",
+      "Os representantes afirmam que os pagamentos estão atrasados há dois meses e meio e que os problemas têm ocorrido de forma recorrente há cerca de um ano",
+      "Cinquenta e oito instituições possuem convênios com a Prefeitura de Poços de Caldas. As entidades atendem públicos diversos, como pessoas com deficiência, crianças, adolescentes, famílias, mulheres, idosos e pessoas em situação de rua"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Poços de Caldas"
+    ],
+    "data_evento": "nesta segunda-feira (7)",
+    "incertezas": [
+      "Número específico de instituições afetadas não informado",
+      "Impacto exato nos serviços de saúde, educação e esporte não detalhado",
+      "Data de quando os repasses serão regularizados não informada"
+    ],
+    "categorias": [
+      "desassistencia"
+    ],
+    "justificativa": "Há uma falha na regularidade dos repasses financeiros da Prefeitura de Poços de Caldas, o que está afetando o funcionamento de instituições assistenciais, com funcionários sem salário e fornecedores sem pagamento. Isso representa uma interrupção no serviço essencial para a população.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:33:24-03:00",
+      "tempo_inferencia_s": 28.28,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5458,
+      "tokens_saida": 416
+    }
+  },
+  {
+    "id_noticia": "7f7b99b6e435b97527606a5e55a007848002ff2c",
+    "evento": "Interdição da Ponte Torta entre Carmo do Rio Claro e Ilicínea causando fila de 5 horas na balsa para travessia do Rio Sapucaí",
+    "evidencias": [
+      "A interdição da Ponte Torta para obras de recuperação na BR-265 tem gerado lentidão na travessia do Rio Sapucaí, entre os municípios de Carmo do Rio Claro e Ilicínea, que atualmente está sendo feita por balsa. O tempo de espera chegou a cinco horas no último fim de semana.",
+      "A balsa que está fazendo a travessia do Rio Sapucaí atendia anteriormente os moradores do distrito de Itaci e do bairro rural de Itapiché, que ficaram sem o meio de transporte que utilizavam.",
+      "O tempo de espera chegou a cinco horas no último fim de semana."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Carmo do Rio Claro",
+      "Ilicínea"
+    ],
+    "data_evento": "no último fim de semana",
+    "incertezas": [
+      "Quem é responsável pela balsa: Prefeitura de Carmo do Rio Claro ou DNIT?",
+      "A balsa não opera sob condições climáticas desfavoráveis: chalana não faz a travessia",
+      "Não há informação sobre o número de pessoas afetadas ou impacto específico na saúde"
+    ],
+    "categorias": [
+      "desassistencia"
+    ],
+    "justificativa": "A interdição da ponte causou lentidão na travessia do Rio Sapucaí, com fila de 5 horas na balsa, o que representa uma falha no serviço de transporte que afeta a população rural de Carmo do Rio Claro e Ilicínea. Não há risco direto à saúde humana, mas há impacto na mobilidade, que é relevante para a vigilância de serviços essenciais.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:33:52-03:00",
+      "tempo_inferencia_s": 29.45,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5073,
+      "tokens_saida": 463
+    }
+  },
+  {
+    "id_noticia": "550bff544a17e0ed946ed6020e501fafee11be5b",
+    "evento": "Policial militar de 27 anos agredido por cinco criminosos e teve arma roubada em Munhoz (MG)",
+    "evidencias": [
+      "Um policial militar de 27 anos, que estava de folga, foi agredido por cinco criminosos e teve a arma de fogo roubada na madrugada de domingo (6), em Munhoz (MG)",
+      "Equipes do 59º Batalhão da Polícia Militar, com apoio do Tático Móvel do 20º Batalhão, fizeram buscas para identificar e localizar os suspeitos",
+      "Durante a operação, os cinco criminosos foram encontrados e presos. A arma de fogo também foi recuperada. Ainda conforme a PM, o policial passa bem"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Munhoz"
+    ],
+    "data_evento": "na madrugada de domingo (6)",
+    "incertezas": [
+      "Causa do ataque não informada",
+      "Motivação do crime em investigação"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um ataque a um policial militar, mas não há relação com saúde pública ou risco coletivo. A notícia não menciona doenças, produtos contaminados ou eventos que afetem a saúde da população. Violência e crimes estão fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:34:22-03:00",
+      "tempo_inferencia_s": 22.41,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4909,
+      "tokens_saida": 351
+    }
+  },
+  {
+    "id_noticia": "dd5f50b24f69507d575cb9abe1c4bb5fda9cc9e6",
+    "evento": "Acidentes na Rodovia Fernão Dias (BR-381) em Cambuí (MG) resultando em morte de um adolescente e cinco feridos",
+    "evidencias": [
+      "Em dois acidentes no mesmo trecho da Rodovia Fernão Dias (BR-381), em Cambuí (MG), uma pessoa morreu e cinco ficaram feridas, no domingo (6).",
+      "No km 900, um carro e uma caminhonete bateram de frente, na pista norte, sentido a Belo Horizonte, por volta das 19h30, matando um adolescente e deixando três pessoas feridas.",
+      "Luan Fabrício Costa Fernandes, de 13 anos, morreu no local."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cambuí"
+    ],
+    "data_evento": "no domingo (6)",
+    "incertezas": [
+      "Causa do acidente não informada",
+      "Se houve uso de cinto de segurança não confirmado"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um acidente de trânsito com morte e feridos, mas violência e crimes estão fora do escopo da vigilância em saúde pública. A notícia não menciona risco para saúde coletiva ou eventos de saúde.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:34:44-03:00",
+      "tempo_inferencia_s": 22.18,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5120,
+      "tokens_saida": 322
+    }
+  },
+  {
+    "id_noticia": "d1955cb632718639c89bda7446caf15ee3651828",
+    "evento": "Morte de dois homens em fazenda rural de Campestre, com suspeita de homicídio por discussão sobre medicação no gado",
+    "evidencias": [
+      "O dono de uma fazenda de criação de gado, de 56 anos, e um funcionário dele, de 27, foram encontrados mortos na noite de domingo (6), na zona rural de Campestre (MG)",
+      "Um trabalhador da propriedade, de 23 anos, foi preso em flagrante pela Polícia Militar como principal suspeito e levado para o Presídio de Alfenas (MG)",
+      "A suspeita inicial é de que o proprietário e o trabalhador tenham discutido por causa de uma medicação aplicada no gado sem o consentimento do dono da fazenda"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Campestre"
+    ],
+    "data_evento": "na noite de domingo (6)",
+    "incertezas": [
+      "Causa exata da morte não confirmada: fraturas e ferimentos possivelmente causados por arma branca",
+      "Não se sabe se há risco para outras pessoas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um homicídio com morte de dois homens em Campestre, MG, mas violência e crimes estão fora do escopo da vigilância pública conforme os princípios estabelecidos.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:35:06-03:00",
+      "tempo_inferencia_s": 23.91,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5311,
+      "tokens_saida": 352
+    }
+  },
+  {
+    "id_noticia": "ddac6db0fbc89fc7690a6b16d9ac14cd91cfce9b",
+    "evento": "Prejuízo financeiro de pelo menos 100 cafeicultores em Andradas (MG) e cidades do leste paulista devido ao não pagamento pela exportadora Red Agro",
+    "evidencias": [
+      "O prejuízo de pelo menos 100 cafeicultores de Andradas (MG) e de cidades do leste paulista que denunciaram o não pagamento pela venda de café a uma exportadora chega a R$ 1,5 milhão",
+      "O caso é investigado pela Polícia Civil. Ao todo, 12 boletins de ocorrência já foram registrados desde o dia 17 de novembro",
+      "A Empresa de Assistência Técnica e Extensão Rural (Emater) explica que muitos cafeicultores contam com o dinheiro da comercialização para quitar os custos da produção e investir na safra seguinte"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Andradas",
+      "MG"
+    ],
+    "data_evento": "desde o dia 17 de novembro",
+    "incertezas": [
+      "Causa do não pagamento não informada",
+      "Não há informação sobre se houve descumprimento contratual ou crime",
+      "Não se sabe se a empresa está em falência ou apenas renegociando as dívidas"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento financeiro com prejuízo de cafeicultores em Minas Gerais, mas não envolve doenças, produtos contaminados, eventos naturais ou falhas de serviços de saúde. O foco é um conflito comercial, não um evento de saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:35:30-03:00",
+      "tempo_inferencia_s": 28.76,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5674,
+      "tokens_saida": 402
+    }
+  },
+  {
+    "id_noticia": "297c356bd60f7d1562701620d23b364e403f6751",
+    "evento": null,
+    "evidencias": [
+      "Emelca Teles, de 23 anos, estudante de Engenharia Física da Universidade Federal de Lavras (UFLA), no Sul de Minas, ficou entre os 100 destaques nacionais do Prêmio Na Prática: Protagonismo Universitário 2026",
+      "Ela chegou à etapa de painéis regionais entre cerca de 9 mil inscritos de todo o Brasil e foi uma das oito representantes da região Sudeste na fase",
+      "Nesta edição, cerca de 2,1 mil candidatos concluíram as inscrições. Aproximadamente 500 avançaram para entrevistas individuais e testes de raciocínio lógico. Na etapa seguinte, 40 estudantes foram selecionados para os painéis regionais, com oito representantes de cada região do país"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Sul de Minas"
+    ],
+    "data_evento": null,
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia relata um evento de reconhecimento acadêmico de uma estudante, mas não descreve um evento com impacto coletivo na saúde ou serviços públicos. É uma história pessoal sem risco para outras pessoas, conforme definido como não relevante.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:35:59-03:00",
+      "tempo_inferencia_s": 29.81,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 6532,
+      "tokens_saida": 341
+    }
+  },
+  {
+    "id_noticia": "fcb4f1f5e7dddbe0589224edf68acd17ca481db1",
+    "evento": "Homem morre após cair de picape na MG-347 em São José do Alegre",
+    "evidencias": [
+      "Um homem de 47 anos morreu, na tarde de sábado (5), após uma picape bater de frente com um carro na MG-347, em São José do Alegre (MG)",
+      "Segundo informações da Polícia Militar Rodoviária (PMRv), ele estaria em cima da caçamba da picape e caiu na pista com o impacto",
+      "A vítima foi lançada ao chão e morreu no local"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "São José do Alegre"
+    ],
+    "data_evento": "na tarde de sábado (5)",
+    "incertezas": [
+      "Identidade do homem não informada",
+      "Causa exata do óbito não confirmada (ferimentos graves na cabeça)",
+      "Motorista da picape fugiu do local"
+    ],
+    "categorias": [],
+    "justificativa": "O evento é um acidente de trânsito que resultou em morte de uma pessoa, mas não há indicação de doença ou agravo específico, risco coletivo ou dano à saúde pública. A morte ocorreu em São José do Alegre, MG, dentro do escopo de Minas Gerais, mas o evento não se enquadra nas categorias de vigilância epidemiológica ou serviços de saúde, pois não envolve doenças ou produtos contaminados.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:36:29-03:00",
+      "tempo_inferencia_s": 22.71,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4834,
+      "tokens_saida": 364
+    }
+  },
+  {
+    "id_noticia": "59ea6a74dbc8994123130f425fe57ce99317b3f3",
+    "evento": "Condenação de duas mulheres por injúria racial e racismo em Poços de Caldas e Poço Fundo, no Sul de Minas Gerais",
+    "evidencias": [
+      "Duas mulheres foram condenadas pela Justiça por injúria racial e racismo no Sul de Minas",
+      "Em Poços de Caldas, uma mulher foi condenada por injúria racial contra uma professora",
+      "Em Poço Fundo, outra mulher foi condenada por injúria racial contra um homem e racismo qualificado"
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Poços de Caldas",
+      "Poço Fundo"
+    ],
+    "data_evento": "em fevereiro de 2024",
+    "incertezas": [
+      "Causa da injúria racial não detalhada",
+      "Não há informação sobre risco coletivo para saúde"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve condenações por injúria racial e racismo em dois municípios do Sul de Minas Gerais, mas não há relação com eventos de saúde coletiva ou risco para a população. É um caso de violência racial, que está fora do escopo da vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:36:51-03:00",
+      "tempo_inferencia_s": 22.17,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5441,
+      "tokens_saida": 302
+    }
+  },
+  {
+    "id_noticia": "b3f1f2b20d1b993032d74a7d2d282cfd56e4d905",
+    "evento": null,
+    "evidencias": [
+      "Um jogo de Campo Belo (MG) acertou cinco das seis dezenas sorteadas no concurso 3.095 da Mega-Sena, realizado neste domingo (6), e passou perto de ganhar R$ 128 milhões.",
+      "Pela quina, o apostador irá receber R$ 38.499,07.",
+      "De acordo com a Caixa Econômica Federal, a aposta foi feita na Lotérica Monte Castelo."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Campo Belo"
+    ],
+    "data_evento": "neste domingo (6)",
+    "incertezas": [],
+    "categorias": [],
+    "justificativa": "A notícia descreve um evento de apostas na Mega-Sena, mas não há relação com saúde, doenças ou eventos de risco coletivo. É um evento de jogo, que não é relevante para vigilância em saúde pública.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:37:14-03:00",
+      "tempo_inferencia_s": 17.62,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5137,
+      "tokens_saida": 246
+    }
+  },
+  {
+    "id_noticia": "04d72cd64282206e264e33d778f08401913ec84b",
+    "evento": "Concessão de exploração comercial das águas minerais de Caxambu e Cambuquira por 30 anos",
+    "evidencias": [
+      "A Companhia de Desenvolvimento de Minas Gerais (Codemge) publicou, no último sábado (28), o edital de licitação para contratar uma empresa responsável pela exploração comercial das águas minerais de Caxambu e Cambuquira, no Sul de Minas, pelos próximos 30 anos.",
+      "O documento também prevê o uso gratuito dos imóveis, equipamentos e instalações das fábricas de engarrafamento, além da licença para utilizar as marcas Caxambu e Cambuquira.",
+      "A licitação permite a participação de empresas brasileiras e estrangeiras, individualmente ou em consórcio."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Caxambu",
+      "Cambuquira"
+    ],
+    "data_evento": "no último sábado (28)",
+    "incertezas": [
+      "Data da abertura dos documentos não informada",
+      "Data para apresentação dos preços e lances não informada",
+      "Empresa contratada não informada",
+      "Possível irregularidade no processo licitatório",
+      "Concessão já em andamento há mais de uma década"
+    ],
+    "categorias": [],
+    "justificativa": "A notícia descreve um edital de licitação para concessão de exploração de águas minerais, mas não relata um evento concreto de saúde ou risco coletivo. É um processo administrativo sem impacto imediato na saúde pública ou em eventos que possam afetar a população. A concessionária não é informada e não há indicação de dano à saúde ou risco coletivo.",
+    "classificacao": "nao_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v3_exemplos",
+      "data_hora": "2026-12-15T00:37:31-03:00",
+      "tempo_inferencia_s": 31.85,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 5658,
+      "tokens_saida": 440
+    }
+  }
+]
