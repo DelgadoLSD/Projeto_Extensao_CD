@@ -30,6 +30,8 @@ MAPA_METADADOS = {
     "modelo": "metadados.modelo",
     "versao_prompt": "metadados.versao_prompt",
     "tempo_inferencia_s": "metadados.tempo_inferencia_s",
+    "data_hora": "metadados.data_hora",
+    "erro_formato": "metadados.erro_formato",
     "erro_execucao": "metadados.erro_execucao",
 }
 

@@ -361,7 +361,14 @@ async function telaAnalisar() {
 async function telaAvaliacao() {
   const base = await carregarRodadas();
   if (base.vazio) return base.vazio;
-  const a = await pedir("avaliacao", { rodada: base.atual.id });
+  let a;
+  try {
+    a = await pedir("avaliacao", { rodada: base.atual.id });
+  } catch (e) {
+    // Sem isto, a tela de erro some com o seletor e não dá para trocar de rodada.
+    console.error(e);
+    return [barraDaRodada(base), cabeca("Não dá para avaliar esta rodada", e.message)];
+  }
   const cl = a.classificacao;
   const partes = [barraDaRodada(base)];
 

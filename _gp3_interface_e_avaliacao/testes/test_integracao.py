@@ -114,6 +114,13 @@ class TestGrupo2(unittest.TestCase):
         self.assertIsNone(a.classificacao)
         self.assertTrue(a.problemas)
 
+    def test_le_data_hora_e_erro_formato(self):
+        a = grupo2.converter({"id_noticia": "n", "metadados": {
+            "data_hora": "2026-12-10T14:00:00-03:00", "erro_formato": True}})
+        self.assertEqual(a.data_hora, "2026-12-10T14:00:00-03:00")
+        self.assertIs(a.erro_formato, True)
+        self.assertIsNone(grupo2.converter({"id_noticia": "n"}).erro_formato)
+
     def test_erro_de_execucao_vira_analise_sem_classe(self):
         a = grupo2.converter({"id_noticia": "n", "metadados": {"erro_execucao": "caiu"}})
         self.assertIsNone(a.classificacao)
