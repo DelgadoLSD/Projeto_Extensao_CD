@@ -1,0 +1,1545 @@
+[
+  {
+    "id_noticia": "D001",
+    "evento": "Diagnóstico de dois casos de sarampo em Primavera do Leste, MT, após viagem à Bolívia",
+    "evidencias": [
+      "Duas pessoas foram diagnosticadas com sarampo em Primavera do Leste, a 239 km de Cuiabá, nessa terça-feira (23), segundo a Secretaria Estadual de Saúde (SES).",
+      "Mato Grosso não registrava casos da doença há cinco anos, sendo o último registro em 2020, em Lucas do Rio Verde, no norte do estado.",
+      "Segundo a secretaria, os infectados não tinham registros de vacina e tinham feito uma viagem recente à Bolívia, onde tiveram contato com pessoas que estavam com sarampo."
+    ],
+    "doenca_agravo": [
+      "sarampo"
+    ],
+    "localidade": [
+      "Primavera do Leste"
+    ],
+    "data_evento": "2025-09-23",
+    "incertezas": [
+      "A quantidade de doses recomendada varia de acordo com essas idades: de 1 ano a 29 anos: duas doses; de 30 a 59 anos: uma dose; já pessoas com mais de 60 anos não podem receber novas doses da vacina."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve casos de sarampo em Mato Grosso após viagem à Bolívia, com informações epidemiológicas relevantes para vigilância em saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:20:28-03:00",
+      "tempo_inferencia_s": 24.07,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1075,
+      "tokens_saida": 388
+    }
+  },
+  {
+    "id_noticia": "D002",
+    "evento": "Construção de diques para manter o nível do Lago de Furnas acima da cota mínima",
+    "evidencias": [
+      "O Lago de Furnas está um metro abaixo da cota mínima, que é de 762 metros.",
+      "Em Campo do Meio (MG), a expectativa é que as obras comecem no início de 2026.",
+      "A partir da assinatura, a Eletrobras terá 30 dias para selecionar as empresas prestadoras de serviço e mais 90 dias para dar início às obras."
+    ],
+    "doenca_agravo": [
+      "dengue",
+      "zika",
+      "chikungunya"
+    ],
+    "localidade": [
+      "Campo do Meio (MG)"
+    ],
+    "data_evento": "início de 2026",
+    "incertezas": [
+      "A cota 762 não serve de nada para nós, porque fica a 1 km de distância de onde vai ser construída a barragem."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve a construção de diques para resolver a redução do Lago de Furnas, que está abaixo da cota mínima e está relacionada à proliferação de mosquitos transmissores de doenças como dengue, zika e chikungunya, o que indica relevância para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:20:52-03:00",
+      "tempo_inferencia_s": 13.4,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1193,
+      "tokens_saida": 357
+    }
+  },
+  {
+    "id_noticia": "D003",
+    "evento": "Juiz de Fora é a segunda cidade de Minas Gerais com o maior número de casos confirmados de Mpox em 2026",
+    "evidencias": [
+      "Juiz de Fora é a segunda cidade de Minas Gerais com o maior número de casos confirmados de Mpox em 2026. O município soma seis registros, mesmo número de Contagem. Belo Horizonte lidera o ranking estadual, com 20 casos.",
+      "Ao todo, Minas Gerais tem 41 casos confirmados neste ano, segundo dados da Secretaria de Estado de Saúde (SES-MG).",
+      "De acordo com a secretaria, a maior parte dos casos foi registrada entre pessoas do sexo masculino, na faixa etária de 15 a 34 anos."
+    ],
+    "doenca_agravo": [
+      "Mpox"
+    ],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "2026",
+    "incertezas": [
+      "O Brasil também registra aumento de casos de Mpox em 2026. Até 12 de novembro, foram mais de mil confirmações da doença."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um evento epidemiológico específico com dados sobre casos confirmados de Mpox em Juiz de Fora, Minas Gerais, em 2026, indicando relevância para vigilância em saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:21:05-03:00",
+      "tempo_inferencia_s": 15.16,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1796,
+      "tokens_saida": 366
+    }
+  },
+  {
+    "id_noticia": "D004",
+    "evento": "Aumento no número de casos de Síndromes Gripais registrados em Uberlândia e a chegada da estação seca levando a Unimed Uberlândia a incentivar o uso do Pronto Atendimento Virtual (PA Virtual) para sintomas leves e moderados",
+    "evidencias": [
+      "O aumento no número de casos de Síndromes Gripais registrados em Uberlândia, e a chegada da estação seca, levaram a Unimed Uberlândia a incentivar os seus beneficiários a utilizarem o Pronto Atendimento Virtual (PA Virtual) como a primeira opção diante de sintomas leves e moderados.",
+      "A recomendação da cooperativa médica ocorre em um momento de alerta. Segundo a Prefeitura Municipal de Uberlândia, as internações por Síndrome Respiratória Aguda Grave (SRAG) aumentaram 90% em abril, com mais de 50 hospitalizações diárias nos últimos dias do mês.",
+      "O médico infectologista e cooperado da Unimed Uberlândia, Dr. Vinícius Paulino da Costa (CRM 38724), explica que o período de seca, aliado às mudanças bruscas de temperatura, contribui para o agravamento dos quadros respiratórios."
+    ],
+    "doenca_agravo": [
+      "Síndromes Gripais",
+      "Síndrome Respiratória Aguda Grave (SRAG)",
+      "Gripe (Influenza)",
+      "Resfriado Comum (Rinovírus)",
+      "COVID-19 (SARS-CoV-2)",
+      "Bronquiolite Viral Aguda",
+      "Vírus Sincicial Respiratório"
+    ],
+    "localidade": [
+      "Uberlândia"
+    ],
+    "data_evento": "2025-06-01",
+    "incertezas": [
+      "O texto menciona que as internações por SRAG aumentaram 90% em abril, mas não especifica a data exata do aumento ou se há dados mais recentes",
+      "Não há informações sobre a data exata do decreto de situação de emergência em saúde pública no início de maio"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um aumento em casos de síndromes gripais e SRAG em Uberlândia, com medidas de vigilância e atendimento virtual, indicando relevância para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:21:20-03:00",
+      "tempo_inferencia_s": 21.76,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1800,
+      "tokens_saida": 600
+    }
+  },
+  {
+    "id_noticia": "D005",
+    "evento": "Temporal com raios causando danos em residências e policlínica em Matias Barbosa, MG",
+    "evidencias": [
+      "Um temporal acompanhando de raios que passou em Matias Barbosa causou estragos em ao menos duas residências e assustou moradores, que relatam ter vivido momentos de apreensão na madrugada desta sexta-feira (20).",
+      "Em um dos imóveis, na Rua José Pedro Ribeiro Junqueira, no Bairro Maria Célia, os vidros da janela de um cômodo que fica no terceiro andar ficaram quebrados. Um vídeo mostra como ficou o local.",
+      "Na casa dela, roupas que estavam no varal na área externa ficaram queimadas."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Matias Barbosa, MG"
+    ],
+    "data_evento": "sexta-feira (20)",
+    "incertezas": [
+      "A incidência de raios em Juiz de Fora aumenta 68% em 2026",
+      "A Cemig informou que ainda não tinha os dados de incidência de raios que atingiram a cidade"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "O evento descreve danos causados por raios em residências e policlínica, mas não menciona doenças ou agravos específicos. A categoria perfil_epidemiologico se aplica porque envolve eventos climáticos que podem impactar saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:21:42-03:00",
+      "tempo_inferencia_s": 15.44,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1684,
+      "tokens_saida": 387
+    }
+  },
+  {
+    "id_noticia": "D006",
+    "evento": "Acidentes envolvendo carretas na BR-265 em São João Del Rei que interditaram a rodovia",
+    "evidencias": [
+      "O trânsito ne BR-265, em São João Del Rei, funciona em meia pista na manhã deste sábado (21) após o registro de uma sequência de acidentes envolvendo carretas na rodovia, conforme informações da Polícia Rodoviária Federal (PRF).",
+      "Na noite de sexta-feira (20), uma carreta carregada de calcita, mineral natural composto por carbonato de cálcio, tombou e parte da carga se espalhou pela pista. Também houve vazamento de combustível.",
+      "Cerca de 700 litros de óleo vazaram na pista e no manancial."
+    ],
+    "doenca_agravo": [
+      "escoriações"
+    ],
+    "localidade": [
+      "São João Del Rei"
+    ],
+    "data_evento": "na manhã deste sábado (21)",
+    "incertezas": [
+      "O estado de saúde do motorista da segunda carreta não foi informado."
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A notícia descreve um acidente envolvendo carretas na BR-265 que causou interdição da rodovia, com vazamento de óleo e possíveis riscos à saúde, classificado como desastre por envolver eventos de risco ambiental e segurança pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:21:57-03:00",
+      "tempo_inferencia_s": 13.41,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 922,
+      "tokens_saida": 373
+    }
+  },
+  {
+    "id_noticia": "D007",
+    "evento": "Proibição de café da marca Câmara e suplementos por risco à saúde",
+    "evidencias": [
+      "A Agência Nacional de Vigilância Sanitária (Anvisa) determinou, na terça-feira (23), a apreensão e proibição de todos os lotes do Café Torrado e Moído Extraforte e Tradicional da marca Câmara, de origem desconhecida.",
+      "A decisão ocorreu após um laudo do Laboratório Central de Saúde Pública Noel Nutels (Lacen/RJ) identificar fragmentos semelhantes a vidro em um lote (nº 160229) do café.",
+      "Na mesma resolução, a Anvisa também determinou o recolhimento de todos os produtos da Axis Nutrition Indústria e Comércio de Alimentos Ltda., incluindo suplementos alimentares."
+    ],
+    "doenca_agravo": [
+      "risco à saúde"
+    ],
+    "localidade": [
+      "Rio de Janeiro"
+    ],
+    "data_evento": "na terça-feira (23)",
+    "incertezas": [
+      "O g1 entrou em contato com a Axis Nutrition, mas não recebeu resposta até a última atualização desta reportagem. A Câmara e a Nutrimix não foram localizadas."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve uma proibição de produtos por risco à saúde, com detalhes sobre a investigação e ações da Anvisa, indicando relevância para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:22:11-03:00",
+      "tempo_inferencia_s": 14.04,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1177,
+      "tokens_saida": 382
+    }
+  },
+  {
+    "id_noticia": "D008",
+    "evento": "Moradores de Barbacena usam piscina para escapar de enchente durante tempestade",
+    "evidencias": [
+      "Moradores de Barbacena, na Zona da Mata mineira, usaram uma piscina para conseguir sair de casa durante uma enchente provocada pelas fortes chuvas que atingiram a cidade neste domingo (22).",
+      "Um vídeo mostra o momento em que eles utilizam a estrutura para atravessar a área alagada no Bairro Vilela, um dos mais atingidos pelo temporal.",
+      "Além de Barbacena, outras cidades da Zona da Mata e do Campo das Vertentes também registraram transtornos."
+    ],
+    "doenca_agravo": [
+      "enchente"
+    ],
+    "localidade": [
+      "Minas Gerais"
+    ],
+    "data_evento": "nesta segunda-feira (23)",
+    "incertezas": [
+      "Não há informações sobre casos de doenças ou agravos específicos relacionados a saúde pública"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A notícia descreve um evento de desastre natural (enchente) que afetou áreas em Minas Gerais, com impactos na infraestrutura e na população, mas não menciona casos de doenças ou agravos específicos relacionados a saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:22:25-03:00",
+      "tempo_inferencia_s": 14.12,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1841,
+      "tokens_saida": 333
+    }
+  },
+  {
+    "id_noticia": "D009",
+    "evento": "Detenção de uma mulher suspeita de matar a neta com bolo envenenado",
+    "evidencias": [
+      "Uma mulher, de 59 anos, foi detida suspeita de matar a neta, de 9, com um bolo envenenado em São Francisco.",
+      "O mandado de prisão preventiva foi cumprido nessa sexta-feira (19).",
+      "De acordo com a PCMG, no dia 23 de julho, a avó estava sozinha com as duas netas em casa quando preparou o bolo e o ofereceu para as crianças."
+    ],
+    "doenca_agravo": [
+      "envenenamento com terbufós"
+    ],
+    "localidade": [
+      "São Francisco"
+    ],
+    "data_evento": "19 de setembro",
+    "incertezas": [
+      "A motivação do crime ainda está sendo apurada",
+      "Não há informações sobre a doença específica do gato"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um caso de envenenamento com terbufós que resultou na morte de uma criança e envolve investigações da Polícia Civil de Minas, indicando relevância para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:22:39-03:00",
+      "tempo_inferencia_s": 14.02,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1920,
+      "tokens_saida": 322
+    }
+  },
+  {
+    "id_noticia": "D010",
+    "evento": "Ministério Público de Minas Gerais entra com ação na Justiça para garantir repasses de recursos públicos a hospitais privados conveniados ao SUS em Juiz de Fora",
+    "evidencias": [
+      "O Ministério Público de Minas Gerais (MPMG) entrou com uma ação na Justiça para garantir a regularidade dos repasses de recursos públicos destinados a hospitais privados conveniados ao Sistema Único de Saúde (SUS) em Juiz de Fora.",
+      "Segundo o órgão, atrasos frequentes na transferência de verbas federais e estaduais pela Prefeitura comprometem o funcionamento das unidades e colocam em risco a continuidade dos atendimentos.",
+      "No dia 10 de novembro, o g1 mostrou que hospitais filantrópicos paralisaram parte dos atendimentos alegando a falta de repasses."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "23",
+    "incertezas": [
+      "A data do evento é mencionada como 'na segunda-feira (23)', mas não está claro se é 23 de novembro ou outro dia da semana",
+      "Não há informação sobre a data específica do atraso de repasses mencionado no texto"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um evento de ação judicial para garantir repasses de recursos públicos a hospitais, o que pode impactar a assistência médica. Não há menção a doenças específicas ou agravos, mas há risco de interrupção nos atendimentos, o que é relevante para vigilância em saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:22:53-03:00",
+      "tempo_inferencia_s": 16.89,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1849,
+      "tokens_saida": 425
+    }
+  },
+  {
+    "id_noticia": "D011",
+    "evento": "morte de Valéria Siqueira da Silva durante tratamento de canal em consultório odontológico",
+    "evidencias": [
+      "A Polícia Civil de Barbacena investiga a morte de Valéria Siqueira da Silva, de 42 anos, que morreu enquanto fazia um tratamento de canal em um consultório odontológico da cidade.",
+      "O caso chamou a atenção e levantou dúvidas sobre os procedimentos realizados no consultório e os cuidados que os pacientes devem tomar antes de uma consulta.",
+      "É importante saber se o paciente toma alguma medicação, se tem alguma alergia, algum medicamento que não possa tomar ou se não faz uso de alguma medicação controlada."
+    ],
+    "doenca_agravo": [
+      "diabetes",
+      "hipertensão"
+    ],
+    "localidade": [
+      "Barbacena"
+    ],
+    "data_evento": "2026-11-20",
+    "incertezas": [
+      "O caso chamou a atenção e levantou dúvidas sobre os procedimentos realizados no consultório e os cuidados que os pacientes devem tomar antes de uma consulta."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um evento específico (morte durante tratamento odontológico) com informações sobre cuidados prévios e doenças relevantes para vigilância em saúde pública, mas não menciona uma doença ou agravo específico que cause risco epidemiológico direto.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:23:10-03:00",
+      "tempo_inferencia_s": 14.5,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1376,
+      "tokens_saida": 373
+    }
+  },
+  {
+    "id_noticia": "D012",
+    "evento": "desabastecimento de água em 27 bairros de Barbacena por quase três dias",
+    "evidencias": [
+      "Moradores de 27 bairros de Barbacena, na região de Campo das Vertentes, enfrentam desabastecimento de água há quase três dias.",
+      "De acordo com a Companhia de Saneamento de Minas Gerais (Copasa), as chuvas que atingiram a cidade esta semana provocaram o assoreamento da captação de água, o que tem causado intermitência no fornecimento.",
+      "A Copasa emitiu um primeiro comunicado informando a irregularidade no abastecimento de água na quinta-feira (19) após as chuvas, com expectativa de normalização na sexta-feira (20)."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Barbacena"
+    ],
+    "data_evento": "quase três dias",
+    "incertezas": [
+      "A Defesa Civil do município alertou os moradores sobre a possibilidade de maior volume de chuva e incidência de raios na região."
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "O evento é um desastre natural causado por chuvas intensas que resultaram em desabastecimento de água, afetando múltiplos bairros e requerendo intervenção da Copasa.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:23:24-03:00",
+      "tempo_inferencia_s": 12.6,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 996,
+      "tokens_saida": 343
+    }
+  },
+  {
+    "id_noticia": "D013",
+    "evento": "Confirmação do primeiro caso da nova varíola em animal no Brasil",
+    "evidencias": [
+      "Foi confirmado, nesta terça-feira (23), em Juiz de Fora, o primeiro caso da nova varíola em animal no Brasil.",
+      "Trata-se de um filhote de cinco meses que conviveu no mesmo ambiente e teve contato com um caso humano confirmado.",
+      "O filhote com a doença teve início dos sintomas no dia 13 de agosto, começou com prurido, apresentando lesões no dorso e no pescoço."
+    ],
+    "doenca_agravo": [
+      "nova varíola"
+    ],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "2022-08-23",
+    "incertezas": [
+      "Não há vacina que a previna, no caso dos animais domésticos."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve o primeiro caso confirmado da nova varíola em animal no Brasil, com detalhes sobre sintomas, medidas de isolamento e orientações para prevenção, o que é relevante para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:23:37-03:00",
+      "tempo_inferencia_s": 13.2,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1724,
+      "tokens_saida": 311
+    }
+  },
+  {
+    "id_noticia": "D014",
+    "evento": "Um paciente com Mpox em Juiz de Fora relata sintomas e isolamento",
+    "evidencias": [
+      "Um dos seis casos confirmados de Mpox em Juiz de Fora neste ano, Caio Dias, de 32 anos, contou ao g1 como descobriu a doença, enfrentou os sintomas e decidiu avisar todas as pessoas com quem teve contato após receber o diagnóstico.",
+      "O resultado positivo foi confirmado na terça-feira (17). Segundo Caio, os primeiros sintomas apareceram após uma viagem e, inicialmente, foram confundidos com dengue.",
+      "Juiz de Fora é a segunda cidade de Minas Gerais com mais casos confirmados, atrás apenas de Belo Horizonte."
+    ],
+    "doenca_agravo": [
+      "Mpox"
+    ],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "terça-feira (17)",
+    "incertezas": [
+      "A data do evento não é clara se é 17 de novembro ou outra data, pois o texto menciona 'terça-feira (17)' sem especificar o mês"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um caso de Mpox confirmado em Juiz de Fora, com detalhes sobre sintomas, isolamento e dados epidemiológicos, sendo relevante para vigilância em saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:23:50-03:00",
+      "tempo_inferencia_s": 14.4,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1549,
+      "tokens_saida": 364
+    }
+  },
+  {
+    "id_noticia": "D015",
+    "evento": "fim de semana de calor, abafamento e instabilidade climática com risco de temporais",
+    "evidencias": [
+      "A previsão do tempo para Zona da Mata e Campo das Vertentes indica um fim de semana de calor, abafamento e instabilidade.",
+      "Entre sábado (14) e segunda-feira (16), o céu deve ficar parcialmente nublado, com pancadas de chuva e trovoadas isoladas.",
+      "Apesar de rápidas, as precipitações podem ser pontualmente fortes e acompanhadas de rajadas de vento, raios, trovões e até queda de granizo em pontos isolados."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora e região"
+    ],
+    "data_evento": "entre sábado (14) e segunda-feira (16)",
+    "incertezas": [
+      "não há menção a doenca ou agravo específico"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve condições climáticas que podem impactar a saúde pública, mas não menciona doenças ou agravos específicos. Portanto, é relevante para vigilância epidemiológica devido ao risco de eventos climáticos associados a saúde.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:24:05-03:00",
+      "tempo_inferencia_s": 11.75,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1022,
+      "tokens_saida": 313
+    }
+  },
+  {
+    "id_noticia": "D016",
+    "evento": "Feirão do Compra Assistida em Juiz de Fora para famílias que perderam imóveis nas chuvas",
+    "evidencias": [
+      "Juiz de Fora terá, nesta terça (24) e na quarta-feira (25), o Feirão do Compra Assistida, que visa auxiliar famílias que perderam imóveis nas chuvas de fevereiro e já foram enquadradas no programa ‘Minha Casa, Minha Vida’.",
+      "O feirão será no Mercado Municipal, das 9h às 20h, com organização do Ministério das Cidades, em parceria com a CAIXA e a Prefeitura de Juiz de Fora, com participação também da Defesa Civil, de cartórios e de imobiliárias.",
+      "Conforme a Caixa, a expectativa é de avançar em pelo menos 700 processos e formalizar 100 contratos de compra e venda."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "nesta terça (24) e na quarta-feira (25)",
+    "incertezas": [
+      "O que é o Compra Assistida"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "O evento é um feirão para auxiliar famílias que perderam imóveis nas chuvas, mas não há menção a doenca ou agravo específico, portanto não há doenca_agravo. O evento é relevante para vigilância epidemiológica por ser um evento que pode impactar a saúde pública através da regularização de imóveis e redução de riscos de desastres.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:24:16-03:00",
+      "tempo_inferencia_s": 14.65,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 995,
+      "tokens_saida": 418
+    }
+  },
+  {
+    "id_noticia": "D017",
+    "evento": "Chuva em Juiz de Fora que causou alagamentos, pessoas ilhadas e desabamentos de muros",
+    "evidencias": [
+      "Pelo segundo dia seguido, Juiz de Fora enfrenta ocorrências por chuvas. Depois de registrar um volume de água acumulado de 76,5 milímetros na noite de domingo (22), um temporal atingiu a cidade na noite de segunda-feira (23), quando choveu mais de 25% do volume esperado para todo o mês de novembro.",
+      "O volume de chuva chegou a 80 milímetros no bairro Vila Ideal, na região Sudeste.",
+      "Na mesma avenida, um entregador de aplicativo ficou ilhado e precisou se abraçar a um poste durante a enxurrada."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "2026-11-24",
+    "incertezas": [
+      "O texto menciona que a chuva ocorreu na noite de segunda-feira (23) e a notícia foi publicada em 2026-11-24, mas não há informações claras sobre a data exata do evento em relação ao calendário do ano"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A notícia descreve um evento climático (chuva intensa) que causou alagamentos, pessoas ilhadas e desabamentos, caracterizando um desastre natural. Não há menção a doenças ou agravos específicos.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:24:31-03:00",
+      "tempo_inferencia_s": 15.47,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1688,
+      "tokens_saida": 392
+    }
+  },
+  {
+    "id_noticia": "D018",
+    "evento": "Início das obras de contenção no Morro do Cristo após deslizamentos causados por chuvas",
+    "evidencias": [
+      "Nove meses após as chuvas de fevereiro, que deixaram 66 mortos e Juiz de Fora em estado de calamidade, foram iniciadas as obras de contenção no Morro do Cristo.",
+      "Desde fevereiro, deslizamentos e queda de blocos rochosos levaram à interdição do atrativo e também de ruas localizadas abaixo da montanha, principalmente na região do Bairro Paineiras, um dos mais afetados pela tragédia.",
+      "O contrato com a empresa responsável pela obra foi assinado no fim de setembro."
+    ],
+    "doenca_agravo": [
+      "deslizamentos"
+    ],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "13",
+    "incertezas": [
+      "O texto menciona que as obras começaram na sexta-feira (13), mas não especifica qual mês ou ano"
+    ],
+    "categorias": [
+      "desastre"
+    ],
+    "justificativa": "A notícia descreve deslizamentos causados por chuvas que resultaram em mortes e danos em Juiz de Fora, com obras de contenção iniciadas. É relevante para vigilância em saúde pública por tratar de um evento de desastre natural com impacto na saúde e segurança da população.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:24:46-03:00",
+      "tempo_inferencia_s": 13.39,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1142,
+      "tokens_saida": 359
+    }
+  },
+  {
+    "id_noticia": "D019",
+    "evento": "ansiedade climática e estresse pós-traumático em populações afetadas por eventos climáticos extremos",
+    "evidencias": [
+      "Você sente medo quando vê na previsão do tempo que vai chover? Fica acompanhando aplicativos de clima várias vezes ao dia ou tem dificuldade para dormir quando há alerta de chuva forte? Esses podem ser alguns sinais da chamada ansiedade climática.",
+      "Em cidades que sofreram os impactos de tragédias relacionadas ao clima, como Juiz de Fora e Ubá, onde 74 pessoas morreram em fevereiro deste ano, a população ainda pode lidar com outra questão ainda mais profunda: o estresse pós-traumático.",
+      "A ansiedade climática está ligada à preocupação e ao medo diante de eventos extremos que possam acontecer no futuro. O estresse pós-traumático, por sua vez, surge após uma experiência traumática e faz com que a pessoa reviva, emocional e até fisicamente, aquilo que aconteceu."
+    ],
+    "doenca_agravo": [
+      "ansiedade climática",
+      "estresse pós-traumático"
+    ],
+    "localidade": [
+      "Juiz de Fora",
+      "Ubá"
+    ],
+    "data_evento": "fevereiro deste ano",
+    "incertezas": [
+      "não há data específica para quando a ansiedade climática começou a aumentar",
+      "não há informação sobre a quantidade de pessoas afetadas",
+      "não há detalhes sobre as medidas concretas de prevenção implementadas"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve eventos de ansiedade climática e estresse pós-traumático em populações afetadas por tragédias climáticas, com exemplos específicos de localidades e eventos. Há informações sobre sintomas e estratégias de lidar com esses fenômenos, mas não há dados quantitativos ou datas específicas para a ocorrência do evento.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:25:00-03:00",
+      "tempo_inferencia_s": 19.34,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1948,
+      "tokens_saida": 499
+    }
+  },
+  {
+    "id_noticia": "D020",
+    "evento": "Homem morre após agredir companheira e incendiar própria casa",
+    "evidencias": [
+      "Um homem de 40 anos morreu após um incêndio na própria casa na quarta-feira (18), na Rua Domingos Cerqueira, em Cotegipe, distrito de Simão Pereira.",
+      "Segundo o Corpo de Bombeiros, ele teria agredido a companheira de 33 anos em outro local antes de se trancar na residência e atear fogo ao imóvel.",
+      "O homem foi encontrado inconsciente no banheiro da casa. O Samu constatou a morte."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "Cotegipe, distrito de Simão Pereira"
+    ],
+    "data_evento": "quarta-feira (18)",
+    "incertezas": [
+      "O incêndio provocou o desabamento do telhado e grandes rachaduras nas paredes, deixando a casa sem condições seguras de ocupação."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "O evento envolve morte por incêndio após agressão, mas não há menção a doença ou agravo específico, portanto não há doenca_agravo. A localidade é específica e a data está clara.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:25:19-03:00",
+      "tempo_inferencia_s": 12.11,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 815,
+      "tokens_saida": 334
+    }
+  },
+  {
+    "id_noticia": "D021",
+    "evento": "Campanha de vacinação antirrábica gratuita para cães e gatos em Juiz de Fora",
+    "evidencias": [
+      "A Prefeitura de Juiz de Fora realiza, neste sábado (20), uma nova etapa da campanha de vacinação antirrábica para animais na zona urbana da cidade.",
+      "Ao todo, 94 postos, entre fixos e volantes, estarão disponíveis das 8h às 17h para imunizar, de forma gratuita, cães e gatos a partir de três meses de idade.",
+      "Juiz de Fora não registra casos de raiva em animais domésticos na zona urbana desde 1998."
+    ],
+    "doenca_agravo": [
+      "raiva"
+    ],
+    "localidade": [
+      "Juiz de Fora"
+    ],
+    "data_evento": "este sábado (20)",
+    "incertezas": [
+      "A data do evento é mencionada como 'este sábado (20)', mas não há informação sobre o mês ou ano específico (a notícia foi publicada em 2025-09-18, mas o evento é no sábado 20 de setembro de 2025?)",
+      "Não há informações sobre a data exata do evento em relação ao mês ou ano, apenas 'este sábado (20)'"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve uma campanha de vacinação antirrábica em Juiz de Fora, que é relevante para vigilância epidemiológica pois aborda prevenção de raiva, uma doença grave que requer monitoramento. A data do evento é mencionada como 'este sábado (20)', mas não há contexto de mês ou ano específico além do que está escrito na notícia.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:25:31-03:00",
+      "tempo_inferencia_s": 22.35,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 3641,
+      "tokens_saida": 440
+    }
+  },
+  {
+    "id_noticia": "D022",
+    "evento": "Morte de Anne-Marie Garnero, filha da modelo Schynaider Moura, aos 16 anos após transplante de coração",
+    "evidencias": [
+      "Cardiomiopatia dilatada: essa é a condição que levou Anne-Marie Garnero, filha da modelo Schynaider Moura, a fazer um transplante de coração. Ela morreu aos 16 anos no domingo (21), em São Paulo (SP), ao sofrer uma parada cardíaca três anos após a cirurgia.",
+      "O transplante de coração é indicado apenas quando os medicamentos não funcionam, segundo o cardiologista. Até setembro de 2025, foram realizados 289 transplantes no Brasil, conforme o Registro Brasileiro de Transplantes (RBT).",
+      "O velório de Anne-Marie está marcado para as 9h de terça-feira (23), em um cemitério de São Paulo (SP). Logo depois, às 12h, a adolescente será sepultada."
+    ],
+    "doenca_agravo": [
+      "cardiomiopatia dilatada"
+    ],
+    "localidade": [
+      "São Paulo (SP)"
+    ],
+    "data_evento": "no domingo (21)",
+    "incertezas": [
+      "A data do evento é mencionada como 'no domingo (21)', mas não há informação sobre qual mês ou ano exato (2025 é a data de publicação da notícia, mas o evento ocorreu três anos antes, no ano de 2022)"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um evento específico de morte de uma jovem devido a uma condição cardíaca rara, com detalhes sobre a doença e o contexto epidemiológico, sendo relevante para vigilância em saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:25:54-03:00",
+      "tempo_inferencia_s": 16.84,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1268,
+      "tokens_saida": 461
+    }
+  },
+  {
+    "id_noticia": "D023",
+    "evento": "Prefeitura de Caeté decretar situação de emergência em saúde pública após duas mortes por febre maculosa",
+    "evidencias": [
+      "A Prefeitura de Caeté, na Região Metropolitana de Belo Horizonte, decretou situação de emergência em saúde pública após registrar duas mortes por febre maculosa na cidade.",
+      "O decreto, assinado pelo prefeito Alberto Pires (Avante), tem validade inicial de 180 dias.",
+      "De acordo com o texto do Jornal Oficial de Caeté, publicado em edição extra na sexta-feira (19), a medida foi motivada pelos casos confirmados da doença, causada por bactéria do gênero Rickettsia, transmissível por carrapatos-estrela."
+    ],
+    "doenca_agravo": [
+      "febre maculosa"
+    ],
+    "localidade": [
+      "Caeté"
+    ],
+    "data_evento": "2025-09-20",
+    "incertezas": [
+      "O decreto tem validade inicial de 180 dias, mas não há informação sobre quando a validade terminará."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um evento de emergência em saúde pública decorrente de mortes por febre maculosa, com detalhes sobre ações e orientações específicas, indicando relevância para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:26:11-03:00",
+      "tempo_inferencia_s": 13.58,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 988,
+      "tokens_saida": 369
+    }
+  },
+  {
+    "id_noticia": "D024",
+    "evento": "surto da síndrome mão-pé-boca em Belo Horizonte",
+    "evidencias": [
+      "Belo Horizonte vive um surto da síndrome mão-pé-boca, que afeta principalmente crianças de um a cinco anos.",
+      "Doença, que é infecto-contagiosa, ainda não tem vacina e, só nos três primeiros meses de 2023, já foram registrados 13 surtos."
+    ],
+    "doenca_agravo": [
+      "síndrome mão-pé-boca"
+    ],
+    "localidade": [
+      "Belo Horizonte"
+    ],
+    "data_evento": "só nos três primeiros meses de 2023",
+    "incertezas": [
+      "não há informação sobre a data específica do surto"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um surto de síndrome mão-pé-boca em Belo Horizonte, com informações epidemiológicas relevantes para vigilância em saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:26:24-03:00",
+      "tempo_inferencia_s": 9.75,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 649,
+      "tokens_saida": 270
+    }
+  },
+  {
+    "id_noticia": "D025",
+    "evento": "Exames descartam botulismo em três pessoas internadas após comer torta de frango em padaria de BH",
+    "evidencias": [
+      "Os exames que investigavam a infecção por botulismo em três pessoas que foram internadas depois de comer em uma padaria do bairro Serrano, em Belo Horizonte, deram negativos para a presença da doença.",
+      "As vítimas são Cleusa Maria de Jesus Dias, de 78 anos; a sobrinha dela, Fernanda de Aquino Morais, de 23; e o namorado da jovem, José Vitor, de 24. Eles estão internados em estado grave em UTIs de hospitais particulares da capital mineira.",
+      "Outras possíveis causas de intoxicação ainda estão sendo analisadas. A SES-MG (Secretaria de Estado de Saúde de Minas Gerais) solicitou ao IAL a realização de exames complementares para detecção de outras neurotoxinas e agentes relacionados"
+    ],
+    "doenca_agravo": [
+      "botulismo"
+    ],
+    "localidade": [
+      "Belo Horizonte"
+    ],
+    "data_evento": "2025-05-20",
+    "incertezas": [
+      "O caso segue em investigação",
+      "O proprietário do estabelecimento, que administra a loja há cerca de seis meses, prestou depoimento à Polícia Civil e foi liberado. Ele alegou que as vistorias da padaria estavam em dia e disse que o padeiro era novato."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um evento de investigação de botulismo em três pessoas, com exames negativos, o que é relevante para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:26:34-03:00",
+      "tempo_inferencia_s": 16.26,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1302,
+      "tokens_saida": 446
+    }
+  },
+  {
+    "id_noticia": "D026",
+    "evento": "Demitimento de um médico após morte de bebê de dois dias de vida devido a suposta negligência no atendimento",
+    "evidencias": [
+      "A Secretaria Municipal de Saúde de Pio IX, cidade a cerca de 400 km de Teresina, demitiu um médico após a morte de um bebê de dois dias de vida.",
+      "O secretário de Saúde de Pio IX, Jônatas Leite, disse ao g1 que o médico, chamado Anestaldo Costalonga Souza foi afastado das funções na terça-feira (23).",
+      "Após o atendimento, mãe e filho foram liberados. Horas depois, já na segunda-feira (22), o bebê teve convulsões e morreu enquanto era levado para a cidade de Picos."
+    ],
+    "doenca_agravo": [
+      "febre"
+    ],
+    "localidade": [
+      "Pio IX"
+    ],
+    "data_evento": "2025-09-24",
+    "incertezas": [
+      "O caso está sendo investigado e aguarda o prontuário da secretaria municipal de saúde de Picos",
+      "O médico não deve voltar para a unidade"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um evento de negligência médica que resultou na morte de um bebê, com detalhes sobre a investigação e a localização, sendo relevante para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:26:50-03:00",
+      "tempo_inferencia_s": 13.89,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1206,
+      "tokens_saida": 371
+    }
+  },
+  {
+    "id_noticia": "D027",
+    "evento": "morte de adolescente após passar mal em acampamento",
+    "evidencias": [
+      "As causas da morte do adolescente Eduardo Fukumasu Dias, de 15 anos, ainda são uma incógnita. Ele morreu em 15 de setembro, cinco dias após passar mal em um acampamento em Sapucaí-Mirim (MG) durante uma viagem de formatura.",
+      "Logo no primeiro dia do acampamento, Eduardo começou a apresentar sintomas como mal-estar, ânsia de vômito, dores de cabeça e desorientação.",
+      "Apesar dos esforços da equipe médica, ele não resistiu e morreu na segunda-feira (15)."
+    ],
+    "doenca_agravo": [
+      "coagulação intravascular disseminada"
+    ],
+    "localidade": [
+      "Sapucaí-Mirim (MG)"
+    ],
+    "data_evento": "15 de setembro",
+    "incertezas": [
+      "As causas da morte do adolescente Eduardo Fukumasu Dias, de 15 anos, ainda são uma incógnita.",
+      "Outros exames ainda devem esclarecer o que levou ao quadro."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "O evento envolve morte de adolescente com sintomas médicos específicos, investigado por autoridades, e tem relevância para vigilância epidemiológica de eventos graves em grupos de risco.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:27:04-03:00",
+      "tempo_inferencia_s": 15.02,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1837,
+      "tokens_saida": 361
+    }
+  },
+  {
+    "id_noticia": "D028",
+    "evento": "Audiência Pública sobre o enfrentamento à Esporotricose realizada na Câmara de Pouso Alegre",
+    "evidencias": [
+      "A Câmara de Pouso Alegre realizou, no dia 10 de setembro, uma audiência pública sobre o enfrentamento à Esporotricose em Pouso Alegre.",
+      "O encontro foi solicitado pela Comissão de Saúde, Assistência Social e Promoção Humana, por sugestão do vereador Hélio Carlos de Oliveira.",
+      "Para a raiva e a leishmaniose existe uma obrigatoriedade que as clínicas veterinárias notifiquem esses casos. A gente quer que haja notificação compulsória para a esporotricose, porque ela também é uma zoonose tão infecciosa quanto a leishmaniose",
+      "Entre os objetivos da audiência pública está a ampliação do debate sobre a doença na sociedade, uma vez que ela pode ser transmitida entre animais e humanos."
+    ],
+    "doenca_agravo": [
+      "Esporotricose"
+    ],
+    "localidade": [
+      "Pouso Alegre"
+    ],
+    "data_evento": "10 de setembro",
+    "incertezas": [
+      "A data de publicação da notícia é 2025-09-17, mas o evento ocorreu em 10 de setembro"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve uma audiência pública sobre a esporotricose, uma zoonose que pode ser transmitida entre animais e humanos, com objetivo de estabelecer notificação compulsória. É relevante para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:27:19-03:00",
+      "tempo_inferencia_s": 14.72,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 974,
+      "tokens_saida": 420
+    }
+  },
+  {
+    "id_noticia": "D029",
+    "evento": "Presidente Prudente é o 3º município paulista com mais casos de sífilis congênita",
+    "evidencias": [
+      "Presidente Prudente (SP) é o terceiro município do estado de São Paulo com maior número de casos de sífilis congênita, de acordo com um estudo científico recém-defendido na cidade.",
+      "A pesquisa mostra que, em 2023, a taxa foi de 10,7 casos para cada mil nascidos vivos, enquanto a média nos 45 municípios do Grupo de Vigilância Epidemiológica XXI (GVE) foi de 10,5.",
+      "O modelo do estudo pode ser reproduzido por outros serviços. Pode ser uma ferramenta a ser utilizada no diagnóstico local e construção de estratégias específicas, contribuindo para redução da transmissão vertical"
+    ],
+    "doenca_agravo": [
+      "sífilis congênita"
+    ],
+    "localidade": [
+      "Presidente Prudente"
+    ],
+    "data_evento": "2023",
+    "incertezas": [
+      "O estudo analisou 689 casos de sífilis em gestantes atendidas entre 2019 e 2023 em uma maternidade pública, sendo que 251 evoluíram para sífilis congênita."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um estudo epidemiológico que identifica Presidente Prudente como terceiro município paulista com maior taxa de sífilis congênita, com dados específicos de 2023 e referências a estratégias de saúde pública. É relevante para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:27:34-03:00",
+      "tempo_inferencia_s": 15.57,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1184,
+      "tokens_saida": 429
+    }
+  },
+  {
+    "id_noticia": "D030",
+    "evento": "Estudo que sugere que a variação da temperatura do Oceano Índico pode prever surtos de dengue",
+    "evidencias": [
+      "A gravidade da dengue na Ásia e na América do Sul pode ser prevista pelas temperaturas da superfície do mar no Oceano Índico nos meses que antecedem a estação da dengue.",
+      "O índice de toda a bacia do Oceano Índico (IOBW), que mede as temperaturas médias da superfície do mar no Oceano Índico Tropical, foi apontado como um indicador confiável do momento e da magnitude de surtos nos hemisférios norte e sul do planeta.",
+      "Os pesquisadores acreditam que estudos futuros podem explicar melhor a relação entre o índice e a ocorrência de dengue em determinadas áreas."
+    ],
+    "doenca_agravo": [
+      "dengue"
+    ],
+    "localidade": [
+      "Ásia e América do Sul"
+    ],
+    "data_evento": "2024-05-15",
+    "incertezas": [
+      "O estudo foi publicado na revista Science no dia 9 de maio, mas não há informação sobre quando os surtos de dengue ocorrerão com base nesse índice."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um estudo que relaciona a temperatura do Oceano Índico com a previsão de surtos de dengue, o que é relevante para a vigilância epidemiológica. A data de publicação do estudo é mencionada, mas há incertezas sobre a aplicação prática imediata do índice IOBW para previsão de surtos.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:27:49-03:00",
+      "tempo_inferencia_s": 15.53,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1058,
+      "tokens_saida": 441
+    }
+  },
+  {
+    "id_noticia": "D031",
+    "evento": "Aumento de 40% nos acidentes com escorpiões em Passos (MG) entre janeiro e setembro de 2025 em comparação com o mesmo período de 2024",
+    "evidencias": [
+      "Passos (MG) registrou 460 acidentes com escorpiões entre janeiro e setembro deste ano. O número representa um aumento de 40% em relação ao mesmo período de 2024.",
+      "Um dos acidentes foi com uma criança de um ano, que precisou tomar soro antiescorpiônico.",
+      "A tendência é os casos de acidentes com escorpiões crescerem no final do ano."
+    ],
+    "doenca_agravo": [
+      "acidentes com escorpiões"
+    ],
+    "localidade": [
+      "Passos (MG)"
+    ],
+    "data_evento": "entre janeiro e setembro deste ano",
+    "incertezas": [
+      "O que é 'este ano' no contexto do aumento de 40%?"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um aumento significativo de acidentes com escorpiões em Passos (MG) e fornece detalhes sobre a epidemiologia e medidas de prevenção, sendo relevante para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:28:05-03:00",
+      "tempo_inferencia_s": 14.01,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1505,
+      "tokens_saida": 341
+    }
+  },
+  {
+    "id_noticia": "D032",
+    "evento": "Morte de Marcelo Lombardi por contaminação por metanol em bebidas alcoólicas batizadas na Grande SP",
+    "evidencias": [
+      "Dono de uma imobiliária familiar na região do Sacomã, na Zona Sul de São Paulo, o advogado Marcelo Lombardi, de 45 anos, é uma das três mortes confirmadas de contaminação por metanol em bebidas alcoólicas batizadas na Grande SP.",
+      "O advogado morreu em decorrência de uma parada cardiorrespiratória e falência de múltiplos órgãos. No atestado de óbito, os médicos colocaram que o metanol foi a causa da intoxicação.",
+      "Três mortes confirmadas"
+    ],
+    "doenca_agravo": [
+      "contaminação por metanol",
+      "intoxicação por metanol"
+    ],
+    "localidade": [
+      "São Paulo"
+    ],
+    "data_evento": "2025-09-30",
+    "incertezas": [
+      "não teve condições de saber onde Marcelo consumiu a bebida batizada para entender como se deu a contaminação",
+      "não se sabe como ocorreu a intoxicação"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um evento específico de morte por contaminação por metanol em bebidas alcoólicas batizadas na Grande SP, com informações sobre a localidade, data e doenca agravo. Há evidências claras de um evento relevante para vigilância em saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:28:19-03:00",
+      "tempo_inferencia_s": 18.08,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 2558,
+      "tokens_saida": 396
+    }
+  },
+  {
+    "id_noticia": "D033",
+    "evento": "Tratamento com sucesso da doença de Huntington por terapia genética experimental",
+    "evidencias": [
+      "A doença de Huntington, uma condição neurodegenerativa rara, mas cruel e devastadora, foi tratada com sucesso pela primeira vez.",
+      "De acordo com o comunicado, pacientes que receberam doses altas da terapia experimental AMT-130 tiveram uma redução de 75% na progressão da doença em três anos.",
+      "O ensaio clínico de fase I/II acompanhou 29 pacientes em estágio inicial da doença."
+    ],
+    "doenca_agravo": [
+      "doença de Huntington"
+    ],
+    "localidade": [
+      "Brasil"
+    ],
+    "data_evento": "nesta quarta-feira (24)",
+    "incertezas": [
+      "Não há estatísticas oficiais consolidadas sobre a prevalência da doença de Huntington no Brasil",
+      "A terapia genética experimental não foi aprovada no Brasil"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um estudo clínico que tratou com sucesso pela primeira vez a doença de Huntington com terapia genética, com dados relevantes para vigilância epidemiológica no Brasil, onde há estimativas de casos e limitações no acesso a tratamentos específicos.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:28:37-03:00",
+      "tempo_inferencia_s": 14.0,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1700,
+      "tokens_saida": 330
+    }
+  },
+  {
+    "id_noticia": "D034",
+    "evento": "Rompimento de sete dos nove limites planetários por processos ambientais, incluindo acidificação dos oceanos ultrapassando a fronteira de segurança",
+    "evidencias": [
+      "O planeta já rompeu sete dos seus nove limites planetários - indicadores científicos que medem se a Terra ainda opera em condições seguras para sustentar a vida.",
+      "A constatação é de um novo estudo, feito por pesquisadores do Instituto Potsdam para Pesquisa sobre o Impacto Climático (PIK), que analisaram os processos essenciais para a manutenção do equilíbrio ambiental na Terra.",
+      "Em 2024, os oceanos ainda estavam tecnicamente dentro da zona segura, embora muito próximos do limite."
+    ],
+    "doenca_agravo": [
+      "acidificação dos oceanos"
+    ],
+    "localidade": [
+      "global"
+    ],
+    "data_evento": "2025",
+    "incertezas": [
+      "Não há informações específicas sobre a localidade geográfica exata do evento, apenas mencionado como global",
+      "A data do relatório é 2025, mas o estudo analisa dados de 2024"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um relatório científico que identifica a acidificação dos oceanos como um processo que já ultrapassou a fronteira de segurança, indicando um evento ambiental global relevante para a saúde pública. A classificação é potencialmente_relevante pois o tema está relacionado a impactos climáticos e ambientais que afetam a saúde humana.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:28:51-03:00",
+      "tempo_inferencia_s": 23.6,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 4080,
+      "tokens_saida": 421
+    }
+  },
+  {
+    "id_noticia": "D035",
+    "evento": "Falta de transplantes de coração no Piauí há quase 20 anos e pacientes sendo enviados para outros estados",
+    "evidencias": [
+      "Transplantes de coração não são feitos no Piauí há quase 20 anos, segundo a coordenadora da Central Estadual de Transplantes, Lourdes Veras.",
+      "Entre 2001 e 2007, 17 procedimentos foram realizados em um hospital particular de Teresina.",
+      "Entre 2024 e 2025, dez piauienses foram enviados para fazer transplantes de coração em outros estados. Nove foram para São Paulo e uma seria levada para Fortaleza (CE), mas morreu antes da cirurgia."
+    ],
+    "doenca_agravo": [
+      "cardiomiopatia dilatada"
+    ],
+    "localidade": [
+      "Piauí"
+    ],
+    "data_evento": "2024-2025",
+    "incertezas": [
+      "O hospital particular em que os procedimentos foram feitos era conveniado ao Sistema Único de Saúde (SUS). Desde que o convênio foi encerrado, em 2007, nenhum outro hospital do estado ofereceu a cirurgia."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve a falta de transplantes de coração no Piauí há quase 20 anos e pacientes sendo enviados para outros estados, com detalhes sobre a condição médica e a situação do SUS. É relevante para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:29:15-03:00",
+      "tempo_inferencia_s": 15.64,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1402,
+      "tokens_saida": 397
+    }
+  },
+  {
+    "id_noticia": "D036",
+    "evento": "Adoção de caminhões-pipa pelo Semae de Piracicaba para abastecimento de áreas afetadas por redução de nível e aumento de sujeira nos rios Piracicaba e Corumbataí",
+    "evidencias": [
+      "Em meio à estiagem e ao aumento de sujeira na água dos rios Piracicaba e Corumbataí após as chuvas de segunda-feira (22), o Serviço Municipal de Água e Esgoto (Semae) de Piracicaba (SP) adotou caminhões-pipa para abastecimento de algumas regiões da cidade.",
+      "Os dois rios são utilizados no abastecimento da cidade. A redução do nível e aumento da sujeira neles afetaram a capacidade de captação e tratamento de água.",
+      "O envio dos caminhões-pipa faz parte de um plano de emergência para abastecer áreas distantes – como Lago Azul e Nova Suíça – que costumam enfrentar mais dificuldades no fornecimento."
+    ],
+    "doenca_agravo": [
+      "água"
+    ],
+    "localidade": [
+      "Piracicaba (SP)"
+    ],
+    "data_evento": "2025-09-24",
+    "incertezas": [
+      "A redução do nível e aumento da sujeira neles afetaram a capacidade de captação e tratamento de água."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve uma situação de emergência hídrica em Piracicaba, SP, onde a qualidade da água está sendo afetada, exigindo medidas de abastecimento temporário. Isso está relacionado a saúde pública por meio da qualidade da água potável.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:29:30-03:00",
+      "tempo_inferencia_s": 16.58,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1467,
+      "tokens_saida": 437
+    }
+  },
+  {
+    "id_noticia": "D037",
+    "evento": "aumento de atendimentos pediátricos por síndrome gripal e Covid-19 no RJ",
+    "evidencias": [
+      "A Secretaria de Estado de Saúde do Rio de Janeiro divulgou o novo Panorama Covid-19 e os números acendem um sinal de atenção:",
+      "Três dos oito indicadores precoces estão em crescimento nas últimas 4 semanas:",
+      "O número de crianças atendidas nas UPAs praticamente dobrou: de 559 para 1.182 casos."
+    ],
+    "doenca_agravo": [
+      "síndrome gripal",
+      "Covid-19"
+    ],
+    "localidade": [
+      "Rio de Janeiro"
+    ],
+    "data_evento": "segunda quinzena de agosto",
+    "incertezas": [
+      "não há informação sobre a data exata do relatório"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um aumento significativo de atendimentos pediátricos por síndrome gripal e Covid-19 no Rio de Janeiro, com dados específicos sobre crescimento de indicadores epidemiológicos, o que é relevante para vigilância em saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:29:47-03:00",
+      "tempo_inferencia_s": 11.47,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 864,
+      "tokens_saida": 314
+    }
+  },
+  {
+    "id_noticia": "D038",
+    "evento": "Atraso no início da radioterapia em pacientes com câncer aumenta risco de morte em 29% e pode limar chances de cura",
+    "evidencias": [
+      "A radioterapia, indicada em algum momento para até 60% dos pacientes com câncer, segue como um dos maiores gargalos do Sistema Único de Saúde (SUS).",
+      "Um alerta recente da Sociedade Brasileira de Radioterapia (SBRT) mostra que atrasos no início da radioterapia podem elevar o risco de morte em até 29%, além de transformar tumores com bom prognóstico em casos sem chance de cura.",
+      "Cada semana de atraso pesa. Uma revisão internacional que analisou mais de 1,2 milhão de pacientes mostrou que, em tumores de cabeça e pescoço, apenas quatro semanas de espera aumentam em quase 10% a mortalidade."
+    ],
+    "doenca_agravo": [
+      "câncer"
+    ],
+    "localidade": [
+      "Brasil"
+    ],
+    "data_evento": "2025-09-24",
+    "incertezas": [
+      "O impacto dos atrasos"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um evento específico relacionado a atrasos na radioterapia para pacientes com câncer, com dados epidemiológicos e impacto na saúde pública no Brasil.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:29:58-03:00",
+      "tempo_inferencia_s": 17.44,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 2544,
+      "tokens_saida": 376
+    }
+  },
+  {
+    "id_noticia": "D039",
+    "evento": "queda das notificações por dengue no mês de março",
+    "evidencias": [
+      "As ações desencadeadas pela Prefeitura de Rio Preto, por meio da Secretaria de Saúde, no combate à dengue, em parceria com a população, estão resultando na queda das notificações, dos casos confirmados e, consequentemente, dos atendimentos da rede pública de Saúde.",
+      "No boletim epidemiológico do dia 20 de março (quinta-feira), o município contabilizou 6.336 notificações por dengue em março, entre as quais 1.201 foram confirmadas, 190 descartadas e 4.945 continuam em investigação.",
+      "A queda do número de notificações por dengue em março é de 36% em relação a fevereiro, enquanto as notificações de fevereiro caíram 30% em relação a janeiro."
+    ],
+    "doenca_agravo": [
+      "dengue"
+    ],
+    "localidade": [
+      "São José do Rio Preto"
+    ],
+    "data_evento": "2025-04-16",
+    "incertezas": [
+      "A queda do número de notificações por dengue em março é de 36% em relação a fevereiro, enquanto as notificações de fevereiro caíram 30% em relação a janeiro."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve uma queda nas notificações de dengue em março, com dados epidemiológicos específicos e ações da Prefeitura, indicando relevância para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:30:16-03:00",
+      "tempo_inferencia_s": 15.34,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1139,
+      "tokens_saida": 426
+    }
+  },
+  {
+    "id_noticia": "D040",
+    "evento": "Crescimento do consumo de álcool entre adolescentes no Brasil, com aumento do número de brasileiros com transtorno pelo uso abusivo de álcool",
+    "evidencias": [
+      "Uma pesquisa divulgada nesta quarta-feira (24) pela UNIFESP em parceria com o Ministério da Justiça e Segurança Pública aponta que cresceu o consumo de álcool entre adolescentes, assim como o número de brasileiros que enfrentam um transtorno pelo uso abusivo de álcool.",
+      "Em 2006, 8% dos adolescentes brasileiros enfrentavam transtorno pelo uso de álcool. Esse número caiu quase pela metade em 2012 (4,6%), mas voltou a crescer em 2023 (5,7%).",
+      "Entre os adolescentes, a proporção de meninas com transtorno pelo uso de álcool é maior que a de meninos."
+    ],
+    "doenca_agravo": [
+      "transtorno pelo uso abusivo de álcool"
+    ],
+    "localidade": [
+      "Brasil"
+    ],
+    "data_evento": "2023",
+    "incertezas": [
+      "O texto menciona que o consumo de álcool cresceu entre adolescentes, mas não especifica se há um evento específico ou um padrão de tendência que seja relevante para vigilância em saúde pública."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um aumento no consumo de álcool entre adolescentes e transtornos relacionados, com dados epidemiológicos específicos, o que é relevante para vigilância em saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:30:31-03:00",
+      "tempo_inferencia_s": 17.36,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 2132,
+      "tokens_saida": 406
+    }
+  },
+  {
+    "id_noticia": "D041",
+    "evento": "Manifestação de pessoas com anemia falciforme, fibromialgia e HIV em Feira de Santana contra a suspensão do passe livre e vazamento de dados",
+    "evidencias": [
+      "Um grupo de pessoas realizou uma manifestação, nesta terça-feira (23), contra a suspensão do passe livre para pessoas com anemia falciforme, fibromialgia e com HIV em Feira de Santana, segunda maior cidade da Bahia.",
+      "O caso ganhou repercussão nacional e fez a gestão abrir uma sindicância para apurar o vazamento.",
+      "Mais de 600 pessoas que vivem com HIV em Feira de Santana tiveram seus nomes expostos na portaria publicada pela Secretaria Municipal de Mobilidade Urbana (Semob)."
+    ],
+    "doenca_agravo": [
+      "anemia falciforme",
+      "fibromialgia",
+      "HIV"
+    ],
+    "localidade": [
+      "Feira de Santana"
+    ],
+    "data_evento": "nesta terça-feira (23)",
+    "incertezas": [
+      "O decreto publicado no Diário Oficial cumpria a decisão judicial que revogou uma tutela provisória de urgência anteriormente concedida."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve uma manifestação de pacientes com condições médicas específicas contra a suspensão do passe livre e vazamento de dados de pessoas com HIV, o que é relevante para vigilância epidemiológica devido à exposição de dados sensíveis e impacto na saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:30:48-03:00",
+      "tempo_inferencia_s": 15.61,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1539,
+      "tokens_saida": 393
+    }
+  },
+  {
+    "id_noticia": "D042",
+    "evento": "Cientistas relataram o caso mais longo de infecção por Covid-19 até o momento. Um homem de 41 anos da Carolina do Sul, nos EUA, passou mais de 750 dias com a doença.",
+    "evidencias": [
+      "Cientistas relataram o caso mais longo de infecção por Covid-19 até o momento. Um homem de 41 anos da Carolina do Sul, nos EUA, passou mais de 750 dias com a doença.",
+      "Quando passou por uma bateria de exames, a contagem de células T auxiliares do sistema imunológico dele contava com apenas 35 células por microlitro de sangue, e a faixa considerada saudável era de 500 a 1.500 células por microlitro.",
+      "O paciente não resistiu e morreu após o período de dois anos e três meses."
+    ],
+    "doenca_agravo": [
+      "Covid-19"
+    ],
+    "localidade": [
+      "Carolina do Sul, nos EUA"
+    ],
+    "data_evento": "null",
+    "incertezas": [
+      "O paciente não resistiu e morreu após o período de dois anos e três meses."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve um caso específico de Covid-19 com duração recorde, detalhando sintomas, exames e resultado falecido, o que é relevante para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:31:04-03:00",
+      "tempo_inferencia_s": 13.35,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 800,
+      "tokens_saida": 381
+    }
+  },
+  {
+    "id_noticia": "D043",
+    "evento": "Diagnóstico de febre amarela em uma idosa em Patos de Minas, confirmado pela Secretaria Municipal de Saúde",
+    "evidencias": [
+      "Uma idosa, que não teve a idade divulgada, moradora de Patos de Minas, foi diagnosticada com febre amarela.",
+      "Esse é o primeiro caso da doença no município do Alto Paranaíba, de acordo com a prefeitura.",
+      "O material da paciente teve resultado positivo para febre amarela em três análises consecutivas."
+    ],
+    "doenca_agravo": [
+      "febre amarela"
+    ],
+    "localidade": [
+      "Patos de Minas"
+    ],
+    "data_evento": "nesta quinta-feira (25)",
+    "incertezas": [
+      "não teve a idade divulgada",
+      "atualmente, está em bom estado de saúde"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve o primeiro caso de febre amarela em Patos de Minas, com detalhes sobre diagnóstico, medidas de controle e vacinação, sendo relevante para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:31:17-03:00",
+      "tempo_inferencia_s": 13.7,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 1866,
+      "tokens_saida": 305
+    }
+  },
+  {
+    "id_noticia": "D044",
+    "evento": "Fábricas clandestinas de temperos são interditadas na Bahia após fiscais encontrarem fezes de ratos",
+    "evidencias": [
+      "Quatro fábricas clandestinas foram fechadas em Vitória da Conquista, no sudoeste da Bahia, após fiscais da Vigilância Sanitária encontrarem fezes de ratos nos estabelecimentos.",
+      "De acordo com o órgão, as fiscalizações foram feitas na sexta-feira (26), após denúncias de consumidores e vizinhos.",
+      "Os nomes das fábricas não foram divulgados, mas, segundo a Vigilância Sanitária, os espaços funcionavam de forma clandestina e os temperos fabricados estão inaptos para o consumo humano."
+    ],
+    "doenca_agravo": [
+      "fezes de ratos"
+    ],
+    "localidade": [
+      "Vitória da Conquista, no sudoeste da Bahia"
+    ],
+    "data_evento": "na sexta-feira (26) e nesta terça (30)",
+    "incertezas": [
+      "Os nomes das fábricas não foram divulgados"
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve interdição de fábricas clandestinas de temperos devido a presença de fezes de ratos, o que pode indicar risco de contaminação alimentar e é relevante para vigilância epidemiológica.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:31:31-03:00",
+      "tempo_inferencia_s": 13.32,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 880,
+      "tokens_saida": 368
+    }
+  },
+  {
+    "id_noticia": "D045",
+    "evento": "Redução de 86% nos focos de incêndio em São Paulo em agosto de 2025 comparado com agosto de 2024",
+    "evidencias": [
+      "O número de focos de incêndio caiu 86% em São Paulo em agosto deste ano. O dado faz uma comparação com o mesmo período do ano passado, quando o estado viveu o pior mês da história em quantidade de queimadas.",
+      "Segundo o balanço do Instituto Nacional de Pesquisas Espaciais (Inpe), enquanto agosto de 2024 contabilizou 3.612 focos de incêndio, o oitavo mês de 2025 teve 494 focos.",
+      "A partir daí, a força-tarefa decidiu criar a \"Sala SP Sem Fogo\", que consiste na iniciativa de um novo protocolo de análise do incêndios, como monitorar em tempo real focos de calor, direção do vento e umidade do ar."
+    ],
+    "doenca_agravo": [],
+    "localidade": [
+      "São Paulo"
+    ],
+    "data_evento": "agosto deste ano",
+    "incertezas": [
+      "O que possibilitou a redução? Para evitar que o que aconteceu em 2024 acontecesse também em 2025, o Governo de São Paulo montou uma força-tarefa entre as secretarias de Meio Ambiente, Infraestrutura e Logística (Semil), Segurança Pública e Defesa Civil."
+    ],
+    "categorias": [
+      "perfil_epidemiologico"
+    ],
+    "justificativa": "A notícia descreve uma redução significativa de focos de incêndio em São Paulo em agosto de 2025, com medidas específicas de prevenção e resposta, mas não menciona doenças ou agravos relacionados a saúde humana. Portanto, é relevante para vigilância epidemiológica por meio de análise de eventos ambientais que impactam saúde pública.",
+    "classificacao": "potencialmente_relevante",
+    "metadados": {
+      "modelo": "qwen3:4b",
+      "versao_prompt": "v1_simples",
+      "data_hora": "2026-12-13T23:31:44-03:00",
+      "tempo_inferencia_s": 19.56,
+      "erro_formato": false,
+      "tentativas": 1,
+      "tokens_entrada": 2059,
+      "tokens_saida": 483
+    }
+  }
+]

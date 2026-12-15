@@ -1,6 +1,6 @@
 """Extração do texto das notícias e verificação da qualidade do texto extraído.
 
-Baseado em _gp1_coleta/sitemap/extracao.py, escrito pela Mari na branch gp1-sitemap.
+Baseado no código que a Mari escreveu para o método sitemap (antigo sitemap/extracao.py).
 """
 
 import requests
