@@ -1,0 +1,27 @@
+# Roda os testes do Grupo 3 em cada PR e em cada merge na main.
+# Vale para os PRs de todos os grupos: se um mudar um formato que o G3 usa, o teste avisa.
+name: Testes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: Grupo 3 (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]  # a mais antiga que aceitamos e uma recente
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s _gp3_interface_e_avaliacao/testes -t .
