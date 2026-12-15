@@ -105,11 +105,12 @@ Os números de linha se referem à planilha (a linha 1 é o cabeçalho).
 
 ### e) Desastres
 
-**Definição:** evento natural ou causado pelo homem que **já causou dano** à população: pessoas feridas, desalojadas, ilhadas ou mortas, ou estruturas atingidas.
+**Definição:** evento natural ou causado pelo homem que **já causou dano** à população: pessoas feridas, desalojadas, ilhadas ou mortas, ou estruturas atingidas, desde que haja impacto ou risco concreto à saúde coletiva.
 
 - **Inclui:** enchentes, alagamentos e deslizamentos com dano; rompimento de barragens; incêndios de grande porte; acidentes com produtos perigosos.
 - **Não inclui (decidido na v0.2):** previsão do tempo; alertas meteorológicos, mesmo oficiais (Inmet, Defesa Civil), enquanto não houver dano; reportagens sobre clima, mudança climática ou limites planetários; balanços de redução de focos de incêndio.
-- **A diferença está no dano:** chuva forte prevista ou anunciada é clima e fica de fora; chuva que já deixou ruas alagadas, famílias desalojadas ou encostas deslizando é desastre e entra.
+- **Não inclui (ajuste proposto):** danos materiais isolados, sem vítimas, exposição da população a riscos sanitários ou comprometimento de serviços essenciais à saúde.
+- **A diferença está no dano e na repercussão à saúde coletiva:** chuva forte prevista ou anunciada é clima e fica de fora; chuva que já deixou pessoas ilhadas, famílias desalojadas ou estruturas atingidas com risco à população é desastre e entra.
 - **Exemplos:** enchente com famílias desalojadas; deslizamento de encosta atingindo casas; rompimento de barragem. Contraexemplo: alerta de chuvas intensas em 60 cidades da Bahia (é alerta, sem dano, e fora de MG).
 
 ### f) Desassistência

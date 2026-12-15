@@ -42,3 +42,26 @@ Cada notícia tem os campos abaixo, sempre nesta ordem. É a proposta de formato
 - `secao` é sempre `null`, porque o feed do G1 não informa a seção.
 - As notícias **não** passaram pelo filtro de saúde, que ainda não existe. A maioria não tem relação com saúde: uma busca rápida por palavras encontrou termos de saúde em cerca de 1 a cada 5. Isso serve para testar se o LLM classifica essas notícias como não relevantes.
 - Há casos claramente relevantes para a vigilância, como as notícias sobre pacientes com Mpox em Juiz de Fora, e outros que exigem cuidado, como a morte de uma paciente durante um tratamento odontológico.
+
+### `rss_g1_zona_da_mata_2026-12-14.json`
+
+- Fonte: G1 Zona da Mata, pelo feed RSS. Junta as rodadas de coleta seguintes à amostra anterior: 25/11/2026 às 14h47, 26/11/2026 às 12h28 e 14/12/2026 às 13h31.
+- 107 notícias, publicadas entre 25/11/2026 e 14/12/2026, todas com `status_extracao` "ok". Nenhuma se repete na amostra anterior.
+- Não há notícias publicadas entre 26/11 e 03/12: nesse período a coleta não rodou, e quando voltou essas notícias já tinham saído do feed.
+- Assim como na amostra anterior, o conteúdo publicitário foi excluído e `secao` é sempre `null`.
+
+### `rss_g1_sul_de_minas_2026-12-14.json`
+
+- Fonte: G1 Sul de Minas, coletado pelo feed RSS em 14/12/2026, às 13h57.
+- 70 notícias, publicadas entre 06/12/2026 e 14/12/2026, todas com `status_extracao` "ok".
+- Outra região do G1: nenhuma notícia em comum com as amostras do G1 Zona da Mata.
+- O conteúdo publicitário foi excluído e `secao` é sempre `null`.
+
+### `rss_marcelo_lopes_2026-12-14.json`
+
+- Fonte: Marcelo Lopes, site de notícias de Cataguases e região, coletado pelo feed RSS em 14/12/2026, às 13h58.
+- 30 notícias, publicadas entre 07/12/2026 e 14/12/2026, todas com `status_extracao` "ok".
+- O texto vem do próprio feed do site, e não da página da notícia.
+- `secao` é sempre "Notícias", a única categoria que o site usa no feed.
+
+Nenhuma das amostras passou pelo filtro de saúde. Nas três novas, a proporção de notícias com termos de saúde é parecida com a da primeira: cerca de 1 a cada 5.

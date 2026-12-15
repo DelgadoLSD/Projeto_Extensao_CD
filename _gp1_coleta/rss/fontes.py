@@ -25,4 +25,18 @@ FONTES = [
         # No G1 a única categoria dos itens é "G1", que não indica a seção.
         "secao_das_tags": False,
     },
+    # Feeds incluídos em 14/12/2026 para testar o código em outros sites (entrega 3 da etapa).
+    {
+        # Outra região do G1: mesma estrutura do G1 Zona da Mata.
+        "nome": "G1 Sul de Minas",
+        "feed": "https://g1.globo.com/rss/g1/mg/sul-de-minas/",
+        "filtro_link": "/noticia/",
+        "excluir_links": ["/especial-publicitario/"],
+        "secao_das_tags": False,
+    },
+    {
+        # Site WordPress: o feed traz o texto completo, então a página da notícia não é visitada.
+        "nome": "Marcelo Lopes",
+        "feed": "https://marcelolopes.jor.br/site/feed/",
+    },
 ]
