@@ -46,23 +46,31 @@ def avaliar_com_referencias(noticias, analises, refs, julgamentos_eventos=None) 
     al = alinhar(noticias, analises, refs)
     if not al.pares:
         raise ErroDeFormato("nenhuma referência corresponde às notícias analisadas")
+    # Notícia sem texto não vai ao modelo (o G2 devolve "inconclusiva" sem chamá-lo):
+    # contar como acerto ou erro dele enganaria. Fica fora de Q1 a Q3 e é contada à parte.
+    com_texto = [p for p in al.pares if tem_texto(p.noticia)]
     metricas = {"cobertura": {
         "referencias": len(refs),
         "avaliadas": len(al.pares),
         "sem_noticia": len(al.sem_noticia),
         "sem_analise": len(al.sem_analise),
+        "sem_texto": len(al.pares) - len(com_texto),
     }}
     planilhas = {}
-    com_classe = [p for p in al.pares if p.referencia.classificacao is not None]
+    com_classe = [p for p in com_texto if p.referencia.classificacao is not None]
     if com_classe:
         metricas["com_problema_de_formato"] = sum(1 for p in com_classe if p.analise.problemas)
         metricas["classificacao"] = classificacao.avaliar(
             (p.referencia.classificacao, p.analise.classificacao) for p in com_classe)
         planilhas["erros"] = _erros_de_classificacao(com_classe)
-    m, linhas = extracao.avaliar(al.pares, julgamentos_eventos)
+    m, linhas = extracao.avaliar(com_texto, julgamentos_eventos)
     if m["campos"]:
         metricas["extracao"], planilhas["extracao"] = m, linhas
     return metricas, planilhas
+
+
+def tem_texto(noticia) -> bool:
+    return bool(noticia.extraida and noticia.texto.strip())
 
 
 def _erros_de_classificacao(pares) -> list[dict]:
@@ -121,6 +129,8 @@ def resumo(metricas: dict) -> str:
         cob = metricas["cobertura"]
         linhas.append(f"referências avaliadas: {cob['avaliadas']} de {cob['referencias']} "
                       f"({cob['sem_noticia']} sem notícia coletada, {cob['sem_analise']} sem análise)")
+        if cob.get("sem_texto"):
+            linhas.append(f"fora das métricas por falha na extração do texto: {cob['sem_texto']}")
     if "classificacao" in metricas:
         linhas += ["", *_resumo_classificacao(metricas)]
     if "extracao" in metricas:

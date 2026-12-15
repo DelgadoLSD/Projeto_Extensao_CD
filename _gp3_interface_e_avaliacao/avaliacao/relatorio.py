@@ -168,7 +168,8 @@ def _dados(d: Dados) -> list[str]:
     cob = d.metricas.get("cobertura")
     if cob:
         fora = [t for n, t in ((cob["sem_noticia"], f"{cob['sem_noticia']} sem notícia coletada"),
-                               (cob["sem_analise"], f"{cob['sem_analise']} sem análise")) if n]
+                               (cob["sem_analise"], f"{cob['sem_analise']} sem análise"),
+                               (cob.get("sem_texto"), f"{cob.get('sem_texto')} sem texto extraído")) if n]
         linhas.append(("Com gabarito", f"{cob['avaliadas']}, de {cob['referencias']} do arquivo"
                        + (f" (ficaram de fora {' e '.join(fora)})" if fora else "")))
     else:

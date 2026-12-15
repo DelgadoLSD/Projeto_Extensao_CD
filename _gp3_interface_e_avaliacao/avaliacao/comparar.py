@@ -26,7 +26,7 @@ from .. import contrato as c
 from ..integracao import Analise, ErroDeFormato, Noticia, Referencia, grupo1, grupo2, referencias
 from . import extracao, fundamentacao
 from .alinhamento import alinhar
-from .avaliar import (NOTICIAS_PADRAO, RAIZ, _pct, avaliar_com_referencias, gravar_csv,
+from .avaliar import (NOTICIAS_PADRAO, RAIZ, _pct, avaliar_com_referencias, gravar_csv, tem_texto,
                       nova_pasta, rotulos_modelo)
 
 SAIDA_PADRAO = RAIZ / "dados/gp3/comparacao"
@@ -143,7 +143,8 @@ def _execucao(analises: list[Analise], com_texto: set[str]) -> dict:
 def _gabarito(noticias, comuns, refs) -> dict[str, Referencia]:
     """{id da notícia: referência}, só das comparadas que têm classe anotada."""
     al = alinhar(noticias, [Analise(i) for i in comuns], refs)
-    return {p.noticia.id: p.referencia for p in al.pares if p.referencia.classificacao is not None}
+    return {p.noticia.id: p.referencia for p in al.pares
+            if p.referencia.classificacao is not None and tem_texto(p.noticia)}
 
 
 def _por_categoria(gabarito, por_rodada) -> dict:

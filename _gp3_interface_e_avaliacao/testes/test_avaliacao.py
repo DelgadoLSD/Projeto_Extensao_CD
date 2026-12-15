@@ -69,7 +69,7 @@ class TestAlinhamento(unittest.TestCase):
 
 class TestRodada(unittest.TestCase):
     def test_metricas_erros_e_arquivos(self):
-        noticias = [Noticia(x, titulo=x) for x in "abc"]
+        noticias = [Noticia(x, titulo=x, texto="texto") for x in "abc"]
         analises = [Analise("a", REL, modelo="mock-regras"), Analise("b", NAO), Analise("c")]
         refs = [Referencia("a", classificacao=REL), Referencia("b", classificacao=REL),
                 Referencia("c", localidade=("Viçosa",))]  # sem classe: fora da classificação
@@ -81,6 +81,18 @@ class TestRodada(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             salvar(Path(t) / "r", metricas, **planilhas)
             self.assertIn("falso_negativo", (Path(t) / "r/erros.csv").read_text("utf-8-sig"))
+
+    def test_noticia_sem_texto_fica_fora_das_metricas_e_e_contada(self):
+        noticias = [Noticia("a", texto="texto"), Noticia("b", texto="texto"),
+                    Noticia("c", texto="", extraida=False)]
+        analises = [Analise("a", REL), Analise("b", NAO), Analise("c", c.INCONCLUSIVA)]
+        refs = [Referencia(i, classificacao=REL) for i in "abc"]
+        metricas, planilhas = avaliar_com_referencias(noticias, analises, refs)
+        self.assertEqual(metricas["cobertura"]["sem_texto"], 1)
+        self.assertEqual(metricas["cobertura"]["avaliadas"], 3)
+        self.assertEqual(metricas["classificacao"]["total"], 2)
+        self.assertEqual([e["id_noticia"] for e in planilhas["erros"]], ["b"])
+        self.assertIn("falha na extração", resumo({"modelos": ["m / x"], **metricas}))
 
     def test_sem_nada_em_comum_e_erro(self):
         with self.assertRaises(ErroDeFormato):

@@ -3,7 +3,7 @@
 O G3 responde a uma pergunta: **o LLM do G2 é bom em analisar notícias?** O código funciona como um corretor de prova:
 
 1. As **notícias** do G1 são as questões.
-2. O **LLM** do G2 responde. Como ele ainda não existe, um **mock** (análise simulada por palavras-chave) responde no lugar.
+2. O **LLM** do G2 responde. O módulo do G2 já existe (Qwen3 4B, via Ollama). Quando ele não está disponível, um **mock** (análise simulada por palavras-chave) responde no lugar, só para desenvolver e testar.
 3. A **avaliação** corrige as respostas e dá as notas.
 
 ```
@@ -24,7 +24,11 @@ Responder e corrigir são passos separados: dá para corrigir de novo sem rodar 
 | Interface web | Pronta, em HTML (não em Streamlit) |
 | Resultados | Dependem do LLM do G2 e das referências do professor |
 
-> **Nenhuma nota vale ainda.** Todas vêm do mock, que serve só para desenvolver e testar. Além disso, o formato da análise foi tirado dos prompts e do README do G2 e **ainda não foi confirmado com eles** (ver [Pontos a confirmar](#pontos-a-confirmar-com-o-g2)).
+> **Só valem as rodadas reais do G2.** Rodadas do mock (modelo `mock-...`) não medem nenhum LLM, e a interface e o relatório avisam isso. O formato da análise foi confirmado com o G2 no PR #7 (nomes dos campos, classes, categorias e `metadados`).
+>
+> **O gabarito disponível é o do próprio G2** (45 notícias do conjunto de desenvolvimento, só classificação e categorias), não a referência do professor. Ele serve para iterar, e o G2 usou duas dessas notícias (D011 e D017) como base de exemplos do prompt v3.
+>
+> **Notícia sem texto** (`status_extracao = "falha"` ou texto vazio) não vai ao modelo: o G2 devolve `inconclusiva` sem chamá-lo. Por isso ela fica fora de Q1 a Q3 e da comparação, e aparece numa contagem à parte (`cobertura.sem_texto`, no resumo, no relatório e na tela Avaliação).
 >
 > Para medir a Q2, é preciso um gabarito com doença, local e data, que hoje não existe. Se o do professor não trouxer esses campos, o G3 terá que anotar algumas notícias, na tela Anotar da interface.
 
@@ -166,9 +170,9 @@ python -m _gp3_interface_e_avaliacao.executar --analisador gp2 --alvo <modulo>:<
 
 ### Pontos a confirmar com o G2
 
-- Os nomes `id_noticia` e `metadados` e os subcampos dos metadados vêm do README do G2 (seção 3), mas ainda não existem em código.
-- A assinatura da função: o G3 espera `analisar(noticia: dict) -> dict`.
-- A categoria "outros", se o professor confirmar: basta acrescentar em `CATEGORIAS` e `ROTULOS_CATEGORIA`.
+Confirmado pelo G2 (PR #7): nomes dos campos, `id_noticia`, classes e categorias (a categoria "outros" não entra) e os subcampos de `metadados`. O módulo do G2 tem `analisar(noticia, modelo=None, versao_prompt=None)`, que o `analisador.py` chama só com a notícia. O G3 lê `data_hora` e `erro_formato` dos metadados, e `erro_formato` entra na comparação de rodadas.
+
+Ainda em aberto: a categoria "outros", se o professor pedir (basta acrescentar em `CATEGORIAS` e `ROTULOS_CATEGORIA`).
 
 ## Avaliação
 

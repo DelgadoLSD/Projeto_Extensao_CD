@@ -349,6 +349,7 @@ class Dados:
         return {
             "analisadas": len(self._analises(rodada)),
             "tem_referencias": "cobertura" in m,
+            "sem_texto": m.get("cobertura", {}).get("sem_texto", 0),
             "gabarito_da_interface": "cobertura" in m and not self.cfg.referencias,
             "classificacao": m.get("classificacao"),
             "fundamentacao": m["fundamentacao"],

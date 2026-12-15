@@ -381,6 +381,7 @@ async function telaAvaliacao() {
           : achou === 0 ? (total === 1 ? "Não achou a única notícia relevante" : `Não achou nenhuma das ${total} notícias relevantes`)
             : `Achou ${achou} das ${total} notícias relevantes`,
       (alarmes ? `Deu ${plural(alarmes, "alarme falso", "alarmes falsos")}. ` : "Não deu alarme falso. ")
+      + (a.sem_texto ? `${plural(a.sem_texto, "notícia ficou", "notícias ficaram")} de fora por falha na extração do texto. ` : "")
       + `A conta usa ${plural(cl.total, "notícia que tem", "notícias que têm")} gabarito, de ${a.analisadas} analisadas.`
       + (a.gabarito_da_interface ? " O gabarito são as anotações feitas aqui." : "")));
     partes.push(h("dl", { class: "numeros" }, [[rel.recall, "recall das relevantes"], [rel.precisao, "precisão das relevantes"], [cl.f1_macro, "F1 macro"]]
