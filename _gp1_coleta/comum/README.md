@@ -30,7 +30,7 @@ Exemplo completo de uso: [`../rss/coletar.py`](../rss/coletar.py).
 **`extracao.py`**: texto das notícias.
 
 - `extrair_texto(link)`: baixa a página e extrai o texto com a trafilatura. Devolve sempre `{"texto", "status_extracao", "erro"}`.
-- `html_para_texto(html)`: converte um trecho de HTML em texto, para o conteúdo que vem no feed ou na API do WordPress.
+- `html_para_texto(html)`: converte um trecho de HTML em texto, para o conteúdo que vem no feed ou na API do WordPress. Cada parágrafo, título, item de lista ou legenda vira uma linha. Links, negrito e outras marcações no meio da frase não quebram a linha. Em tabelas, cada linha da tabela vira uma linha do texto, com as células separadas por tabulação (no JSON, `"Pátio Savassi\tR$ 23,00\tR$ 23,00"`). A tabulação, e não um separador visível como " | ", foi escolhida porque a conferência de trechos do Grupo 3 a trata como espaço: um trecho citado de uma linha de tabela ("Pátio Savassi R$ 23,00") conta como cópia exata do texto. Até 15/12/2026, links e negrito quebravam a linha, e por isso os textos coletados antes dessa data (no RSS, os do Marcelo Lopes) têm frases cortadas por quebras de linha.
 - `avaliar_texto(texto, link)`: classifica um texto já obtido. Devolve `(status, erro)`: "ok", ou "parcial" quando o texto é curto demais ou igual ao de outra notícia.
 
 **`noticia.py`**: formato de saída.
@@ -51,7 +51,7 @@ dados/<método>/<fonte>/
 - `carregar_vistos(metodo, fonte)` e `salvar_vistos(metodo, fonte, ids)`: registro das notícias já coletadas, para não coletar a mesma notícia duas vezes.
 - `carregar_entregues()` e `chave_texto(texto)`: ids e textos já entregues por todos os métodos, para não entregar a mesma notícia duas vezes.
 - `registrar_descartadas(descartadas, metodo, fonte)`: anota o que não foi entregue.
-- Por enquanto, só o RSS usa essas três funções. O sitemap ainda entrega as notícias sem texto (`falha`) e as cópias.
+- O RSS e a API do WordPress usam essas três funções. O sitemap ainda entrega as notícias sem texto (`falha`) e as cópias.
 - O registro precisa manter o prefixo `vistos_`: o Grupo 3 lê as pastas de dados e ignora os arquivos que começam com ele.
 - Arquivos no formato antigo (até 14/12/2026, tudo solto em `dados/<método>/`) são movidos sozinhos para a pasta da fonte na primeira rodada dela.
 - Para gravar em outra pasta (por exemplo, em testes), definir a variável de ambiente `GP1_DADOS` com o caminho.
