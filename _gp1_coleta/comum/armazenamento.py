@@ -5,19 +5,25 @@ Organização (a pasta dados/ não vai para o git):
     dados/<método>/<fonte>/
         AAAA-MM-DD_HHMMSS.json      as notícias novas de uma rodada de coleta
         vistos_<fonte>.json         ids das notícias dessa fonte já coletadas
+        descartadas_<fonte>.jsonl   notícias que não foram entregues, com o motivo
 
 O registro mantém o prefixo "vistos_" porque o Grupo 3 lê as pastas de dados e ignora os
-arquivos que começam com ele (_gp3_interface_e_avaliacao/integracao/grupo1.py).
+arquivos que começam com ele (_gp3_interface_e_avaliacao/integracao/grupo1.py). As descartadas
+ficam em .jsonl, e não em .json, pelo mesmo motivo: ninguém as lê como se fossem notícias.
 
 Para gravar em outro lugar (por exemplo, em testes), defina a variável de ambiente GP1_DADOS
 com o caminho desejado antes de rodar.
 """
 
+import hashlib
 import json
 import os
 import re
+import time
 import unicodedata
 from pathlib import Path
+
+from _gp1_coleta.comum.noticia import METODOS
 
 RAIZ_REPO = Path(__file__).resolve().parents[2]
 PASTA_DADOS = Path(os.environ.get("GP1_DADOS", RAIZ_REPO / "dados"))
@@ -51,6 +57,24 @@ def _sem_sobrescrever(arquivo):
     return livre
 
 
+def _gravar(arquivo, conteudo):
+    """Grava num temporário e troca no fim: uma interrupção não deixa arquivo pela metade."""
+    temporario = arquivo.with_suffix(".tmp")
+    temporario.write_text(conteudo, encoding="utf-8")
+    for _ in range(5):
+        try:
+            temporario.replace(arquivo)
+            return
+        except PermissionError:  # no Windows, acontece se outro programa estiver lendo o arquivo
+            time.sleep(0.2)
+    # Continua em uso: grava direto, sem a proteção do temporário.
+    arquivo.write_text(conteudo, encoding="utf-8")
+    try:
+        temporario.unlink(missing_ok=True)
+    except PermissionError:
+        pass  # o .tmp que sobrar não atrapalha: é sobrescrito na próxima gravação
+
+
 def carregar_vistos(metodo, fonte):
     """ids das notícias dessa fonte já coletadas em rodadas anteriores."""
     arquivo = _arquivo_vistos(metodo, fonte)
@@ -61,7 +85,7 @@ def carregar_vistos(metodo, fonte):
 
 def salvar_vistos(metodo, fonte, ids):
     """Substitui o registro de ids já coletados dessa fonte."""
-    _arquivo_vistos(metodo, fonte).write_text(json.dumps(sorted(ids)), encoding="utf-8")
+    _gravar(_arquivo_vistos(metodo, fonte), json.dumps(sorted(ids)))
 
 
 def salvar_coleta(noticias, metodo, fonte, quando):
@@ -70,8 +94,56 @@ def salvar_coleta(noticias, metodo, fonte, quando):
     Nunca sobrescreve: se já existir um arquivo com esse nome, acrescenta _2, _3...
     """
     arquivo = _sem_sobrescrever(_pasta(metodo, fonte) / f"{quando:%Y-%m-%d_%H%M%S}.json")
-    arquivo.write_text(json.dumps(noticias, ensure_ascii=False, indent=2), encoding="utf-8")
+    _gravar(arquivo, json.dumps(noticias, ensure_ascii=False, indent=2))
     return arquivo
+
+
+def chave_texto(texto):
+    """Identifica um texto ou título sem diferenciar espaços e quebras de linha (para achar cópias)."""
+    return hashlib.sha1(" ".join(texto.split()).encode("utf-8")).hexdigest()
+
+
+def carregar_entregues():
+    """O que já foi salvo para os outros grupos, por todos os métodos e fontes.
+
+    Devolve (ids, textos): os ids das notícias e {chave do texto: chaves dos títulos que o usaram}.
+    Um arquivo que não dá para ler é ignorado com um aviso, para não parar a coleta.
+    """
+    ids, textos = set(), {}
+    for metodo in METODOS:
+        for arquivo in (PASTA_DADOS / metodo).rglob("*.json"):
+            if arquivo.name.startswith("vistos_"):
+                continue
+            try:
+                for n in json.loads(arquivo.read_text(encoding="utf-8-sig")):
+                    if n["texto"]:
+                        textos.setdefault(chave_texto(n["texto"]), set()).add(chave_texto(n["titulo"] or ""))
+                        ids.add(n["id"])
+            except (OSError, ValueError, TypeError, KeyError, AttributeError) as e:
+                print(f"AVISO: não foi possível ler {arquivo} ({type(e).__name__}); arquivo ignorado")
+    return ids, textos
+
+
+def registrar_descartadas(descartadas, metodo, fonte):
+    """Anota as notícias que não foram entregues (dicts com "id" e "motivo"), uma por linha.
+
+    A mesma notícia com o mesmo motivo é anotada uma vez só, mesmo que se repita em várias rodadas.
+    """
+    if not descartadas:
+        return
+    arquivo = _pasta(metodo, fonte) / f"descartadas_{slug(fonte)}.jsonl"
+    anotadas = set()
+    if arquivo.exists():
+        for linha in arquivo.read_text(encoding="utf-8", errors="replace").split("\n"):
+            try:
+                d = json.loads(linha)
+                anotadas.add((d["id"], d["motivo"]))
+            except (ValueError, TypeError, KeyError):
+                continue  # linha cortada por uma interrupção
+    with open(arquivo, "a", encoding="utf-8") as f:
+        for d in descartadas:
+            if (d["id"], d["motivo"]) not in anotadas:
+                f.write(json.dumps(d, ensure_ascii=False) + "\n")
 
 
 def _migrar_formato_antigo(metodo, fonte, pasta):

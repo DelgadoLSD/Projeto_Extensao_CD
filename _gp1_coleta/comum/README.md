@@ -43,11 +43,15 @@ Exemplo completo de uso: [`../rss/coletar.py`](../rss/coletar.py).
 ```
 dados/<método>/<fonte>/
 ├── AAAA-MM-DD_HHMMSS.json    as notícias novas de uma rodada
-└── vistos_<fonte>.json       ids das notícias dessa fonte já coletadas
+├── vistos_<fonte>.json       ids das notícias dessa fonte já coletadas
+└── descartadas_<fonte>.jsonl notícias que não foram entregues, com o motivo
 ```
 
 - `salvar_coleta(noticias, metodo, fonte, quando)`: salva a rodada em JSON. Nunca sobrescreve um arquivo existente.
 - `carregar_vistos(metodo, fonte)` e `salvar_vistos(metodo, fonte, ids)`: registro das notícias já coletadas, para não coletar a mesma notícia duas vezes.
+- `carregar_entregues()` e `chave_texto(texto)`: ids e textos já entregues por todos os métodos, para não entregar a mesma notícia duas vezes.
+- `registrar_descartadas(descartadas, metodo, fonte)`: anota o que não foi entregue.
+- Por enquanto, só o RSS usa essas três funções. O sitemap ainda entrega as notícias sem texto (`falha`) e as cópias.
 - O registro precisa manter o prefixo `vistos_`: o Grupo 3 lê as pastas de dados e ignora os arquivos que começam com ele.
 - Arquivos no formato antigo (até 14/12/2026, tudo solto em `dados/<método>/`) são movidos sozinhos para a pasta da fonte na primeira rodada dela.
 - Para gravar em outra pasta (por exemplo, em testes), definir a variável de ambiente `GP1_DADOS` com o caminho.

@@ -21,7 +21,8 @@ Para um teste rápido, `--limite 5` processa no máximo 5 notícias novas por fe
 2. Mantém só os links de matéria (no G1, os que têm `/noticia/`), tira o conteúdo publicitário e guarda o título e a data que vêm no feed. A data é convertida para o horário de Brasília.
 3. Separa as notícias que ainda não foram coletadas em rodadas anteriores.
 4. Para cada notícia nova, usa o texto do próprio feed, se ele vier completo. Senão, extrai o texto da página com a trafilatura, esperando 1 s entre acessos ao site.
-5. Salva as notícias novas em JSON, no formato combinado do grupo, e mostra um resumo: quantas notícias havia no feed, quantas eram novas e quantas por status de extração.
+5. Descarta as notícias sem texto e as cópias de outra já entregue, em qualquer rodada, site ou método.
+6. Salva as demais em JSON, no formato combinado do grupo, e mostra um resumo: quantas notícias havia no feed, quantas eram novas, quantas foram entregues e quantas por status.
 
 ## Arquivos
 
@@ -39,11 +40,24 @@ Cada site tem a sua pasta em `dados/rss/` (a pasta `dados/` não vai para o git)
 dados/rss/g1_zona_da_mata/
 ├── 2026-11-25_031828.json        notícias novas de uma rodada
 ├── 2026-11-25_144711.json
-└── vistos_g1_zona_da_mata.json   ids das notícias já coletadas
+├── vistos_g1_zona_da_mata.json   ids das notícias já coletadas
+└── descartadas_g1_zona_da_mata.jsonl   o que não foi entregue, com o motivo
 ```
 
-- Apagar o arquivo `vistos_...` faz a rodada seguinte coletar o feed inteiro de novo.
-- Notícias com `status_extracao` igual a "falha" não entram no registro e são tentadas de novo na rodada seguinte.
+O que acontece com cada notícia:
+
+| Situação | É entregue? | É tentada de novo? |
+|---|---|---|
+| `ok`: veio o texto | sim | não |
+| `parcial`: veio o texto, mas com menos de 300 caracteres | sim, com o aviso em `erro` | não |
+| repetida: mesmo link, ou mesmo título e texto, de outra já entregue | não | não |
+| falha: sem texto (erro no download, bloqueio pelo robots.txt ou página sem texto) | não | sim, na rodada seguinte |
+| falha: mesmo texto de outra notícia, mas com outro título (sinal de que veio um aviso ou o menu do site) | não | sim, na rodada seguinte |
+
+- `descartadas_...jsonl` tem uma linha por notícia e motivo. Uma falha anotada ali pode ter sido entregue depois. O mesmo link já entregue por outro site ou método só é pulado, sem anotação.
+- Para coletar um site do zero, apagar a pasta dele inteira. O que outro site ou método já entregou não volta.
+- Se um arquivo em `dados/` estiver corrompido, a coleta mostra um aviso dizendo qual é e continua.
+- A comparação só enxerga a pasta `dados/` do computador em que a coleta roda.
 
 ## Como incluir outro feed
 
@@ -55,7 +69,7 @@ Acrescentar um item na lista `FONTES`, no arquivo `fontes.py`. O comentário no 
 - O feed não traz o texto completo, só um resumo, então o texto vem da página de cada notícia.
 - O título usado é o do feed, que é a manchete. O da página vem com " | G1" no final e às vezes é diferente.
 - O feed traz conteúdo pago por empresas, com `/especial-publicitario/` no link (4 das 99 notícias na coleta de 25/11/2026). Esses links são excluídos pelo campo `excluir_links` em `fontes.py`.
-- O G1 às vezes republica a mesma matéria com outro link. A repetida aparece com `status_extracao` "parcial" e o erro "texto idêntico ao de outra notícia".
+- O G1 às vezes republica a mesma matéria com outro link. A repetida não é entregue: fica só em `descartadas_...jsonl`. Até 15/12/2026, ela era entregue com `status_extracao` "parcial".
 - O campo `secao` fica vazio, porque a única categoria dos itens do feed é "G1".
 
 ## Resultados
