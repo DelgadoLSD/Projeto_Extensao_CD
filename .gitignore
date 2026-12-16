@@ -29,6 +29,12 @@ modelos/
 # Dados locais (por padrão não versionados — ajustar se o grupo decidir o contrário)
 dados/*
 !dados/README.md
+# Pasta das análises diárias do pipeline (G2): só o .gitkeep é versionado
+!dados/gp2/
+dados/gp2/*
+!dados/gp2/analises_diarias/
+dados/gp2/analises_diarias/*
+!dados/gp2/analises_diarias/.gitkeep
 
 # Sistema / editor
 .DS_Store

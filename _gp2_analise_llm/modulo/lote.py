@@ -21,6 +21,7 @@ interromper e continuar depois. Para refazer do zero, apagar o arquivo.
 import argparse
 import json
 import os
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -48,7 +49,43 @@ def gravar(caminho: Path, respostas: list[dict]) -> None:
     temporario = caminho.with_suffix(".json.tmp")
     with open(temporario, "w", encoding="utf-8") as f:
         json.dump(respostas, f, ensure_ascii=False, indent=2)
+    for _ in range(10):
+        try:
+            os.replace(temporario, caminho)
+            return
+        except PermissionError:  # no Windows, acontece se outro programa (ex.: a interface) estiver lendo
+            time.sleep(0.5)
     os.replace(temporario, caminho)
+
+
+def analisar_pendentes_de(noticias: list[dict], saida: Path, modelo: str, prompt: str,
+                          limite: int | None = None) -> tuple[list[dict], Counter]:
+    """Analisa as notícias que ainda não estão em `saida` e as acrescenta ao arquivo.
+
+    O arquivo é regravado a cada notícia, então uma interrupção não perde o que já foi feito
+    e a próxima execução continua de onde parou. Usada pelo lote e pelo pipeline.
+    """
+    saida.parent.mkdir(parents=True, exist_ok=True)
+    respostas = carregar(saida)
+    feitas = {r["id_noticia"] for r in respostas}
+    pendentes = [n for n in noticias if n.get("id") not in feitas]
+    ja_feitas = len(noticias) - len(pendentes)
+    if limite:
+        pendentes = pendentes[:limite]
+    print(f"{len(noticias)} notícias; {ja_feitas} já analisadas; "
+          f"{len(pendentes)} a analisar agora com {modelo} / {prompt}")
+
+    contagem = Counter()
+    for i, noticia in enumerate(pendentes, 1):
+        r = analisar(noticia, modelo=modelo, versao_prompt=prompt)
+        respostas.append(r)
+        gravar(saida, respostas)
+        meta = r["metadados"]
+        rotulo = "ERRO_FORMATO" if meta["erro_formato"] else r["classificacao"]
+        contagem[rotulo] += 1
+        print(f"[{i}/{len(pendentes)}] {meta['tempo_inferencia_s']:>6.1f}s  {rotulo:<24} "
+              f"{(noticia.get('titulo') or '')[:70]}")
+    return respostas, contagem
 
 
 def main():
@@ -65,29 +102,8 @@ def main():
     if args.indices:
         noticias = [noticias[int(i)] for i in args.indices.split(",")]
 
-    pasta = pasta_da_rodada(args.modelo, args.prompt)
-    pasta.mkdir(parents=True, exist_ok=True)
-    saida = pasta / Path(args.entrada).name
-
-    respostas = carregar(saida)
-    feitas = {r["id_noticia"] for r in respostas}
-    pendentes = [n for n in noticias if n.get("id") not in feitas]
-    ja_feitas = len(noticias) - len(pendentes)
-    if args.limite:
-        pendentes = pendentes[: args.limite]
-    print(f"{len(noticias)} notícias; {ja_feitas} já analisadas; "
-          f"{len(pendentes)} a analisar agora com {args.modelo} / {args.prompt}")
-
-    contagem = Counter()
-    for i, noticia in enumerate(pendentes, 1):
-        r = analisar(noticia, modelo=args.modelo, versao_prompt=args.prompt)
-        respostas.append(r)
-        gravar(saida, respostas)
-        meta = r["metadados"]
-        rotulo = "ERRO_FORMATO" if meta["erro_formato"] else r["classificacao"]
-        contagem[rotulo] += 1
-        print(f"[{i}/{len(pendentes)}] {meta['tempo_inferencia_s']:>6.1f}s  {rotulo:<24} "
-              f"{(noticia.get('titulo') or '')[:70]}")
+    saida = pasta_da_rodada(args.modelo, args.prompt) / Path(args.entrada).name
+    respostas, contagem = analisar_pendentes_de(noticias, saida, args.modelo, args.prompt, args.limite)
 
     print("\nResumo desta execução:", dict(contagem))
     _resumo_de_tempo(respostas)

@@ -1,6 +1,6 @@
-# Coleta agendada
+# Coleta agendada (com a análise do Grupo 2)
 
-Roda a coleta do Grupo 1 de 4 em 4 horas pelo Agendador de Tarefas do Windows. Cada rodada executa os métodos RSS e API do WordPress, um depois do outro, e grava tudo o que eles mostrariam no terminal num registro em `dados/logs/`.
+Roda a coleta do Grupo 1 de 4 em 4 horas pelo Agendador de Tarefas do Windows. Cada rodada executa os métodos RSS e API do WordPress, um depois do outro, e, assim que a coleta termina, a **análise do Grupo 2** sobre as notícias coletadas no dia. Tudo o que as etapas mostrariam no terminal vai para um registro em `dados/logs/`. O fluxo completo está em [`docs/funcionamento_do_pipeline.md`](../../docs/funcionamento_do_pipeline.md).
 
 O sitemap fica de fora por enquanto. Para incluí-lo, basta acrescentar `"sitemap"` na lista `METODOS`, no início do `coleta_agendada.py`.
 
@@ -8,9 +8,10 @@ O sitemap fica de fora por enquanto. Para incluí-lo, basta acrescentar `"sitema
 
 1. Cria uma trava em `dados/logs/`. Se outra rodada ainda estiver em andamento (por exemplo, uma rodada manual), esta desiste e anota isso no registro.
 2. Roda cada método como um programa separado: se um quebrar, o outro roda normalmente.
-3. Grava o registro da rodada em `dados/logs/AAAA-MM-DD_HHMMSS.log` e apaga a trava.
+3. Roda a análise do Grupo 2 (`python -m _gp2_analise_llm.modulo.pendentes`), também como programa separado, mesmo que algum método tenha falhado. Ela classifica as notícias coletadas no dia com o modelo de linguagem e grava em `dados/gp2/analises_diarias/AAAA-MM-DD.json`. Se o Ollama não estiver aberto, a análise fica para a rodada seguinte. Para rodar só a coleta, trocar `ANALISAR_DEPOIS_DA_COLETA` para `False` no início do `coleta_agendada.py`.
+4. Grava o registro da rodada em `dados/logs/AAAA-MM-DD_HHMMSS.log` e apaga a trava.
 
-O código de saída é o número de métodos que terminaram com erro (0 quando tudo deu certo). O Agendador mostra esse número em "Resultado da última execução". Um site que falha dentro de um método (ex.: fora do ar) aparece no registro como "coleta falhou", mas não muda o código de saída: o método continua nos outros sites.
+O código de saída é o número de etapas que terminaram com erro, contando a análise (0 quando tudo deu certo). O Agendador mostra esse número em "Resultado da última execução". Um site que falha dentro de um método (ex.: fora do ar) aparece no registro como "coleta falhou", mas não muda o código de saída: o método continua nos outros sites.
 
 ## Preparação (uma vez)
 
@@ -19,6 +20,13 @@ No PowerShell, na raiz do repositório. É preciso o Python 3.10 ou mais novo, i
 ```
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r _gp1_coleta\requirements.txt
+.venv\Scripts\python.exe -m pip install -r _gp2_analise_llm\requirements.txt
+```
+
+A análise precisa do Ollama ([ollama.com](https://ollama.com)) instalado e aberto, com o modelo baixado:
+
+```
+ollama pull qwen3:4b
 ```
 
 Depois, rode uma vez à mão para conferir que tudo funciona. Essa já é a primeira rodada da coleta:
@@ -27,30 +35,42 @@ Depois, rode uma vez à mão para conferir que tudo funciona. Essa já é a prim
 .venv\Scripts\python.exe _gp1_coleta\agendamento\coleta_agendada.py
 ```
 
-O resultado fica no registro mais recente em `dados\logs\`, e as notícias em `dados\rss\` e `dados\api_wordpress\`.
+O resultado fica no registro mais recente em `dados\logs\`, as notícias em `dados\rss\` e `dados\api_wordpress\`, e as análises em `dados\gp2\analises_diarias\`.
 
 ## Configurar o Agendador de Tarefas
 
+A tarefa roda a coleta e, em seguida, a análise às 0h, 4h, 8h, 12h, 16h e 20h. Não é preciso editar nenhum arquivo: o caminho do projeto é descoberto pela pasta onde os comandos são rodados.
+
 ### Opção 1: pelo PowerShell
 
-Trocar o caminho na primeira linha pelo caminho do repositório e colar tudo no PowerShell:
+Abrir o PowerShell **na raiz do projeto** e colar:
 
 ```powershell
-$repo = "C:\caminho\do\Projeto_Extensao_CD"
+$repo = (Get-Location).Path
 $acao = New-ScheduledTaskAction -Execute "$repo\.venv\Scripts\pythonw.exe" -Argument "`"$repo\_gp1_coleta\agendamento\coleta_agendada.py`""
 $gatilho = New-ScheduledTaskTrigger -Daily -At "00:00"
 $gatilho.Repetition = (New-ScheduledTaskTrigger -Once -At "00:00" -RepetitionInterval (New-TimeSpan -Hours 4) -RepetitionDuration (New-TimeSpan -Days 1)).Repetition
-$opcoes = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 2)
-Register-ScheduledTask -TaskName "Coleta de noticias - Grupo 1" -Action $acao -Trigger $gatilho -Settings $opcoes
+$opcoes = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 3 -Minutes 30)
+Register-ScheduledTask -TaskName "Coleta e analise de noticias - CRIS" -Action $acao -Trigger $gatilho -Settings $opcoes
 ```
 
-A tarefa roda às 0h, 4h, 8h, 12h, 16h e 20h. Ela aparece no Agendador de Tarefas, na Biblioteca do Agendador, com o nome "Coleta de noticias - Grupo 1".
+A tarefa aparece na Biblioteca do Agendador com o nome "Coleta e analise de noticias - CRIS". Se a tarefa antiga, só de coleta, estiver registrada no mesmo computador, ela deve ser removida, senão a coleta roda duas vezes:
+
+```powershell
+Unregister-ScheduledTask -TaskName "Coleta de noticias - Grupo 1" -Confirm:$false
+```
+
+Para desligar o agendamento (os dados em `dados\` não são apagados):
+
+```powershell
+Unregister-ScheduledTask -TaskName "Coleta e analise de noticias - CRIS" -Confirm:$false
+```
 
 ### Opção 2: pela tela do Agendador
 
 Abrir o Agendador de Tarefas e clicar em "Criar Tarefa..." (e não em "Criar Tarefa Básica", que não tem todas as opções):
 
-- **Geral:** nome "Coleta de noticias - Grupo 1". Manter "Executar somente quando o usuário estiver conectado".
+- **Geral:** nome "Coleta e analise de noticias - CRIS". Manter "Executar somente quando o usuário estiver conectado".
 - **Disparadores:** Novo, "Diariamente", início às 00:00:00. Em "Configurações avançadas", marcar "Repetir a tarefa a cada: 4 horas" e "por: 1 dia".
 - **Ações:** Novo, "Iniciar um programa".
   - Programa/script: `C:\caminho\do\Projeto_Extensao_CD\.venv\Scripts\pythonw.exe`
@@ -59,7 +79,7 @@ Abrir o Agendador de Tarefas e clicar em "Criar Tarefa..." (e não em "Criar Tar
 - **Condições:** desmarcar "Iniciar a tarefa somente se o computador estiver ligado na rede elétrica". Essa opção vem marcada e, num notebook, impede a coleta na bateria.
 - **Configurações:**
   - marcar "Executar a tarefa o mais cedo possível após uma inicialização agendada ter sido perdida";
-  - marcar "Interromper a tarefa se ela for executada por mais de: 2 horas";
+  - marcar "Interromper a tarefa se ela for executada por mais de: 3 horas e 30 minutos". A análise é a parte demorada (cerca de 25 segundos por notícia numa GPU como a GTX 1060), e o que ficar para trás é analisado na rodada seguinte;
   - em "Se a tarefa já estiver em execução, a seguinte regra se aplicará", escolher "Não iniciar uma nova instância".
 
 ### Por que `pythonw.exe`
@@ -68,7 +88,7 @@ Abrir o Agendador de Tarefas e clicar em "Criar Tarefa..." (e não em "Criar Tar
 
 ## Acompanhar
 
-- No Agendador de Tarefas, a coluna "Resultado da última execução" mostra `(0x0)` quando a rodada terminou sem erro. Qualquer outro valor indica quantos métodos falharam: ver o registro da rodada.
+- No Agendador de Tarefas, a coluna "Resultado da última execução" mostra `(0x0)` quando a rodada terminou sem erro. Qualquer outro valor indica quantas etapas falharam (métodos de coleta ou a análise): ver o registro da rodada.
 - Os registros ficam em `dados\logs\`, um por rodada. Eles têm o resumo de cada site, com quantas notícias vieram, quantas eram novas e quantas falharam.
 - Para rodar fora de hora, clicar com o botão direito na tarefa e em "Executar".
 - Para pausar, clicar com o botão direito e em "Desabilitar". Para remover, em "Excluir".
@@ -77,5 +97,5 @@ Abrir o Agendador de Tarefas e clicar em "Criar Tarefa..." (e não em "Criar Tar
 
 - **Só um computador roda a coleta.** A pasta `dados/` não vai para o git e cada computador tem o seu próprio registro de notícias já coletadas. Com a coleta agendada em dois computadores, as mesmas notícias seriam coletadas nos dois.
 - **O computador precisa estar ligado e com o usuário conectado** nos horários da coleta. Se uma rodada for perdida (computador desligado ou dormindo), ela roda assim que o computador voltar. O WordPress recupera tudo o que foi publicado desde a última coleta; o RSS recupera o que ainda estiver no feed (no G1, cerca de 11 dias; em outros feeds, bem menos).
-- **Uma rodada interrompida** (ex.: computador desligado no meio) deixa a trava em `dados\logs\`. Ela é ignorada depois de 3 horas, então a rodada seguinte já roda normalmente.
+- **Uma rodada interrompida** (ex.: computador desligado no meio) deixa a trava em `dados\logs\`. Ela é ignorada depois de 4 horas, então a rodada seguinte já roda normalmente.
 - **O registro não é apagado sozinho.** São seis arquivos pequenos por dia; dá para apagar os antigos quando quiser.

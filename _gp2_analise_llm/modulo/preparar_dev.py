@@ -24,7 +24,7 @@ import openpyxl
 
 from . import config
 
-PLANILHA_PADRAO = config.PASTA_DADOS / "conjunto_desenvolvimento_gp2.xlsx"
+PLANILHA_PADRAO = config.RAIZ_GP2 / "dados" / "conjunto_desenvolvimento_gp2.xlsx"  # a planilha versionada no git
 COLUNAS_GABARITO = ["id_noticia", "link", "classificacao", "categorias",
                     "doenca_agravo", "localidade", "data_evento", "evento"]
 

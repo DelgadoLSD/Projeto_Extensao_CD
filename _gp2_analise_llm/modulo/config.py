@@ -45,3 +45,15 @@ RAIZ_GP2 = Path(__file__).resolve().parent.parent
 PASTA_PROMPTS = RAIZ_GP2 / "prompts"
 RAIZ_REPO = RAIZ_GP2.parent
 PASTA_DADOS = RAIZ_REPO / "dados" / "gp2"
+
+# --- Pipeline (ver docs/funcionamento_do_pipeline.md) -----------------------
+# Onde o G1 grava as coletas: a mesma regra do _gp1_coleta/comum/armazenamento.py.
+PASTA_DADOS_G1 = Path(os.environ.get("GP1_DADOS", RAIZ_REPO / "dados"))
+# Métodos de coleta do G1 (pastas dentro de PASTA_DADOS_G1).
+METODOS_G1 = ("rss", "api_wordpress", "sitemap")
+# Onde o pipeline grava as análises de produção: um arquivo por dia (AAAA-MM-DD.json).
+# Fica separada de experimentos/ (testes) e de dados/gp3/ (pasta da interface do G3).
+PASTA_ANALISES_PIPELINE = Path(os.environ.get("GP2_SAIDA_PIPELINE", RAIZ_REPO / "dados" / "gp2" / "analises_diarias"))
+# Quantos dias anteriores ao de hoje o pipeline também analisa (0 = só as coletas de hoje).
+# Aumente para recuperar coletas que ficaram sem análise (ex.: computador desligado).
+DIAS_PARA_TRAS = int(os.environ.get("GP2_DIAS_PARA_TRAS", "0"))
