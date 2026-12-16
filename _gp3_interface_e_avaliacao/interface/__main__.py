@@ -16,7 +16,7 @@ from pathlib import Path
 
 from ..analisador import obter_analisador
 from ..integracao import ErroDeFormato
-from .dados import Config, Dados
+from .dados import RAIZ, Config, Dados
 from .servidor import criar_servidor
 
 
@@ -35,6 +35,8 @@ def main(argv=None) -> None:
     p.add_argument("--referencias", type=Path, help="gabarito, para a tela de avaliação")
     p.add_argument("--analisador", choices=["mock", "gp2"], help="quem analisa os links colados")
     p.add_argument("--alvo", help="função do G2, no formato modulo:funcao")
+    p.add_argument("--analises", type=Path, default=RAIZ / "dados" / "gp2" / "analises_diarias",
+                   help="pasta das análises do G2 (padrão: dados/gp2/analises_diarias, uma por dia)")
     p.add_argument("--porta", type=int, default=8000)
     p.add_argument("--rede", action="store_true",
                    help="aceita outros aparelhos da mesma rede, como o celular (não pede senha)")
@@ -42,7 +44,7 @@ def main(argv=None) -> None:
     a = p.parse_args(argv)
 
     try:
-        dados = Dados(Config(obter_analisador(a.analisador, alvo=a.alvo), a.noticias, a.referencias))
+        dados = Dados(Config(obter_analisador(a.analisador, alvo=a.alvo), a.noticias, a.referencias, analises=a.analises))
         servidor = criar_servidor(dados, "0.0.0.0" if a.rede else "127.0.0.1", a.porta)
     except (ErroDeFormato, ValueError, ImportError, OSError) as erro:
         p.exit(1, f"erro: {erro}\n")

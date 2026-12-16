@@ -63,6 +63,7 @@ class Config:
     noticias: Path | None = None  # None: tudo o que o G1 coletou (grupo1.PASTAS)
     referencias: Path | None = None
     pasta: Path = RAIZ / "dados/gp3"
+    analises: Path | None = None  # pasta das análises; None: pasta/analises
 
 
 class Dados:
@@ -144,7 +145,7 @@ class Dados:
         return nome + (f" ({modelo})" if modelo else "")
 
     def _arquivos(self) -> dict[str, Path]:
-        return {p.stem: p for p in (self.cfg.pasta / "analises").glob("*.json")}
+        return {p.stem: p for p in (self.cfg.analises or self.cfg.pasta / "analises").glob("*.json")}
 
     def _analises(self, rodada: str) -> list[Analise]:
         # O nome só serve de chave: nunca vira caminho de arquivo.

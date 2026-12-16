@@ -89,37 +89,19 @@ Por padrão, a análise cobre só as coletas do dia. Para recuperar dias que fic
 
 ### 3. Interface (Grupo 3)
 
-A interface liga notícia e análise pelo identificador (`id` da notícia e `id_noticia` da análise) e mostra cada arquivo de análise como uma rodada.
-
-**Hoje**, ela lê `dados/gp3/analises/`, onde está `qwen3-4b_v3.json`: uma cópia das análises dos experimentos sobre as amostras do G1, com o mesmo modelo e prompt.
-
-**Para passar a mostrar as análises do pipeline**, o G3 precisa acrescentar uma vez a opção `--analises` à interface (4 linhas, testadas numa cópia do projeto; os 154 testes do G3 continuam passando):
-
-- em `_gp3_interface_e_avaliacao/interface/dados.py`:
-  ```python
-  @dataclass
-  class Config:
-      ...
-      pasta: Path = RAIZ / "dados/gp3"
-      analises: Path | None = None  # None: pasta/analises
-
-  # no método _arquivos:
-  return {p.stem: p for p in (self.cfg.analises or self.cfg.pasta / "analises").glob("*.json")}
-  ```
-- em `_gp3_interface_e_avaliacao/interface/__main__.py`:
-  ```python
-  p.add_argument("--analises", type=Path, help="pasta das análises (padrão: dados/gp3/analises)")
-  ...
-  Config(obter_analisador(a.analisador, alvo=a.alvo), a.noticias, a.referencias, analises=a.analises)
-  ```
-
-Depois disso, a interface mostra as análises diárias com:
+A interface lê as análises de `dados/gp2/analises_diarias/` e mostra cada dia como uma rodada. Ela liga notícia e análise pelo identificador (`id` da notícia e `id_noticia` da análise) e lê as notícias coletadas pelo G1 sozinha. As coletas e análises novas aparecem ao recarregar a página.
 
 ```
-python -m _gp3_interface_e_avaliacao.interface --analises dados/gp2/analises_diarias
+python -m _gp3_interface_e_avaliacao.interface
 ```
 
-Cada dia vira uma rodada. Para que esse seja o padrão, basta importar `RAIZ` no `__main__.py` (`from .dados import Config, Dados, RAIZ`) e usar `default=RAIZ / "dados" / "gp2" / "analises_diarias"` na opção.
+Para ver outra pasta de análises, a opção `--analises`. Por exemplo, as análises feitas durante os experimentos sobre as amostras do G1, que ficam em `dados/gp3/analises/`:
+
+```
+python -m _gp3_interface_e_avaliacao.interface --analises dados/gp3/analises
+```
+
+Detalhes em [`_gp3_interface_e_avaliacao/README.md`](../_gp3_interface_e_avaliacao/README.md).
 
 ## Cuidados
 

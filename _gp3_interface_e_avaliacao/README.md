@@ -97,7 +97,7 @@ Abre em `http://localhost:8000`. Antes, é preciso gerar pelo menos uma rodada c
 | Detalhe | Mostra a análise ao lado do texto, com os trechos citados destacados, e passa para a notícia anterior ou a próxima da lista. Quem lê confirma a análise ou corrige os campos, e a notícia passa a constar como revisada |
 | Desempenho | Compara o que a IA disse com o que foi respondido nas revisões: acertos por classe, precisão, revocação e F1, acertos por período, informações mais corrigidas e a lista de erros |
 
-- **Opções:** `--referencias` (gabarito), `--noticias` (arquivo ou pasta do G1), `--analisador gp2 --alvo modulo:funcao` (quem analisa os links), `--porta`, `--sem-navegador`.
+- **Opções:** `--analises` (pasta das análises; padrão: `dados/gp2/analises_diarias`, as análises diárias do pipeline), `--referencias` (gabarito), `--noticias` (arquivo ou pasta do G1), `--analisador gp2 --alvo modulo:funcao` (quem analisa os links), `--porta`, `--sem-navegador`.
 - **De onde vêm as notícias:** sem `--noticias`, das amostras do G1 e de tudo o que há em `dados/rss`, `dados/api_wordpress` e `dados/sitemap`. Coletas e rodadas novas aparecem ao recarregar a página. O rodapé da lista diz quantas notícias ainda não foram analisadas.
 - **Várias rodadas:** a tela Notícias junta todas. Se uma notícia tiver mais de uma análise, vale a da rodada mais nova; as do mock só aparecem se não houver nenhuma de verdade.
 - **Período:** as setas dos dois lados do gráfico (ou as do teclado) vão para o período anterior e o seguinte que têm notícia. Clicar no nome do período ou em "Escolher datas" abre o calendário, que marca os dias com notícia. A semana vai de domingo a sábado e mostra o número da semana epidemiológica.
