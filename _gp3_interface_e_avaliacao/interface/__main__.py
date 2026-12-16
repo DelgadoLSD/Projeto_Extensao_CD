@@ -15,7 +15,6 @@ import webbrowser
 from pathlib import Path
 
 from ..analisador import obter_analisador
-from ..avaliacao.avaliar import NOTICIAS_PADRAO
 from ..integracao import ErroDeFormato
 from .dados import Config, Dados
 from .servidor import criar_servidor
@@ -32,7 +31,7 @@ def ip_na_rede() -> str:
 
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--noticias", type=Path, default=NOTICIAS_PADRAO)
+    p.add_argument("--noticias", type=Path, help="arquivo ou pasta do G1 (padrão: as amostras e tudo o que há em dados/)")
     p.add_argument("--referencias", type=Path, help="gabarito, para a tela de avaliação")
     p.add_argument("--analisador", choices=["mock", "gp2"], help="quem analisa os links colados")
     p.add_argument("--alvo", help="função do G2, no formato modulo:funcao")

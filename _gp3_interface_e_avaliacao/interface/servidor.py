@@ -17,6 +17,9 @@ ESTATICO = Path(__file__).parent / "estatico"
 ARQUIVOS = {  # só estes são servidos
     "/": ("index.html", "text/html; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+    "/periodo.js": ("periodo.js", "text/javascript; charset=utf-8"),
+    "/noticias.js": ("noticias.js", "text/javascript; charset=utf-8"),
+    "/noticia.js": ("noticia.js", "text/javascript; charset=utf-8"),
     "/estilo.css": ("estilo.css", "text/css; charset=utf-8"),
 }
 CORPO_MAXIMO = 1_000_000  # bytes
@@ -44,7 +47,7 @@ class Pedido(BaseHTTPRequestHandler):
             return
         rotas = {
             "/api/rodadas": lambda: d.rodadas(),
-            "/api/noticias": lambda: d.lista(q["rodada"]),
+            "/api/noticias": lambda: d.lista(q.get("rodada")),
             "/api/noticia": lambda: d.noticia(q["rodada"], q["id"]),
             "/api/avaliacao": lambda: d.avaliacao(q["rodada"]),
             "/api/eventos": lambda: d.eventos(q["rodada"]),
@@ -76,6 +79,10 @@ class Pedido(BaseHTTPRequestHandler):
             d.julgar(corpo["rodada"], corpo["id"], corpo.get("valor", ""), corpo.get("comentario", ""))
             return {"ok": True}
 
+        def desfazer_revisao():
+            d.desfazer_revisao(corpo["id"])
+            return {"ok": True}
+
         def julgar_evento():
             d.julgar_evento(corpo["rodada"], corpo["id"], corpo["referencia"], corpo["llm"], corpo["valor"])
             return {"ok": True}
@@ -86,6 +93,8 @@ class Pedido(BaseHTTPRequestHandler):
 
         rotas = {"/api/julgamento": julgar, "/api/analisar": analisar,
                  "/api/evento": julgar_evento,
+                 "/api/revisao": lambda: {"revisao": d.revisar(corpo["rodada"], corpo["id"], corpo)},
+                 "/api/revisao/desfazer": desfazer_revisao,
                  "/api/anotacao": lambda: d.anotar(corpo["id"], corpo)}
         self._responder(rotas.get(urlsplit(self.path).path))
 
@@ -120,6 +129,9 @@ class Pedido(BaseHTTPRequestHandler):
             self._erro(422, str(erro), coleta=True)
         except ErroDeFormato as erro:
             self._erro(400, str(erro))
+        except PermissionError as erro:  # no Windows, o Excel não deixa trocar um arquivo que ele abriu
+            nome = Path(erro.filename2 or erro.filename or "").name
+            self._erro(409, f"O arquivo {nome} está aberto em outro programa. Feche-o e tente de novo.")
         except Exception:  # noqa: BLE001 - o servidor não pode cair por causa de um pedido
             traceback.print_exc()
             self._erro(500, "Algo deu errado. Veja a mensagem no terminal.")

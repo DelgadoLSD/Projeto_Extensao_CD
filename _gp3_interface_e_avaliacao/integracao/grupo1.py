@@ -17,6 +17,8 @@ MAPA = {
     "data_publicacao": "data_publicacao",
     "status": "status_extracao",
 }
+# Onde o G1 deixa as notícias: as amostras do repositório e o que foi coletado neste computador.
+PASTAS = ("_gp1_coleta/amostras", "dados/rss", "dados/api_wordpress", "dados/sitemap")
 STATUS = ("ok", "parcial", "falha")
 STATUS_FALHA = "falha"  # valor do status quando o texto não foi extraído
 
@@ -48,15 +50,23 @@ def ler_brutas(caminho: Path) -> list[dict]:
 
     Aceita um arquivo ou uma pasta; na pasta, ignora os registros `vistos_*`.
     """
+    return [n for arq in arquivos_de_noticias(caminho) for n in _ler_arquivo(arq)]
+
+
+def arquivos_de_noticias(caminho: Path) -> list[Path]:
     caminho = Path(caminho)
-    arquivos = [caminho] if caminho.is_file() else sorted(
+    return [caminho] if caminho.is_file() else sorted(
         p for p in caminho.rglob("*.json") if not p.name.startswith("vistos_"))
-    brutas = []
-    for arq in arquivos:
-        novas = ler_json(arq)
-        _conferir(novas, arq)
-        brutas += novas
+
+
+def _ler_arquivo(arquivo: Path) -> list[dict]:
+    brutas = ler_json(arquivo)
+    _conferir(brutas, arquivo)
     return brutas
+
+
+def carregar_arquivo(arquivo: Path) -> list[Noticia]:
+    return [converter(n) for n in _ler_arquivo(arquivo)]
 
 
 def _conferir(brutas: list[dict], arquivo: Path) -> None:

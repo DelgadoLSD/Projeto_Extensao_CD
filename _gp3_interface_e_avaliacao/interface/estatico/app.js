@@ -40,8 +40,10 @@ async function pedir(caminho, parametros = {}, corpo) {
   return dado;
 }
 
-const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+const milhar = (n) => n.toLocaleString("pt-BR");
+const plural = (n, um, varios) => `${milhar(n)} ${n === 1 ? um : varios}`;
 const pct = (v) => (v == null ? "–" : Math.round(v * 100) + "%");
+const enumerar = (vs) => new Intl.ListFormat("pt-BR").format(vs);
 const diaCurto = (iso) => iso.slice(8, 10) + "/" + iso.slice(5, 7);
 const diaLongo = (iso) => diaCurto(iso) + "/" + iso.slice(0, 4);
 const semAcento = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -54,6 +56,105 @@ const quadrado = (s, extra = "") => h("span", { class: `q ${s} ${extra}`, "aria-
 const classe = (c) => h("span", { class: "classe " + sigla(c) }, quadrado(sigla(c)), ROTULO[sigla(c)]);
 const hrefNoticia = (rodada, id) => `#/noticia/${encodeURIComponent(rodada)}/${encodeURIComponent(id)}`;
 const linkSeguro = (l) => (/^https?:\/\//i.test(l || "") ? l : null);
+
+const SVG = "http://www.w3.org/2000/svg";
+function svg(tag, atributos, ...filhos) {
+  const e = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v);
+  e.append(...filhos);
+  return e;
+}
+
+const ICONES = {
+  esquerda: "M14.5 5.5 8 12l6.5 6.5", direita: "M9.5 5.5 16 12l-6.5 6.5", baixo: "M5.5 9.5 12 16l6.5-6.5", fechar: "M6.5 6.5l11 11M17.5 6.5l-11 11",
+  busca: "M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.3 15.3 20 20", fora: "M8 6.5h9.5V16M17.5 6.5 7 17",
+  calendario: "M6.5 5.5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2zM4.5 10h15M8.5 3.5v4M15.5 3.5v4",
+  sol: "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4",
+  lua: "M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z",
+};
+const icone = (nome) => svg("svg", { viewBox: "0 0 24 24", class: "icone " + nome, "aria-hidden": "true" }, svg("path", { d: ICONES[nome] }));
+
+/** O símbolo do CRIS com só os quadrados de algumas classes acesos. */
+const simbolo = (acesos) => svg("svg", { viewBox: "0 0 34 34", class: "simbolo", "aria-hidden": "true" },
+  ...[["n", 0, 24], ["n", 12, 24], ["n", 24, 24], ["n", 12, 12], ["i", 24, 12], ["r", 24, 0]].map(([s, x, y]) =>
+    svg("rect", { x, y, width: 10, height: 10, rx: 2, class: `q-${s}${acesos.includes(s) ? "" : " apagado"}` })));
+
+/** O selo de revisão: dois quadrados do CRIS, um deles girado. Cheio e com o visto, a notícia já foi revisada. */
+function selo(revisada) {
+  const nome = revisada ? "Revisada" : "Ainda não revisada";
+  const quadrados = (parte) => svg("g", { class: parte }, ...[0, 45].map((giro) => svg("rect", { x: 5, y: 5, width: 14, height: 14, rx: 3, transform: `rotate(${giro} 12 12)` })));
+  return svg("svg", { viewBox: "0 0 24 24", class: "selo" + (revisada ? " feito" : ""), role: "img", "aria-label": nome }, svg("title", {}, nome),
+    quadrados("borda"), quadrados("miolo"), svg("path", { d: "M8.3 12.3 11 15l4.8-5.6" }));
+}
+
+const cartao = (atributos, ...filhos) => h("section", { class: "cartao", ...atributos }, ...filhos);
+
+/** Põe em um grupo de opções um fundo que desliza até a escolhida. Devolve a função que o move. */
+function comPilula(trilho) {
+  const pilula = h("span", { class: "pilula", "aria-hidden": "true" });
+  let pronta = false;
+  trilho.prepend(pilula);
+  function mover(animar = true) {
+    const antes = pronta && pilula.getBoundingClientRect(); // onde ela está na tela, mesmo no meio de um deslize
+    const alvo = trilho.querySelector('[aria-pressed="true"], [aria-current]');
+    pilula.hidden = !alvo;
+    if (!alvo?.offsetWidth) return;
+    const { offsetLeft: x, offsetTop: y, offsetWidth: largura, offsetHeight: altura } = alvo, fim = `translate(${x}px, ${y}px)`;
+    for (const a of pilula.getAnimations()) a.cancel();
+    for (const [k, v] of Object.entries({ transform: fim, width: largura + "px", height: altura + "px" })) pilula.style.setProperty(k, v);
+    pronta = true;
+    if (!antes?.width || !animar || calmo()) return; // na primeira vez e ao mudar o tamanho da tela, só aparece no lugar
+    const agora = pilula.getBoundingClientRect(), [dx, dy] = [antes.left - agora.left, antes.top - agora.top];
+    if (Math.abs(dx) + Math.abs(dy) + Math.abs(antes.width - largura) < 1) return;
+    // Só transform: o navegador desliza isto por conta própria, sem travar enquanto a tela nova é montada.
+    pilula.animate([{ transform: `translate(${x + dx}px, ${y + dy}px) scale(${antes.width / largura}, ${antes.height / altura})` }, { transform: fim }],
+      { duration: 400, easing: "cubic-bezier(.25, 1, .35, 1)" });
+  }
+  new ResizeObserver(() => mover(false)).observe(trilho);
+  return mover;
+}
+
+/** Caixa que abre embaixo de um botão. Fecha com Esc, com um clique fora ou por quem a montou. */
+function flutuante(botao, montar, lado = "esquerda") {
+  const el = h("div", { class: "flutuante " + lado, hidden: true });
+  const fora = (e) => { if (!el.contains(e.target) && !botao.contains(e.target)) fechar(); };
+  const tecla = (e) => { if (e.key === "Escape") { e.stopPropagation(); fechar(); botao.focus(); } };
+  const ouvir = (como) => { document[como]("pointerdown", fora); document[como]("keydown", tecla, true); };
+  function fechar() {
+    if (el.hidden) return;
+    el.hidden = true;
+    botao.setAttribute("aria-expanded", "false");
+    ouvir("removeEventListener");
+  }
+  botao.setAttribute("aria-expanded", "false");
+  botao.addEventListener("click", () => {
+    if (!el.hidden) { fechar(); return; }
+    el.replaceChildren(montar());
+    el.hidden = false;
+    botao.setAttribute("aria-expanded", "true");
+    el.scrollIntoView({ block: "nearest", behavior: "smooth" }); // perto do fim da janela, abriria fora da vista
+    ouvir("addEventListener");
+  });
+  return { el, fechar };
+}
+
+/** Recado no pé da página, com um botão para voltar atrás. Some sozinho ou quando a tela muda. */
+let recado = null;
+function avisar(texto, acao, nome = "Desfazer") {
+  recado?.remove();
+  const este = recado = h("div", { class: "recado", role: "status" }, h("span", {}, texto),
+    acao && h("button", { type: "button", class: "ligacao", onclick: () => { este.remove(); acao(); } }, nome));
+  document.body.append(este);
+  setTimeout(() => este.remove(), 7000);
+}
+
+const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Entra deslizando: 1 vem da direita, -1 da esquerda. */
+function deslizarPara(el, sentido) {
+  if (!sentido || calmo()) return;
+  el.animate([{ opacity: 0, transform: `translateX(${sentido * 32}px)` }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.32, .72, 0, 1)" });
+}
 
 function cabeca(titulo, guia) {
   return h("div", { class: "pilha" }, h("h1", {}, titulo), guia && h("p", { class: "guia" }, guia));
@@ -79,9 +180,9 @@ function seletor(id, rotulo, rodadas, atual, mudar) {
 async function carregarRodadas() {
   const { rodadas, com_erro } = await pedir("rodadas");
   if (!rodadas.length) {
-    return { vazio: [cabeca("Nenhuma análise ainda", "Gere a primeira rodada. No terminal, na raiz do projeto:"),
+    return { vazio: [cartao({}, cabeca("Nenhuma análise ainda", "Gere a primeira rodada. No terminal, na raiz do projeto:"),
       h("p", { class: "codigo" }, h("code", {}, "python -m _gp3_interface_e_avaliacao.executar")),
-      ...avisosDeErro(com_erro)] };
+      ...avisosDeErro(com_erro))] };
   }
   const atual = rodadas.find((r) => r.id === guardado.ler("rodada")) || rodadas[0];
   return { rodadas, atual, com_erro };
@@ -90,206 +191,17 @@ async function carregarRodadas() {
 const avisosDeErro = (lista) => lista.map((x) =>
   h("p", { class: "erro" }, `A rodada ${x.id} não pôde ser lida: ${x.erro}`));
 
-function barraDaRodada({ rodadas, atual, com_erro }) {
+function barraDaRodada({ rodadas, atual, com_erro }, ...aoLado) {
   return h("div", { class: "pilha" },
     h("div", { class: "rodada" },
       seletor("rodada", "Rodada", rodadas, atual.id, (id) => { guardado.por("rodada", id); navegar(); }),
-      atual.simulada && h("span", { class: "nota" }, "Análise simulada: ainda não vale como resultado.")),
+      atual.simulada && h("span", { class: "nota" }, "Análise simulada: ainda não vale como resultado."), aoLado),
     avisosDeErro(com_erro));
-}
-
-// ---- Notícias ---------------------------------------------------------------
-
-const FILTROS = [
-  ["rev", "Para revisar", (c) => c !== "n"], ["r", "Relevantes", (c) => c === "r"],
-  ["i", "Inconclusivas", (c) => c === "i"], ["n", "Não relevantes", (c) => c === "n"],
-  ["todas", "Todas", () => true],
-];
-const LIMITE = 9;
-// Fica fora da tela para continuar valendo na volta de uma notícia.
-const filtro = { rodada: null, classe: "rev", periodo: null, busca: "", tudo: false };
-
-/** Dias (ou semanas, se forem muitos dias) do primeiro ao último, com as notícias de cada um. */
-function periodos(noticias) {
-  const dias = noticias.map((n) => n.dia).filter(Boolean).sort();
-  if (!dias.length) return [];
-  const DIA = 864e5, t = (d) => Date.parse(d + "T00:00:00Z"), iso = (x) => new Date(x).toISOString().slice(0, 10);
-  const passo = (t(dias.at(-1)) - t(dias[0])) / DIA > 44 ? 7 : 1;
-  const inicio = t(dias[0]), saida = [];
-  for (let x = inicio; x <= t(dias.at(-1)); x += passo * DIA) {
-    saida.push({ chave: iso(x), fim: iso(x + (passo - 1) * DIA), semana: passo > 1, noticias: [] });
-  }
-  for (const n of noticias) if (n.dia) saida[Math.floor((t(n.dia) - inicio) / DIA / passo)].noticias.push(n);
-  return saida;
-}
-
-async function telaNoticias() {
-  const base = await carregarRodadas();
-  if (base.vazio) return base.vazio;
-  const { noticias, sem_noticia } = await pedir("noticias", { rodada: base.atual.id });
-  if (filtro.rodada !== base.atual.id) Object.assign(filtro, { rodada: base.atual.id, periodo: null, tudo: false });
-
-  const conta = (c) => noticias.filter((n) => sigla(n.classe) === c).length;
-  const [rel, inc, inv] = [conta("r"), conta("i"), conta("x")];
-  const cols = periodos(noticias);
-  const semData = noticias.filter((n) => !n.dia).length;
-  const maior = Math.max(1, ...cols.map((c) => c.noticias.length));
-  const cabe = matchMedia("(max-width: 760px)").matches ? 24 : 28;
-  const lado = Math.max(4, Math.min(cabe, Math.floor(420 / maior) - 3));
-
-  const colunas = h("div", { class: "colunas", role: "group", "aria-label": "Notícias por data", vars: { "--lado": lado + "px" } });
-  const filtros = h("div", { class: "opcoes", role: "group", "aria-label": "Filtrar por classe" });
-  const total = h("h2", { "aria-live": "polite" });
-  const lista = h("ul", { class: "lista" });
-  const rodape = h("div", {});
-  const busca = h("input", { id: "busca", type: "search", value: filtro.busca,
-    oninput: (e) => { filtro.busca = e.target.value; filtro.tudo = false; desenhar(); } });
-
-  // Botões criados uma vez só: redesenhá-los a cada clique tiraria o foco do teclado.
-  const botoesCurva = cols.map((col) => {
-    const ordem = { n: 0, x: 1, i: 2, r: 3 };
-    const qs = [...col.noticias].sort((a, b) => ordem[sigla(a.classe)] - ordem[sigla(b.classe)])
-      .map((n) => ({ n, el: quadrado(sigla(n.classe)) }));
-    const quando = col.semana ? `de ${diaCurto(col.chave)} a ${diaCurto(col.fim)}` : diaCurto(col.chave);
-    const el = h("button", { type: "button", class: "coluna",
-      "aria-label": `${quando}: ${plural(qs.length, "notícia", "notícias")}`,
-      onclick: () => { filtro.periodo = filtro.periodo === col.chave ? null : col.chave; filtro.tudo = false; desenhar(); } },
-      h("span", { class: "torre" }, qs.map((q) => q.el)),
-      col.semana ? diaCurto(col.chave) : String(Number(col.chave.slice(8))));
-    return { col, qs, el, quando };
-  });
-  colunas.append(...botoesCurva.map((b) => b.el));
-  const botoesFiltro = FILTROS.map(([chave, nome, ok]) => {
-    const el = h("button", { type: "button", class: "opcao",
-      onclick: () => { filtro.classe = chave; filtro.tudo = false; desenhar(); } },
-      chave.length === 1 && quadrado(chave),
-      `${nome} ${noticias.filter((n) => ok(sigla(n.classe))).length}`);
-    return { chave, el };
-  });
-  filtros.append(...botoesFiltro.map((b) => b.el));
-
-  function desenhar() {
-    const ok = FILTROS.find((f) => f[0] === filtro.classe)[2];
-    const escolhido = botoesCurva.find((b) => b.col.chave === filtro.periodo);
-    const q = semAcento(filtro.busca.trim());
-    const visiveis = noticias.filter((n) => ok(sigla(n.classe))
-      && (!escolhido || escolhido.col.noticias.includes(n))
-      && (!q || semAcento([n.titulo, ...n.doenca, ...n.local].join(" ")).includes(q)));
-
-    for (const b of botoesFiltro) b.el.setAttribute("aria-pressed", b.chave === filtro.classe);
-    for (const b of botoesCurva) {
-      b.el.setAttribute("aria-pressed", b === escolhido);
-      for (const { n, el } of b.qs) el.classList.toggle("fora", !ok(sigla(n.classe)) || Boolean(escolhido && b !== escolhido));
-    }
-    total.textContent = plural(visiveis.length, "notícia", "notícias")
-      + (filtro.classe === "rev" ? " para revisar" : "")
-      + (escolhido ? (escolhido.col.semana ? ", " : " em ") + escolhido.quando : "");
-    lista.replaceChildren(...visiveis.slice(0, filtro.tudo ? undefined : LIMITE).map((n) =>
-      h("li", {}, h("a", { href: hrefNoticia(base.atual.id, n.id) }, quadrado(sigla(n.classe)),
-        h("span", { class: "pilha" }, h("span", { class: "manchete" }, n.titulo || "(sem título)"),
-          h("span", { class: "linha nota" }, h("span", { class: "classe " + sigla(n.classe) }, ROTULO[sigla(n.classe)]),
-            h("span", {}, [n.dia && diaCurto(n.dia), n.doenca.join(", "), n.local.join(", "), n.categorias.join(", ")]
-              .filter(Boolean).join(" · "))))))));
-    rodape.replaceChildren(
-      !visiveis.length ? h("p", {}, "Nenhuma notícia encontrada. Tente outra palavra, outro dia ou outra classe.")
-        : !filtro.tudo && visiveis.length > LIMITE ? h("button", { type: "button", class: "botao",
-          onclick: () => { filtro.tudo = true; desenhar(); lista.children[LIMITE].querySelector("a").focus(); } }, "Mostrar todas")
-          : "");
-  }
-  desenhar();
-
-  const faixa = cols.length && (cols[0].chave === cols.at(-1).fim ? `Dia ${diaLongo(cols[0].chave)}.`
-    : `De ${diaLongo(cols[0].chave)} a ${diaLongo(cols.at(-1).fim)}.`);
-  return [
-    barraDaRodada(base),
-    cabeca(rel ? plural(rel, "notícia pede atenção", "notícias pedem atenção") : "Nenhuma notícia pede atenção",
-      `O modelo leu ${plural(noticias.length, "notícia", "notícias")}`
-      + (inc ? ` e ficou em dúvida sobre ${inc}` : "") + (inv ? `. Em ${inv}, não deu resposta válida` : "")
-      + ". A decisão é de quem revisa."),
-    h("div", { class: "pilha" },
-      cols.length > 0 && h("figure", { class: "pilha" }, h("div", { class: "curva" }, colunas),
-        h("figcaption", { class: "nota" }, `${faixa} Cada quadrado é uma notícia. Toque ${cols[0].semana ? "numa semana" : "num dia"} para filtrar.`
-          + (semData ? ` ${plural(semData, "notícia não tem", "notícias não têm")} data.` : ""))),
-      filtros),
-    h("div", { class: "pilha" },
-      h("div", { class: "lista-topo" }, total, h("div", { class: "campo" }, h("label", { for: "busca" }, "Buscar título, doença ou local"), busca)),
-      lista, rodape,
-      sem_noticia > 0 && h("p", { class: "nota" }, `${plural(sem_noticia, "análise ficou", "análises ficaram")} de fora: a notícia não está no arquivo de notícias.`)),
-  ];
-}
-
-// ---- Detalhe ----------------------------------------------------------------
-
-const SITUACAO = { literal: "está no texto", no_titulo: "está no título", aproximada: "parecido com o texto, mas não idêntico", nao_encontrada: "não está no texto" };
-const JULGAMENTOS = [["sustentada", "Sim"], ["parcial", "Em parte"], ["nao_sustentada", "Não"]];
-
-async function telaNoticia(rodada, id) {
-  const n = await pedir("noticia", { rodada, id });
-  const irPara = (i) => {
-    const m = document.getElementById("e" + i);
-    m.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    m.focus({ preventScroll: true });
-  };
-
-  const vistos = new Set();
-  const paragrafos = n.paragrafos.map((p) => h("p", {}, p.map(({ t, n: i }, k) => {
-    if (!i) return t;
-    const ultimo = p[k + 1]?.n !== i;
-    const primeiro = !vistos.has(i) && vistos.add(i);
-    return h("mark", { id: primeiro ? "e" + i : null, tabindex: primeiro ? "-1" : null }, t, ultimo && h("sup", {}, "⁠ " + i));
-  })));
-
-  const fora = (campo, v) => (n.fora_do_texto.includes(`${campo}: ${v}`) ? `${v} (não está no texto)` : v);
-  const lista = (vs, campo) => vs.length ? vs.map((v) => (campo ? fora(campo, v) : v)).join(", ") : "Não informado";
-  const todas = n.evidencias.every((e) => e.situacao === "literal");
-  const campos = [
-    ["Classe sugerida", classe(n.classe)], ["Evento", n.evento || "Não informado"],
-    ["Doença ou agravo", lista(n.doenca, "doenca_agravo"), 1], ["Local", lista(n.local, "localidade"), 1],
-    ["Data do evento", n.data_evento ? fora("data_evento", n.data_evento) : "Não informada", 1],
-    ["Incertezas", n.incertezas.join("; ") || "Nenhuma apontada", 1],
-    ["Categorias", n.categorias.join("; ") || "Nenhuma"], ["Justificativa", n.justificativa || "O modelo não justificou"],
-    ["Trechos citados", !n.evidencias.length ? "Nenhum" : [
-      !n.paragrafos.length ? "A coleta não trouxe o texto: não dá para conferir."
-        : todas ? (n.evidencias.length === 1 ? "O trecho está no texto." : `Os ${n.evidencias.length} trechos estão no texto.`)
-          : "Há trecho que não é cópia do texto.",
-      h("ol", {}, n.evidencias.map((e, k) => {
-        const curto = `${k + 1}. ${e.trecho.length > 70 ? e.trecho.slice(0, 70).trimEnd() + "…" : e.trecho}`;
-        return h("li", {}, e.marcada ? h("button", { type: "button", onclick: () => irPara(k + 1) }, curto) : h("span", {}, curto),
-          e.situacao !== "literal" && n.paragrafos.length > 0 && h("span", { class: "classe r" }, SITUACAO[e.situacao]));
-      }))]],
-    ...(n.problemas.length ? [["Fora do formato", n.problemas.join("; ")]] : []),
-    ...(n.erro ? [["Erro do modelo", n.erro]] : []),
-  ];
-
-  const origem = [n.fonte, n.dia && diaLongo(n.dia)].filter(Boolean).join(", ");
-  const link = linkSeguro(n.link);
-  return [h("div", { class: "pilha" },
-    h("p", {}, rodada === "avulsas" ? h("a", { href: "#/analisar" }, "Analisar outra notícia") : h("a", { href: "#/" }, "Voltar para as notícias")),
-    h("div", { class: "detalhe" },
-      h("article", { class: "recorte pilha" },
-        h("p", { class: "origem" }, origem, origem && link && ". ", link && h("a", { href: link, target: "_blank", rel: "noopener noreferrer" }, "Abrir no site")),
-        h("h1", {}, n.titulo || "(sem título)"),
-        h("div", { class: "corpo" }, paragrafos.length ? paragrafos : h("p", {}, "A coleta não conseguiu o texto desta notícia."))),
-      h("section", { class: "analise" }, h("h2", {}, "O que o modelo entendeu"),
-        n.simulada && h("p", { class: "nota" }, "Análise simulada: ainda não vale como resultado."),
-        h("dl", { class: "ficha" }, campos.map(([nome, v, meio], i) => h("div", { class: meio ? "meio" : null }, h("dt", {}, h("b", {}, String(i + 1)), " " + nome), h("dd", {}, v)))),
-        n.julgamento && n.justificativa && blocoJulgar(rodada, id, n.julgamento),
-        h("p", { class: "nota" }, [n.modelo && `Modelo ${n.modelo}`, n.prompt && `prompt ${n.prompt}`,
-          n.tempo_s != null && `${n.tempo_s.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} s`].filter(Boolean).join(", "))))) ];
-}
-
-function blocoJulgar(rodada, id, julgamento) {
-  const comentario = h("textarea", { id: "comentario", rows: 2, value: julgamento.comentario, onchange: () => r.salvar() });
-  const r = resposta(JULGAMENTOS, julgamento.valor, (valor) =>
-    pedir("julgamento", {}, { rodada, id, valor, comentario: comentario.value }));
-  return h("div", { class: "julgar" }, h("h2", { id: "pergunta" }, "O texto sustenta a justificativa?"),
-    h("div", { class: "opcoes", role: "group", "aria-labelledby": "pergunta" }, r.botoes),
-    h("div", { class: "campo" }, h("label", { for: "comentario" }, "Comentário (opcional)"), comentario), r.aviso);
 }
 
 /** Botões de resposta única que salvam no clique; clicar de novo desmarca. */
 function resposta(opcoes, valor, enviar) {
-  const aviso = h("p", { class: "nota", role: "status" }, valor ? "Resposta salva." : "Ainda sem resposta.");
+  const aviso = h("p", { class: "nota", role: "status" });
   const botoes = opcoes.map(([v, nome]) => h("button", { type: "button", class: "opcao", "data-v": v,
     onclick: () => { valor = valor === v ? "" : v; marcar(); salvar(); } }, nome));
   const marcar = () => botoes.forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === valor));
@@ -299,7 +211,7 @@ function resposta(opcoes, valor, enviar) {
     aviso.className = "nota";
     aviso.textContent = "Salvando…";
     fila = fila.then(() => enviar(enviado)).then(
-      () => { aviso.className = "nota"; aviso.textContent = enviado ? "Resposta salva." : "Salvo, sem resposta."; },
+      () => { aviso.className = "nota"; aviso.textContent = "Salvo"; },
       (e) => { aviso.className = "erro"; aviso.textContent = "Não foi salvo. " + e.message; });
   }
   marcar();
@@ -313,14 +225,16 @@ async function telaAnalisar() {
   const link = h("input", { id: "link", type: "url", inputmode: "url", autocomplete: "off", placeholder: "https://" });
   const botao = h("button", { type: "submit", class: "botao" }, "Analisar");
 
-  const mostrarErro = (e) => saida.replaceChildren(h("p", { class: "erro" }, e.message));
+  const erro = h("p", { class: "erro", role: "alert" });
+  const mostrarErro = (e) => { saida.replaceChildren(); erro.textContent = e.message; };
   async function enviar(corpo) {
+    erro.textContent = "";
     botao.disabled = true;
-    saida.replaceChildren(h("h2", {}, "Analisando a notícia…"));
+    saida.replaceChildren(cartao({ class: "cartao esperando" }, simbolo("rixn"), h("h2", {}, "Analisando a notícia…"), h("p", { class: "guia" }, "O modelo costuma levar cerca de um minuto.")));
     try {
       const n = await pedir("analisar", {}, corpo);
-      saida.replaceChildren(h("section", { class: "resultado" }, classe(n.classe), h("h2", {}, n.titulo || n.evento || "(sem título)"),
-        h("p", { class: "guia" }, [n.doenca.join(", "), n.local.join(", ")].filter(Boolean).join(" · ")),
+      saida.replaceChildren(h("section", { class: "cartao resultado" }, classe(n.classe), h("h2", {}, n.titulo ? entreAspas(n.titulo) : n.evento || "Notícia sem título"),
+        h("p", { class: "guia" }, [n.doenca.join(", "), n.local.join(", ")].filter(Boolean).join(", em ")),
         n.simulada && h("p", { class: "nota" }, "Análise simulada: ainda não vale como resultado."),
         h("a", { class: "botao", href: hrefNoticia("avulsas", n.id) }, "Ver análise")));
     } catch (e) {
@@ -331,7 +245,7 @@ async function telaAnalisar() {
   }
   function colar(motivo) {
     const titulo = h("input", { id: "titulo" }), texto = h("textarea", { id: "texto", rows: 8, required: true });
-    saida.replaceChildren(h("form", { class: "pilha", onsubmit: (e) => {
+    saida.replaceChildren(h("form", { class: "cartao pilha", onsubmit: (e) => {
       e.preventDefault();
       if (!texto.value.trim()) { texto.focus(); return; }
       enviar({ link: linkSeguro(link.value.trim()) || "", titulo: titulo.value.trim(), texto: texto.value });
@@ -344,14 +258,14 @@ async function telaAnalisar() {
   }
 
   return [
-    cabeca("Viu uma notícia suspeita?", "Cole o link. O CRIS busca o texto e pede a análise ao modelo."),
-    h("form", { class: "pilha", novalidate: true, onsubmit: (e) => {
+    cartao({ class: "cartao analisar" }, cabeca("Viu uma notícia suspeita?", "Cole o link. O CRIS busca o texto e pede a análise ao modelo."),
+      h("form", { class: "pilha", novalidate: true, onsubmit: (e) => {
       e.preventDefault();
       const v = link.value.trim();
       if (!linkSeguro(v)) { mostrarErro(new Error("Cole um link que comece com http:// ou https://.")); link.focus(); return; }
       enviar({ link: v });
-    } }, h("label", { for: "link" }, "Link da notícia"), h("div", { class: "pedido" }, link, botao),
-      h("p", {}, h("button", { type: "button", class: "opcao", onclick: () => colar() }, "Não tenho o link: colar o texto"))),
+    } }, h("label", { for: "link" }, "Link da notícia"), h("div", { class: "pedido" }, link, botao), erro,
+      h("p", {}, h("button", { type: "button", class: "ligacao", onclick: () => colar() }, "Não tenho o link: colar o texto")))),
     saida,
   ];
 }
@@ -365,6 +279,7 @@ async function telaAvaliacao() {
   const cl = a.classificacao;
   const partes = [barraDaRodada(base)];
 
+  const secoes = [];
   if (cl) {
     const m = cl.matriz, rel = cl.por_classe[R];
     const total = rel.na_referencia, achou = m[R][R], alarmes = m[N][R] + m[I][R];
@@ -390,8 +305,8 @@ async function telaAvaliacao() {
     const ditos = [R, I, N, ...(cl.sem_resposta_valida ? ["sem_resposta_valida"] : [])];
     const mat = tabela(["Resposta certa", ...ditos.map((d) => CURTO[d])], [R, I, N].map((ref) => [CURTO[ref], ...ditos.map((d) => celula(ref, d))]), { classe: "matriz" });
     mat.style.setProperty("--lado", lado + "px");
-    partes.push(h("section", { class: "pilha" }, h("h2", {}, "O modelo acertou a classe?"), h("p", { class: "guia" }, "Quadrado cheio é acerto. Vazado é erro."), mat));
-    partes.push(h("section", { class: "pilha" }, h("h2", {}, "Onde errou"),
+    secoes.push(h("section", { class: "pilha" }, h("h2", {}, "O modelo acertou a classe?"), h("p", { class: "guia" }, "Quadrado cheio é acerto. Vazado é erro."), mat));
+    secoes.push(h("section", { class: "pilha" }, h("h2", {}, "Onde errou"),
       a.erros.length ? trocas(a.erros.map((e) => ({ ...e, href: hrefNoticia(base.atual.id, e.id), linhas: [["Certo", e.referencia], ["Modelo", e.modelo]] })))
         : h("p", {}, "Nenhum erro de classe.")));
   } else {
@@ -404,7 +319,7 @@ async function telaAvaliacao() {
 
   const f = a.fundamentacao, ev = f.evidencias, val = f.valores_extraidos, j = f.justificativas;
   const falta = ev.total - ev.literal - ev.no_titulo;
-  partes.push(h("div", { class: "lado-a-lado" },
+  secoes.push(h("div", { class: "lado-a-lado" },
     a.tem_referencias && h("section", { class: "pilha" }, h("h2", {}, "Extraiu certo?"),
       tabela(["Campo", "Acerto"], a.extracao.map((x) => [x.nome, x.anotadas
         ? [x.acerto != null && `${pct(x.acerto)} de ${plural(x.anotadas - x.a_julgar, "notícia", "notícias")}`,
@@ -417,12 +332,21 @@ async function telaAvaliacao() {
         [`${val.total} doenças, locais e datas`, !val.total ? "–" : val.fora_do_texto ? `${val.fora_do_texto} fora do texto` : "Todos no texto"],
         [plural(j.total, "justificativa", "justificativas"), j.julgadas ? `${pct(j.taxa_sustentada)} sustentadas, de ${j.julgadas} julgadas` : "Nenhuma julgada"],
       ]))));
-  partes.push(h("a", { class: "botao", href: "/api/planilhas?rodada=" + encodeURIComponent(base.atual.id), download: "avaliacao.zip" }, "Baixar planilhas"));
-  return partes;
+  partes.push(h("a", { class: "botao leve", href: "/api/planilhas?rodada=" + encodeURIComponent(base.atual.id), download: "avaliacao.zip" }, "Baixar planilhas"));
+  return [cartao({}, partes), dasRevisoes(a.revisoes), ...secoes];
+}
+
+/** As revisões feitas na tela de cada notícia desta rodada. */
+function dasRevisoes({ avaliadas, acertou, corrigidos }) {
+  if (!avaliadas) return null;
+  return h("section", { class: "pilha" }, h("h2", {}, "Revisões das notícias"),
+    h("dl", { class: "numeros" }, [[avaliadas, "revisadas"], [acertou, "confirmadas"], [avaliadas - acertou, "corrigidas"]].map(([v, nome]) => h("div", {}, h("dt", {}, nome), h("dd", {}, milhar(v))))),
+    corrigidos.length > 0 && tabela(["Campo corrigido", "Vezes"], corrigidos.map(([c, v]) => [CAMPOS[c], milhar(v)])),
+    h("p", { class: "nota" }, "Não entram no gabarito: quem revisa já viu a resposta do modelo."));
 }
 
 function trocas(itens) {
-  return h("ul", { class: "trocas" }, itens.map((x) => h("li", {}, h("a", { class: "manchete", href: x.href }, x.titulo || "(sem título)"),
+  return h("ul", { class: "trocas" }, itens.map((x) => h("li", {}, manchete(x.titulo, "a", { href: x.href }),
     h("dl", {}, x.linhas.map(([nome, c]) => [h("dt", {}, nome), h("dd", {}, classe(c))])))));
 }
 
@@ -432,8 +356,8 @@ const EVENTO = [["correto", "Sim"], ["parcial", "Em parte"], ["incorreto", "Não
 
 async function telaEventos(rodada) {
   const { eventos, simulada } = await pedir("eventos", { rodada });
-  const voltar = h("p", {}, h("a", { href: "#/avaliacao" }, "Voltar para a avaliação"));
-  if (!eventos.length) return [voltar, cabeca("Nenhum evento para julgar", "Só entram as notícias em que o gabarito e o modelo descrevem um evento.")];
+  const voltar = h("a", { class: "botao leve", href: "#/avaliacao" }, icone("esquerda"), "Voltar para a avaliação");
+  if (!eventos.length) return [cartao({}, voltar, cabeca("Nenhum evento para julgar", "Só entram as notícias em que o gabarito e o modelo descrevem um evento."))];
   const valores = new Map(eventos.map((e) => [e.id, e.valor]));
   const $titulo = h("h1", {});
   const contar = () => { $titulo.textContent = `${[...valores.values()].filter(Boolean).length} de ${plural(eventos.length, "evento julgado", "eventos julgados")}`; };
@@ -448,7 +372,7 @@ async function telaEventos(rodada) {
         valores.set(e.id, valor);
         contar();
       });
-      return h("li", { class: "pilha" }, h("a", { class: "manchete", href: hrefNoticia(rodada, e.id) }, e.titulo || "(sem título)"),
+      return h("li", { class: "pilha" }, manchete(e.titulo, "a", { href: hrefNoticia(rodada, e.id) }),
         h("dl", { class: "lado-a-lado" },
           h("div", {}, h("dt", {}, "Gabarito"), e.referencia.split(" | ").map((x, k) => h("dd", {}, k > 0 && h("span", { class: "nota" }, "ou "), x))),
           h("div", {}, h("dt", {}, "Modelo"), h("dd", {}, e.llm))),
@@ -465,8 +389,8 @@ async function telaComparacao() {
   if (base.vazio) return base.vazio;
   const { rodadas } = base;
   if (rodadas.length < 2) {
-    return [cabeca("Falta uma segunda rodada", "Para comparar, gere outra rodada com um modelo ou prompt diferente. Com o mock, por exemplo:"),
-      h("p", { class: "codigo" }, h("code", {}, "python -m _gp3_interface_e_avaliacao.executar --falhas realistas"))];
+    return [cartao({}, cabeca("Falta uma segunda rodada", "Para comparar, gere outra rodada com um modelo ou prompt diferente. Com o mock, por exemplo:"),
+      h("p", { class: "codigo" }, h("code", {}, "python -m _gp3_interface_e_avaliacao.executar --falhas realistas")))];
   }
   const existe = (id) => rodadas.find((r) => r.id === id);
   const a = existe(guardado.ler("comparar-a")) || rodadas[1];
@@ -485,7 +409,7 @@ async function telaComparacao() {
   try {
     c = await pedir("comparacao", { a: a.id, b: b.id });
   } catch (e) {
-    return [cabeca("Comparação"), h("div", { class: "lado-a-lado" }, seletores), h("p", { class: "erro" }, e.message)];
+    return [cartao({}, cabeca("Comparação"), h("div", { class: "lado-a-lado" }, seletores), h("p", { class: "erro" }, `${maiuscula(e.message)}. Escolha duas rodadas que analisaram as mesmas notícias.`))];
   }
 
   const mudou = c.pares.filter((p) => p.a !== p.b);
@@ -536,17 +460,15 @@ async function telaAnotar(id) {
   const proxima = itens.find((x) => x.situacao !== "completa");
   const bloco = (titulo, lista) => lista.length > 0 && h("section", { class: "pilha" }, h("h2", {}, `${titulo} (${lista.length})`),
     h("ul", { class: "lista" }, lista.map((x) => h("li", {}, h("a", { href: hrefAnotar(x.id) }, quadrado(x.classe ? sigla(x.classe) : "x"),
-      h("span", { class: "pilha" }, h("span", { class: "manchete" }, x.titulo || "(sem título)"),
-        h("span", { class: "linha nota" }, x.classe ? h("span", { class: "classe " + sigla(x.classe) }, ROTULO[sigla(x.classe)]) : "Sem classe"))))))) ;
+      manchete(x.titulo), h("span", { class: "so-leitor" }, x.classe ? ROTULO[sigla(x.classe)] : "Sem classe")))))) ;
   return [
-    cabeca(proxima ? `${completas.length} de ${itens.length} notícias anotadas` : `Todas as ${itens.length} notícias anotadas`,
-      "Leia a notícia e marque a resposta certa. É com ela que o modelo é avaliado. A resposta dele não aparece aqui, para não influenciar a sua."),
-    h("div", { class: "pilha" },
-      h("div", { class: "grade", role: "img", "aria-label": `${completas.length} anotadas, ${incompletas.length} incompletas, ${de("vazia").length} por fazer` },
+    cartao({}, cabeca(proxima ? `${completas.length} de ${itens.length} notícias anotadas` : `Todas as ${itens.length} notícias anotadas`,
+      "Aqui se cria o gabarito: leia a notícia e marque a resposta certa, sem ver a do modelo, para ela não influenciar a sua. É com o gabarito que a tela Avaliação dá as notas."),
+      proxima && h("a", { class: "botao", href: hrefAnotar(proxima.id) }, completas.length + incompletas.length ? "Continuar" : "Começar"),
+      h("div", { class: "grade muitos", role: "img", "aria-label": `${completas.length} anotadas, ${incompletas.length} incompletas, ${de("vazia").length} por fazer` },
         itens.map((x) => quadrado(x.classe ? sigla(x.classe) : "x", x.situacao === "completa" ? "cheio" : ""))),
       h("p", { class: "nota" }, "Cada quadrado é uma notícia, com a cor da classe que você deu. A ordem é sorteada: as primeiras já formam uma amostra."
-        + (sem_texto ? ` ${plural(sem_texto, "notícia sem texto ficou", "notícias sem texto ficaram")} de fora.` : "")),
-      proxima && h("a", { class: "botao", href: hrefAnotar(proxima.id) }, completas.length + incompletas.length ? "Continuar" : "Começar")),
+        + (sem_texto ? ` ${plural(sem_texto, "notícia sem texto ficou", "notícias sem texto ficaram")} de fora.` : ""))),
     bloco("Incompletas", incompletas),
     bloco("Anotadas", completas),
     completas.length + incompletas.length > 0 && h("section", { class: "pilha" }, h("h2", {}, "Usar como gabarito"),
@@ -557,140 +479,52 @@ async function telaAnotar(id) {
 }
 
 const hrefAnotar = (id) => "#/anotar/" + encodeURIComponent(id);
-const NENHUM = "NENHUM"; // "a notícia não informa", no CSV do gabarito
-
 async function telaAnotacao(id) {
   const n = await pedir("anotacao", { id });
   const a = { ...n.anotacao };
-  const FALTA = { classificacao: "classe", categorias: "categorias", doenca_agravo: "doença", localidade: "local", data_evento: "data", evento: "evento" };
-  const aviso = h("p", { class: "nota", role: "status" });
-  const opcional = h("p", { class: "nota" }, "Para uma notícia não relevante, basta a classe. O resto é opcional.");
+  const seguir = h("a", { class: "botao", href: n.proxima ? hrefAnotar(n.proxima) : "#/anotar", onclick: async (e) => {
+    e.preventDefault();
+    const destino = e.currentTarget.getAttribute("href");
+    await fila;
+    if (!falhou) { sentido = 1; location.hash = destino; }
+  } });
+  const nomear = () => { seguir.textContent = !Object.values(a).some(Boolean) ? "Pular" : n.proxima ? "Salvar e ir para a próxima" : "Salvar e terminar"; };
 
-  let fila = Promise.resolve(), falhou = false, tem = Object.values(a).some(Boolean);
-  function situacao() {
-    const falta = Object.keys(FALTA).filter((k) => !a[k] && (k === "classificacao" || a.classificacao !== N));
-    opcional.hidden = a.classificacao !== N;
-    return !tem ? "Ainda sem anotação." : falta.length ? `Salvo. Falta marcar: ${falta.map((k) => FALTA[k]).join(", ")}.` : "Salvo. Anotação completa.";
-  }
+  // Cada mudança já é gravada, uma por vez: fechar a página não perde nada.
+  let fila = Promise.resolve(), falhou = false;
   function salvar() {
     const corpo = { id, ...a };
-    tem = Object.values(a).some(Boolean);
-    situacao();
-    aviso.className = "nota";
-    aviso.textContent = "Salvando…";
-    fila = fila.then(() => pedir("anotacao", {}, corpo)).then(
-      () => { falhou = false; aviso.className = "nota"; aviso.textContent = situacao(); },
-      (e) => { falhou = true; aviso.className = "erro"; aviso.textContent = "Não foi salvo. " + e.message; });
+    nomear();
+    fila = fila.then(() => pedir("anotacao", {}, corpo)).then(() => { falhou = false; }, (e) => { falhou = true; avisar("Não foi salvo. " + e.message); });
   }
-  const por = (campo, valor) => { if (a[campo] !== valor) { a[campo] = valor; salvar(); } };
+  nomear();
 
-  // --- Classe e categorias
-  const botoesClasse = [R, I, N].map((c) => h("button", { type: "button", class: "opcao", "data-v": c,
-    onclick: () => { por("classificacao", a.classificacao === c ? "" : c); marcarClasse(); } }, quadrado(sigla(c)), ROTULO[sigla(c)]));
-  const marcarClasse = () => botoesClasse.forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === a.classificacao));
-  const escolhidas = () => (a.categorias && a.categorias !== NENHUM ? a.categorias.split("|").map((x) => x.trim()) : []);
-  const botoesCategoria = [...n.categorias, [NENHUM, "Nenhuma"]].map(([c, nome]) => h("button", { type: "button", class: "opcao", "data-v": c,
-    onclick: () => {
-      const atuais = escolhidas();
-      por("categorias", c === NENHUM ? (a.categorias === NENHUM ? "" : NENHUM)
-        : (atuais.includes(c) ? atuais.filter((x) => x !== c) : [...atuais, c]).join("|"));
-      marcarCategorias();
-    } }, nome));
-  const marcarCategorias = () => botoesCategoria.forEach((b) =>
-    b.setAttribute("aria-pressed", a.categorias === b.dataset.v || escolhidas().includes(b.dataset.v)));
-  marcarClasse();
-  marcarCategorias();
-
-  // --- Campos com valores
-  const campos = {};
-  function campoValores(campo, rotulo, ajuda) {
-    let valores = a[campo] === NENHUM ? [] : a[campo].split("|").map((x) => x.trim()).filter(Boolean);
-    const lista = h("ul", { class: "valores" });
-    const entrada = h("input", { id: "c-" + campo, autocomplete: "off", "aria-describedby": "a-" + campo,
-      onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); incluir(entrada.value); } },
-      onblur: () => incluir(entrada.value) });
-    const nada = h("input", { type: "checkbox", onchange: () => { if (nada.checked) valores = []; guardar(); } });
-    function guardar() {
-      if (valores.length) nada.checked = false;
-      por(campo, valores.join("|") || (nada.checked ? NENHUM : ""));
-      desenhar();
-    }
-    function incluir(texto) {
-      entrada.value = "";
-      const novos = texto.split("|").map((x) => x.replace(/\s+/g, " ").trim()).filter((x) => x && !valores.includes(x));
-      if (!novos.length) return;
-      valores = [...valores, ...novos];
-      guardar();
-    }
-    function desenhar() {
-      lista.hidden = !valores.length;
-      lista.replaceChildren(...valores.map((v) => h("li", {}, h("span", {}, v),
-        h("button", { type: "button", "aria-label": "Remover " + v, onclick: () => { valores = valores.filter((x) => x !== v); guardar(); entrada.focus(); } }, "×"))));
-    }
-    nada.checked = a[campo] === NENHUM;
-    desenhar();
-    campos[campo] = { rotulo, incluir };
-    return h("div", { class: "campo anotar-campo" }, h("label", { for: "c-" + campo }, rotulo), h("p", { class: "nota", id: "a-" + campo }, ajuda),
-      lista, entrada, h("label", { class: "marcar" }, nada, "A notícia não informa"));
-  }
-
-  const formulario = h("section", { class: "analise" }, h("h2", {}, "Qual é a resposta certa?"),
+  const { campos, daResposta, comentario } = linhasDaResposta(a, n.opcoes, salvar, "onchange");
+  const formulario = h("section", { class: "cartao analise" }, h("h2", {}, "Qual é a resposta certa?"),
     h("details", {}, h("summary", {}, "Como decidir"), h("ul", { class: "criterios" },
       h("li", {}, h("b", {}, "Potencialmente relevante: "), "relata um evento concreto em Minas Gerais que se encaixa em uma das categorias. Não precisa estar confirmado."),
       h("li", {}, h("b", {}, "Inconclusiva: "), "pode ser relevante, mas falta informação na notícia para decidir."),
-      h("li", {}, h("b", {}, "Não relevante: "), "não relata um evento de saúde, ou ele foi fora de Minas Gerais. Inclui clima sem dano, violência e texto só explicativo."),
+      h("li", {}, h("b", {}, "Não relevante: "), "não relata um evento de saúde, ou ele foi fora de Minas Gerais. Inclui clima sem dano, violência e texto só explicativo. Nela, basta marcar a classe."),
       h("li", {}, "As regras completas são do Grupo 2: ", h("code", {}, "_gp2_analise_llm/criterios/criterios_de_relevancia.md")))),
-    h("div", { class: "campo" }, h("p", { id: "r-classe", class: "rotulo" }, "Classe"),
-      h("div", { class: "opcoes", role: "group", "aria-labelledby": "r-classe" }, botoesClasse)),
-    opcional,
-    h("div", { class: "campo" }, h("p", { id: "r-cat", class: "rotulo" }, "Categorias"),
-      h("div", { class: "opcoes", role: "group", "aria-labelledby": "r-cat" }, botoesCategoria)),
-    campoValores("doenca_agravo", "Doença ou agravo", "Enter inclui. Pode ter mais de uma."),
-    campoValores("localidade", "Local", "Onde o evento aconteceu: município ou estado."),
-    campoValores("data_evento", "Data do evento", "Como está na notícia. Se ela traz de duas formas, inclua as duas."),
-    campoValores("evento", "Evento", "O que aconteceu, em uma frase curta."),
-    h("div", { class: "campo" }, h("label", { for: "comentario" }, "Comentário (opcional)"),
-      h("textarea", { id: "comentario", rows: 2, value: a.comentario, onchange: (e) => por("comentario", e.target.value.replace(/\s+/g, " ").trim()) })),
-    aviso,
-    h("a", { class: "botao", href: n.proxima ? hrefAnotar(n.proxima) : "#/anotar", onclick: async (e) => {
-      e.preventDefault();
-      const destino = e.currentTarget.getAttribute("href");
-      await fila;
-      if (!falhou) location.hash = destino;
-    } }, n.proxima ? "Próxima notícia" : "Terminar"));
+    h("div", { class: "linhas" }, daResposta, comentario), h("div", { class: "acoes fixas" }, seguir));
 
-  const origem = [n.fonte, n.dia && diaLongo(n.dia)].filter(Boolean).join(", "), link = linkSeguro(n.link);
-  const recorte = h("article", { class: "recorte pilha" },
-    h("p", { class: "origem" }, origem, origem && link && ". ", link && h("a", { href: link, target: "_blank", rel: "noopener noreferrer" }, "Abrir no site")),
-    h("h1", {}, n.titulo || "(sem título)"),
-    h("div", { class: "corpo" }, n.paragrafos.map((p) => h("p", {}, p))));
-
-  // --- Selecionar um trecho e mandar para um campo
-  let trecho = "";
-  const barra = h("div", { class: "barra-trecho", role: "group", "aria-label": "Usar o trecho selecionado", hidden: true },
-    h("span", {}, "Usar em:"),
-    Object.entries(campos).map(([campo, x]) => h("button", { type: "button", class: "opcao",
-      // Sem isto, o toque no botão desfaz a seleção antes do clique.
-      onpointerdown: (e) => e.preventDefault(),
-      onclick: () => { x.incluir(trecho); getSelection().removeAllRanges(); barra.hidden = true; } },
-      { doenca_agravo: "Doença", localidade: "Local", data_evento: "Data", evento: "Evento" }[campo])));
-  aoSelecionar = () => {
-    const s = getSelection();
-    const dentro = s.rangeCount && !s.isCollapsed && recorte.contains(s.getRangeAt(0).commonAncestorContainer);
-    const texto = dentro ? s.toString().trim().replace(/^[\s,.;:]+|[\s,;:]+$/g, "") : "";
-    trecho = texto;
-    barra.hidden = !texto;
-  };
-
-  situacao();
-  aviso.textContent = situacao();
-  return [h("div", { class: "pilha" },
-    h("p", {}, h("a", { href: "#/anotar" }, "Voltar para a lista"), h("span", { class: "nota" }, ` Notícia ${n.numero} de ${n.total}. Selecione um trecho do texto para copiá-lo para um campo.`)),
-    h("div", { class: "detalhe" }, recorte, formulario)), barra];
+  const texto = textoDaNoticia(n, n.paragrafos.map((p) => h("p", {}, p)));
+  const { barra, selecionou } = barraDoTrecho(texto, (campo, trecho) => campos[campo].incluir(trecho));
+  aoSelecionar = selecionou;
+  return [h("div", { class: "passos" }, h("a", { class: "botao leve", href: "#/anotar" }, icone("esquerda"), h("span", {}, "Voltar", h("span", { class: "so-largo" }, " para a lista"))),
+    h("p", { class: "nota" }, `Notícia ${n.numero} de ${n.total}. `, h("span", { class: "so-largo" }, "Selecione um trecho do texto para mandá-lo para um campo."))),
+    ladoALado(texto, formulario), barra];
 }
 
-let aoSelecionar = null; // só a tela de anotação usa
+// O que a tela aberta pede: cada troca de tela começa sem nada.
+let aoSelecionar = null; // só a de anotação
+let aoTecla = null; // setas do teclado, fora dos campos: períodos e notícias vizinhas
+let aoEntrar = null; // depois que a tela aparece
+let aoSair = null; // antes de ir para outra
 document.addEventListener("selectionchange", () => aoSelecionar?.());
+document.addEventListener("keydown", (e) => {
+  if (!e.defaultPrevented && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.target.closest?.("input, select, textarea, .flutuante")) aoTecla?.(e);
+});
 
 // ---- Navegação --------------------------------------------------------------
 
@@ -698,39 +532,59 @@ const TELAS = { "": ["noticias", telaNoticias, "Notícias"], noticia: ["noticias
   analisar: ["analisar", telaAnalisar, "Analisar link"], avaliacao: ["avaliacao", telaAvaliacao, "Avaliação"],
   eventos: ["avaliacao", telaEventos, "Julgar eventos"],
   comparacao: ["comparacao", telaComparacao, "Comparação"], anotar: ["anotar", telaAnotar, "Anotar"] };
+const moverMenu = comPilula(document.querySelector(".menu"));
 let vez = 0;
+let lugar = null; // posição da tela no menu, para saber de que lado a próxima entra
+let sentido = 0; // quem sabe melhor (a notícia seguinte, por exemplo) diz antes de navegar
 
 async function navegar(evento) {
   const minha = ++vez;
-  aoSelecionar = null;
+  recado?.remove();
+  aoSair?.();
+  aoSelecionar = aoTecla = aoEntrar = aoSair = null;
   let partes;
   try {
     partes = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
   } catch {
     partes = [""];
   }
-  const [nome, funcao, titulo] = TELAS[partes[0]] || TELAS[""];
-  for (const l of document.querySelectorAll(".menu a")) {
+  const [daTela, funcao, titulo] = TELAS[partes[0]] || TELAS[""];
+  const nome = partes[0] === "noticia" && partes[1] === "avulsas" ? "analisar" : daTela;
+  const abas = [...document.querySelectorAll(".menu a")];
+  for (const l of abas) {
     if (l.dataset.tela === nome) l.setAttribute("aria-current", "page"); else l.removeAttribute("aria-current");
   }
+  moverMenu();
+  const novo = abas.findIndex((l) => l.dataset.tela === nome) + (partes.length > 1 ? .5 : 0); // dentro da seção, um passo à direita
+  const lado = sentido || (lugar === null ? 0 : Math.sign(novo - lugar));
+  [lugar, sentido] = [novo, 0];
   document.title = `${titulo} | CRIS`;
-  const espera = setTimeout(() => { if (minha === vez) $tela.replaceChildren(h("p", { class: "nota" }, "Carregando…")); }, 300);
+  // O menu começa a deslizar antes de a tela nova ser montada. A antiga recua se a nova demorar.
+  const doisQuadros = evento && Promise.race([new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))), new Promise((ok) => setTimeout(ok, 60))]);
+  $tela.classList.add("saindo");
+  const espera = setTimeout(() => { if (minha === vez) { $tela.classList.remove("saindo"); $tela.replaceChildren(cartao({ class: "cartao esperando" }, simbolo("rixn"), h("p", { class: "guia" }, "Carregando…"))); } }, 700);
   let conteudo;
   try {
     conteudo = await funcao(...partes.slice(1));
+    await doisQuadros;
   } catch (e) {
     console.error(e);
-    conteudo = [cabeca("Não deu certo", e.message), h("button", { type: "button", class: "botao", onclick: () => navegar() }, "Tentar de novo")];
+    conteudo = [cartao({}, cabeca("Não deu certo", e.message), h("button", { type: "button", class: "botao", onclick: () => navegar() }, "Tentar de novo"))];
   }
   clearTimeout(espera);
   if (minha !== vez) return; // já pediram outra tela
+  $tela.classList.remove("saindo");
   $tela.replaceChildren(...conteudo.filter(Boolean));
-  if (evento) { scrollTo(0, 0); $tela.focus({ preventScroll: true }); }
+  if (evento) { scrollTo(0, 0); $tela.focus({ preventScroll: true }); deslizarPara($tela, lado); }
+  aoEntrar?.();
 }
 
 function porTema(tema) {
   document.documentElement.dataset.tema = tema;
-  document.getElementById("tema").setAttribute("aria-label", tema === "escuro" ? "Usar tema claro" : "Usar tema escuro");
+  const botao = document.getElementById("tema"), nome = tema === "escuro" ? "Usar tema claro" : "Usar tema escuro";
+  botao.replaceChildren(icone(tema === "escuro" ? "sol" : "lua"));
+  botao.setAttribute("aria-label", nome);
+  botao.title = nome;
 }
 document.getElementById("tema").addEventListener("click", () => {
   const novo = document.documentElement.dataset.tema === "escuro" ? "claro" : "escuro";
@@ -738,5 +592,14 @@ document.getElementById("tema").addEventListener("click", () => {
   guardado.por("tema", novo);
 });
 porTema(guardado.ler("tema") === "claro" ? "claro" : "escuro");
+// Por aqui, e não no HTML: sem internet, a página não fica em branco esperando as letras.
+document.head.append(h("link", { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:opsz,wght@6..72,400..700&display=swap" }));
+// A conta da Avaliação é a única demorada: começa quando o mouse chega na aba e, no clique, está pronta.
+document.querySelector('[data-tela="avaliacao"]').addEventListener("pointerenter", async () => {
+  try {
+    const { atual } = await carregarRodadas();
+    if (atual) await pedir("avaliacao", { rodada: atual.id });
+  } catch { /* se falhar, a tela mostra o erro ao abrir */ }
+});
 addEventListener("hashchange", navegar);
 navegar();
