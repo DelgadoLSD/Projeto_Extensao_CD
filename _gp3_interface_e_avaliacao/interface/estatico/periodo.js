@@ -112,7 +112,7 @@ function calendario(modo, atual, { coleta, marcas, contagem, escolher }) {
   let mes = inicioDoMes(agora.ate > coleta.ate ? coleta.ate : agora.ate < coleta.de ? coleta.de : agora.ate);
 
   if (modo === "ano" || modo === "mes") {
-    const numero = (chave) => { const n = contagem(chave); return n == null ? h("small", {}, "sem notícias") : h("small", {}, quadrado(n ? "r" : "n"), `${milhar(n)} para revisar`); };
+    const numero = (chave) => { const n = contagem(chave); return n == null ? h("small", {}, "sem notícias") : h("small", {}, `${milhar(n)} para revisar`); };
     const opcao = (chave, nome, escolhida) => h("button", { type: "button", class: "cal-opcao", "aria-pressed": String(escolhida), disabled: contagem(chave) == null,
       onclick: () => escolher({ modo, em: chave.length === 4 ? (chave === coleta.ate.slice(0, 4) ? coleta.ate : chave + "-12-31") : chave + "-01" }) }, h("b", {}, nome), numero(chave));
     const desenhar = () => {

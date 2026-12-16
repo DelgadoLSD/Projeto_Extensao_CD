@@ -79,12 +79,11 @@ const simbolo = (acesos) => svg("svg", { viewBox: "0 0 34 34", class: "simbolo",
   ...[["n", 0, 24], ["n", 12, 24], ["n", 24, 24], ["n", 12, 12], ["i", 24, 12], ["r", 24, 0]].map(([s, x, y]) =>
     svg("rect", { x, y, width: 10, height: 10, rx: 2, class: `q-${s}${acesos.includes(s) ? "" : " apagado"}` })));
 
-/** O selo de revisão: dois quadrados do CRIS, um deles girado. Cheio e com o visto, a notícia já foi revisada. */
+/** O sinal de revisão: círculo laranja vazio enquanto falta revisar; verde, com o visto, depois. */
 function selo(revisada) {
   const nome = revisada ? "Revisada" : "Ainda não revisada";
-  const quadrados = (parte) => svg("g", { class: parte }, ...[0, 45].map((giro) => svg("rect", { x: 5, y: 5, width: 14, height: 14, rx: 3, transform: `rotate(${giro} 12 12)` })));
   return svg("svg", { viewBox: "0 0 24 24", class: "selo" + (revisada ? " feito" : ""), role: "img", "aria-label": nome }, svg("title", {}, nome),
-    quadrados("borda"), quadrados("miolo"), svg("path", { d: "M8.3 12.3 11 15l4.8-5.6" }));
+    svg("circle", { cx: 12, cy: 12, r: 9.4 }), svg("path", { d: "M7.9 12.3 10.8 15.1l5.3-6" }));
 }
 
 const cartao = (atributos, ...filhos) => h("section", { class: "cartao", ...atributos }, ...filhos);
@@ -521,7 +520,11 @@ let aoSelecionar = null; // só a de anotação
 let aoTecla = null; // setas do teclado, fora dos campos: períodos e notícias vizinhas
 let aoEntrar = null; // depois que a tela aparece
 let aoSair = null; // antes de ir para outra
+let aoClicarNoVazio = null; // clique fora de botões, links e campos
 document.addEventListener("selectionchange", () => aoSelecionar?.());
+document.addEventListener("click", (e) => {
+  if (!e.defaultPrevented && getSelection().isCollapsed && e.target.isConnected && !e.target.closest?.("a, button, input, label, select, textarea, .flutuante, .recado")) aoClicarNoVazio?.();
+});
 document.addEventListener("keydown", (e) => {
   if (!e.defaultPrevented && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.target.closest?.("input, select, textarea, .flutuante")) aoTecla?.(e);
 });
@@ -529,9 +532,7 @@ document.addEventListener("keydown", (e) => {
 // ---- Navegação --------------------------------------------------------------
 
 const TELAS = { "": ["noticias", telaNoticias, "Notícias"], noticia: ["noticias", telaNoticia, "Notícia"],
-  analisar: ["analisar", telaAnalisar, "Analisar link"], avaliacao: ["avaliacao", telaAvaliacao, "Avaliação"],
-  eventos: ["avaliacao", telaEventos, "Julgar eventos"],
-  comparacao: ["comparacao", telaComparacao, "Comparação"], anotar: ["anotar", telaAnotar, "Anotar"] };
+  desempenho: ["desempenho", telaDesempenho, "Desempenho"] };
 const moverMenu = comPilula(document.querySelector(".menu"));
 let vez = 0;
 let lugar = null; // posição da tela no menu, para saber de que lado a próxima entra
@@ -541,7 +542,7 @@ async function navegar(evento) {
   const minha = ++vez;
   recado?.remove();
   aoSair?.();
-  aoSelecionar = aoTecla = aoEntrar = aoSair = null;
+  aoSelecionar = aoTecla = aoEntrar = aoSair = aoClicarNoVazio = null;
   let partes;
   try {
     partes = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
@@ -594,12 +595,5 @@ document.getElementById("tema").addEventListener("click", () => {
 porTema(guardado.ler("tema") === "claro" ? "claro" : "escuro");
 // Por aqui, e não no HTML: sem internet, a página não fica em branco esperando as letras.
 document.head.append(h("link", { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:opsz,wght@6..72,400..700&display=swap" }));
-// A conta da Avaliação é a única demorada: começa quando o mouse chega na aba e, no clique, está pronta.
-document.querySelector('[data-tela="avaliacao"]').addEventListener("pointerenter", async () => {
-  try {
-    const { atual } = await carregarRodadas();
-    if (atual) await pedir("avaliacao", { rodada: atual.id });
-  } catch { /* se falhar, a tela mostra o erro ao abrir */ }
-});
 addEventListener("hashchange", navegar);
 navegar();

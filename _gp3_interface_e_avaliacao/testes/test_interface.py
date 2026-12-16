@@ -254,6 +254,35 @@ class TestRevisao(Base):
         self.assertEqual(self.dados.noticia(AVULSAS, n["id"])["revisao"]["acertou"], "sim")
 
 
+class TestDesempenho(Base):
+    def revisar(self, id_="a", rodada="r1", **campos):
+        self.dados.revisar(rodada, id_, campos)
+
+    def test_junta_o_que_a_ia_disse_com_a_resposta(self):
+        self.assertEqual(self.dados.desempenho()["revisadas"], [])
+        self.revisar(acertou="sim")
+        self.revisar("b", acertou="nao", classificacao=c.NAO_RELEVANTE)
+        r = self.dados.desempenho()
+        self.assertEqual([(x["id"], x["ia"], x["certo"]) for x in r["revisadas"]],
+                         [("a", c.RELEVANTE, c.RELEVANTE), ("b", None, c.NAO_RELEVANTE)])
+        self.assertEqual((r["revisadas"][0]["corrigidos"], r["total"], r["de"], r["ate"]),
+                         ([], 2, "2026-11-18", "2026-11-18"))
+
+    def test_usa_a_analise_que_a_pessoa_viu(self):
+        self.revisar(rodada="r2", acertou="sim")  # em r2, a IA disse não relevante
+        self.assertEqual([x["ia"] for x in self.dados.desempenho()["revisadas"]], [c.NAO_RELEVANTE])
+
+    def test_o_mesmo_total_da_lista(self):
+        self.revisar(acertou="sim")
+        feitas = {x["id"] for x in self.dados.lista()["noticias"] if x["revisao"]}
+        self.assertEqual(feitas, {x["id"] for x in self.dados.desempenho()["revisadas"]})
+
+    def test_rodada_ou_noticia_que_sumiu_nao_derruba(self):
+        self.revisar(acertou="sim")
+        (self.pasta / "analises/r1.json").unlink()
+        self.assertEqual(self.dados.desempenho()["revisadas"], [])
+
+
 class TestConta(Base):
     def test_avaliacao_guardada_e_refeita_quando_algo_muda(self):
         self.dados.avaliacao("r1")
@@ -465,7 +494,7 @@ class TestServidor(Base):
         return r.status, r.read()
 
     def test_paginas_e_dados(self):
-        for caminho in ("/", "/app.js", "/periodo.js", "/noticias.js", "/noticia.js", "/estilo.css", "/api/rodadas",
+        for caminho in ("/", "/app.js", "/periodo.js", "/noticias.js", "/noticia.js", "/desempenho.js", "/estilo.css", "/api/desempenho", "/api/rodadas",
                         "/api/noticias?rodada=r1", "/api/noticia?rodada=r1&id=a", "/api/avaliacao?rodada=r1",
                         "/api/comparacao?a=r1&b=r2", "/api/planilhas?rodada=r1",
                         "/api/anotacoes", "/api/anotacao?id=a", "/api/eventos?rodada=r1"):

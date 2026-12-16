@@ -501,6 +501,27 @@ class Dados:
             raise NaoEncontrado("Nenhuma notícia foi anotada ainda.")
         return self._arquivo_anotacoes.read_bytes()
 
+    # --- Desempenho: a IA contra o que a pessoa respondeu --------------------
+
+    def desempenho(self) -> dict:
+        """Cada notícia revisada, com a classe que a IA deu e a que a pessoa confirmou ou corrigiu."""
+        arquivos, analises, revisadas = self._arquivos(), {}, []
+        for x in self._revisoes().values():
+            rodada, noticia = x["rodada"], self._por_id.get(x["id_noticia"])
+            if not x["acertou"] or rodada not in arquivos or noticia is None:
+                continue
+            if rodada not in analises:
+                analises[rodada] = {a.id_noticia: a for a in self._analises(rodada)}
+            a = analises[rodada].get(noticia.id)
+            if a:
+                revisadas.append({"id": noticia.id, "rodada": rodada, "titulo": noticia.titulo, "dia": _dia(noticia),
+                                  "ia": a.classificacao, "certo": x["classificacao"],
+                                  "corrigidos": _valores(x["corrigidos"]), "justificativa": bool(x["explicacao"])})
+        lista = self.lista()
+        dias = sorted(n["dia"] for n in lista["noticias"] if n["dia"])
+        return {"revisadas": revisadas, "total": len(lista["noticias"]), "simulada": lista["simulada"],
+                "de": dias[0] if dias else None, "ate": dias[-1] if dias else None}
+
     # --- Avaliação ---------------------------------------------------------
 
     def _gabarito(self) -> list[Referencia] | None:

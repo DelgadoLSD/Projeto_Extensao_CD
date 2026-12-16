@@ -133,7 +133,14 @@ function barraDoTrecho(texto, usar) {
 
 const SOBRE_TRECHO = { no_titulo: "está no título", aproximada: "parecido com o texto, não idêntico", nao_encontrada: "não está no texto" };
 const JUSTIFICATIVA = [["sustentada", "Correta"], ["parcial", "Em parte"], ["nao_sustentada", "Errada"]];
-const rascunhos = new Map(); // id da notícia: a correção começada e ainda não salva
+let veioDe = null; // a tela Desempenho, quando foi ela que abriu a notícia
+// Id da notícia: a correção começada e ainda não salva. Resiste a recarregar a página.
+let rascunhos = new Map();
+try { rascunhos = new Map(JSON.parse(sessionStorage.getItem("cris-rascunhos"))); } catch { /* começa sem nenhum */ }
+function rascunhar(id, valores) {
+  if (valores) rascunhos.set(id, valores); else rascunhos.delete(id);
+  try { sessionStorage.setItem("cris-rascunhos", JSON.stringify([...rascunhos])); } catch { /* sem armazenamento */ }
+}
 
 /** Um valor do gabarito escrito para gente: "Viçosa e Ubá". */
 function porExtenso(campo, v, opcoes) {
@@ -163,7 +170,7 @@ function revisaoDaNoticia(rodada, n, { irPara, mudou }) {
       avisar("Não foi salvo. " + e.message);
       return;
     }
-    rascunhos.delete(n.id);
+    rascunhar(n.id, null);
     mudou(revisao);
     mostrar();
     avisar(!revisao ? "Revisão desfeita" : revisao.corrigidos.length ? "Correção salva" : "Notícia revisada",
@@ -221,7 +228,7 @@ function revisaoDaNoticia(rodada, n, { irPara, mudou }) {
     const antes = rascunhos.get(n.id) || (revisao?.acertou && revisao.desta_analise ? revisao : null);
     const valores = { ...n.resposta, explicacao: "", comentario: "" };
     if (antes) for (const c of Object.keys(valores)) valores[c] = antes[c];
-    const guardar = () => rascunhos.set(n.id, { ...valores });
+    const guardar = () => rascunhar(n.id, { ...valores });
     const { campos, linha, daResposta, comentario } = linhasDaResposta(valores, n.opcoes, guardar, "oninput");
     const botoes = JUSTIFICATIVA.map(([v, nome]) => h("button", { type: "button", class: "opcao", "data-v": v,
       onclick: () => { valores.explicacao = valores.explicacao === v ? "" : v; marcar(); guardar(); } }, nome));
@@ -231,7 +238,7 @@ function revisaoDaNoticia(rodada, n, { irPara, mudou }) {
     el.replaceChildren(h("form", { class: "pilha", novalidate: true, onsubmit: (e) => { e.preventDefault(); gravar({ ...valores, acertou: "nao" }, salvar); } },
       h("h2", {}, "Qual é a resposta certa?"),
       h("div", { class: "linhas" }, daResposta, n.justificativa && linha("Justificativa do modelo", h("p", { class: "citada" }, n.justificativa), h("div", { class: "opcoes tres" }, botoes)), comentario),
-      h("div", { class: "acoes fixas" }, salvar, h("button", { type: "button", class: "botao leve", onclick: () => { rascunhos.delete(n.id); mostrar(); } }, "Cancelar"))));
+      h("div", { class: "acoes fixas" }, salvar, h("button", { type: "button", class: "botao leve", onclick: () => { rascunhar(n.id, null); mostrar(); } }, "Cancelar"))));
     corrigindo = campos;
     if (el.isConnected) irAoComeco();
   }
@@ -267,16 +274,16 @@ async function telaNoticia(rodada, id) {
 
 /** A barra de cima: volta para a lista, passa para as vizinhas na mesma ordem e diz se já foi revisada. */
 function passosDaNoticia(rodada, id, revisao) {
-  const avulsa = rodada === "avulsas", i = avulsa ? -1 : filtro.fila.findIndex((n) => n.id === id);
+  const avulsa = rodada === "avulsas", i = avulsa || veioDe ? -1 : filtro.fila.findIndex((n) => n.id === id);
   const vizinha = (passo) => (i < 0 ? undefined : filtro.fila[i + passo]);
   const ir = (passo) => { const n = vizinha(passo); if (n) { sentido = passo; filtro.volta = n.id; location.hash = hrefNoticia(n.rodada, n.id); } };
   aoTecla = (e) => { if (e.key === "ArrowLeft") ir(-1); if (e.key === "ArrowRight") ir(1); };
   const botaoDe = (passo, nome, conteudo) => h("button", { type: "button", class: "botao leve", disabled: !vizinha(passo), onclick: () => ir(passo) }, conteudo, h("span", { class: "so-leitor" }, nome));
-  const quais = { rev: "para revisar", feitas: "revisadas", r: "relevantes", i: "inconclusivas", n: "não relevantes", todas: "notícias" }[filtro.classe];
+  const quais = { rev: "para revisar", feitas: "revisadas", r: "relevantes", i: "inconclusivas", n: "não relevantes" }[filtro.classe] ?? "notícias";
   const situacao = h("span", { class: "situacao" }, selo(revisao));
   return {
     el: h("div", { class: "passos" },
-      h("a", { class: "botao leve", href: avulsa ? "#/analisar" : "#/" }, icone("esquerda"), h("span", {}, avulsa ? "Analisar outra" : ["Voltar", h("span", { class: "so-largo" }, " para a lista")])),
+      h("a", { class: "botao leve", href: veioDe ? "#/desempenho" : avulsa ? "#/analisar" : "#/" }, icone("esquerda"), h("span", {}, veioDe ? "Voltar para o desempenho" : avulsa ? "Analisar outra" : ["Voltar", h("span", { class: "so-largo" }, " para a lista")])),
       i >= 0 && h("div", { class: "passos-fila" }, botaoDe(-1, "Notícia anterior", [icone("esquerda"), h("span", { class: "so-largo" }, "Anterior")]),
         h("span", {}, `${milhar(i + 1)} de ${milhar(filtro.fila.length)}`, h("span", { class: "so-largo" }, " " + quais)),
         botaoDe(1, "Próxima notícia", [h("span", { class: "so-largo" }, "Próxima"), icone("direita")])), situacao),

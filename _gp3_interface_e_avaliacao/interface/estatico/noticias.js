@@ -3,16 +3,17 @@
 
 // O símbolo do CRIS é a legenda: um quadrado laranja, um amarelo e quatro verdes, como as três classes.
 // Chave, nome e as classes que passam, que são também os quadrados acesos no símbolo.
-// "Para revisar" e "Revisadas" olham ainda se alguém já revisou a notícia.
-const FILTROS = [["rev", "Para revisar", "rix"], ["feitas", "Revisadas", "rixn"], ["r", "Relevantes", "r"], ["i", "Inconclusivas", "i"], ["n", "Não relevantes", "n"], ["todas", "Todas", "rixn"]];
+// "Para revisar" e "Revisadas" olham ainda se alguém já revisou a notícia. Sem nenhuma escolhida (""), aparecem todas.
+const FILTROS = [["rev", "Para revisar", "rixn"], ["feitas", "Revisadas", "rixn"], ["r", "Relevantes", "r"], ["i", "Inconclusivas", "i"], ["n", "Não relevantes", "n"], ["todas", "Todas", "rixn"]];
 const REVISAO = { rev: false, feitas: true };
 const LIMITE = 20;
 // Fica fora da tela para continuar valendo na volta de uma notícia. sites: vazio quer dizer todos.
 // dias: os escolhidos no gráfico. fila: as notícias da lista, para passar de uma à outra na tela da notícia.
-const filtro = { periodo: null, sites: [], busca: "", classe: "rev", dias: null, limite: LIMITE, fila: [], volta: null };
+const filtro = { periodo: null, sites: [], busca: "", classe: "", dias: null, limite: LIMITE, fila: [], volta: null };
 const lembrar = () => { try { sessionStorage.setItem("cris-filtro", JSON.stringify(filtro)); } catch { /* sem armazenamento */ } };
 try { Object.assign(filtro, JSON.parse(sessionStorage.getItem("cris-filtro"))); } catch { /* começa do zero */ }
-const passa = (n, aba = filtro.classe) => FILTROS.find((f) => f[0] === aba)[2].includes(sigla(n.classe)) && (REVISAO[aba] ?? Boolean(n.revisao)) === Boolean(n.revisao);
+const classesDe = (aba) => FILTROS.find((f) => f[0] === aba)?.[2] ?? "rixn";
+const passa = (n, aba = filtro.classe) => classesDe(aba).includes(sigla(n.classe)) && (REVISAO[aba] ?? Boolean(n.revisao)) === Boolean(n.revisao);
 const nomesDosSites = () => (filtro.sites.length > 3 ? `${filtro.sites.length} sites` : enumerar(filtro.sites));
 
 async function telaNoticias() {
@@ -32,17 +33,22 @@ async function telaNoticias() {
   let noticias = []; // as do período, dos sites e da busca; a classe e os dias do gráfico só filtram a lista
 
   const noTempo = (n) => { if (!n.dia) return !coleta || Boolean(filtro.periodo.tudo); const { de, ate } = intervalo(filtro.periodo); return n.dia >= de && n.dia <= ate; };
-  const lista = cartaoDaLista(dados, { noTempo, mudou: atualizar, mudouClasse: () => quando?.marcar(), verTudo: () => quando?.ir(todoOPeriodo(coleta)) });
-  const quando = coleta && cartaoDoPeriodo(todas, dias, { mudou: atualizar, escolheu: () => lista.mostrar(noticias) });
+  const lista = cartaoDaLista(dados, { noTempo, mudou: atualizar, mudouClasse: () => quando?.acender(), verTudo: () => quando?.ir(todoOPeriodo(coleta)) });
+  const quando = coleta && cartaoDoPeriodo(nosFiltros, dias, { mudou: atualizar, escolheu: () => lista.mostrar(noticias) });
+
+  /** As notícias dos sites e da busca escolhidos, de qualquer data. */
+  function nosFiltros() {
+    const q = paraBusca(filtro.busca);
+    return todas.filter((n) => (!filtro.sites.length || filtro.sites.includes(n.fonte)) && (!q || n.chave.includes(q)));
+  }
 
   /** Refaz tudo. `sentido` diz para que lado o gráfico desliza: -1, 1 ou 0. */
   function atualizar(sentido = 0) {
     filtro.limite = LIMITE;
-    const q = paraBusca(filtro.busca);
-    const achadas = todas.filter((n) => (!filtro.sites.length || filtro.sites.includes(n.fonte)) && (!q || n.chave.includes(q)));
+    const achadas = nosFiltros();
     noticias = achadas.filter(noTempo);
     quando?.desenhar(noticias, sentido);
-    lista.mostrar(noticias, q ? achadas.filter((n) => !noTempo(n)) : []);
+    lista.mostrar(noticias, achadas.filter((n) => !noTempo(n)));
   }
   // De volta de uma notícia, a lista vem aberta até a linha dela. Se ela já saiu daqui, porque foi revisada, vale a seguinte.
   const { fila: antiga, limite } = filtro, saiu = antiga.findIndex((n) => n.id === filtro.volta);
@@ -52,7 +58,8 @@ async function telaNoticias() {
   const abertas = Math.max(limite, filtro.fila.findIndex((n) => n.id === filtro.volta) + 1);
   if (abertas > filtro.limite) { filtro.limite = abertas; lista.mostrar(noticias); }
 
-  aoTecla = (e) => { if (e.key === "ArrowLeft") quando?.andar(-1); if (e.key === "ArrowRight") quando?.andar(1); };
+  aoTecla = (e) => { if (e.key === "ArrowLeft") quando?.andar(-1); if (e.key === "ArrowRight") quando?.andar(1); if (e.key === "Escape") lista.soltar(); };
+  aoClicarNoVazio = () => lista.soltar();
   aoEntrar = () => { // de volta de uma notícia: para na linha dela
     const linha = filtro.volta && document.getElementById("n-" + filtro.volta);
     filtro.volta = null;
@@ -63,12 +70,12 @@ async function telaNoticias() {
 
 // ---- Cartão do período ------------------------------------------------------
 
-function cartaoDoPeriodo(todas, dias, { mudou, escolheu }) {
+function cartaoDoPeriodo(nosFiltros, dias, { mudou, escolheu }) {
   const coleta = { de: dias[0], ate: dias.at(-1) };
   /** Para o calendário: a classe mais importante que falta revisar em cada dia e quantas faltam em cada mês e ano. */
   function opcoes() {
     const marcas = new Map(), revisar = new Map(), peso = "nxir";
-    for (const n of todas) if (n.dia) {
+    for (const n of nosFiltros()) if (n.dia) {
       const falta = passa(n, "rev"), s = falta ? sigla(n.classe) : "n";
       if (!marcas.has(n.dia) || peso.indexOf(s) > peso.indexOf(marcas.get(n.dia))) marcas.set(n.dia, s);
       for (const chave of [n.dia.slice(0, 4), n.dia.slice(0, 7)]) revisar.set(chave, (revisar.get(chave) || 0) + falta);
@@ -125,9 +132,9 @@ function cartaoDoPeriodo(todas, dias, { mudou, escolheu }) {
     recente.classList.toggle("some", p.modo === "livre" || ate >= coleta.ate);
 
     const conta = (c) => noticias.filter((n) => !n.revisao && sigla(n.classe) === c).length;
-    const [rel, inc, inv] = [conta("r"), conta("i"), conta("x")], feitas = noticias.filter((n) => n.revisao).length;
-    const rev = rel + inc + inv, tipos = [rel && plural(rel, "relevante", "relevantes"), inc && `${milhar(inc)} em dúvida`, inv && `${milhar(inv)} sem resposta do modelo`].filter(Boolean);
-    const quais = tipos.length > 1 ? `: ${enumerar(tipos)}` : rev > 1 ? (rel ? ", todas relevantes" : inc ? ", todas em dúvida" : ", sem resposta do modelo") : "";
+    const [rel, inc, inv, nao] = [conta("r"), conta("i"), conta("x"), conta("n")], feitas = noticias.filter((n) => n.revisao).length;
+    const rev = rel + inc + inv + nao, tipos = [rel && plural(rel, "relevante", "relevantes"), inc && `${milhar(inc)} em dúvida`, inv && `${milhar(inv)} sem resposta do modelo`, nao && plural(nao, "não relevante", "não relevantes")].filter(Boolean);
+    const quais = tipos.length > 1 ? `: ${enumerar(tipos)}` : rev > 1 ? (rel ? ", todas relevantes" : inc ? ", todas em dúvida" : nao ? ", todas não relevantes" : ", sem resposta do modelo") : "";
     const de = filtro.sites.length ? ` de ${nomesDosSites()}` : "", com = filtro.busca.trim() ? ` com “${filtro.busca.trim()}”` : "";
     resumo.replaceChildren(h("b", {}, rev ? `${plural(rev, "notícia", "notícias")} para revisar` : noticias.length ? "Nenhuma notícia para revisar" : "Nenhuma notícia"),
       noticias.length ? `${quais}. ${feitas ? `${plural(feitas, "já foi revisada", "já foram revisadas")}. ` : ""}O modelo leu ${milhar(noticias.length)}${de}${com}.` : `${de}${com} neste período.`);
@@ -147,7 +154,7 @@ function cartaoDoPeriodo(todas, dias, { mudou, escolheu }) {
   const el = cartao({ class: "cartao periodo", onpointerdown: grafico.aoApertar, onclick: grafico.aoClicar, onkeydown: grafico.aoTeclar },
     h("div", { class: "periodo-topo" }, h("div", { class: "ancora" }, titulo, caixaNome.el), h("div", { class: "ancora" }, trilho, caixaDatas.el)),
     h("div", { class: "periodo-resumo" }, complemento, resumo, recente), palco, grafico.legenda);
-  return { el, ir, andar, desenhar, marcar: grafico.marcar };
+  return { el, ir, andar, desenhar, acender: grafico.acender };
 }
 
 // ---- Gráfico ----------------------------------------------------------------
@@ -243,8 +250,8 @@ function criarGrafico({ escolheu, abrir }) {
         return [curto ? String(Number(c.ini.slice(8))) : diaCurto(c.ini), cada > 110 ? s : cada > 24 ? s.slice(0, 3) : ""];
       }
       if (tipo === "semana") return [diaCurto(c.ini), cada > 62 ? `a ${diaCurto(c.fim)}` : ""];
-      // No ano, embaixo do mês vai quantas ele tem para revisar.
-      if (pedido.periodo.modo === "ano") return [curto ? nomeDoMes(c.ini).slice(0, 3) : nomeDoMes(c.ini), c.total && cada > 46 ? milhar(c.total - c.n) : ""];
+      // No ano, embaixo do mês vai quantas relevantes ele tem.
+      if (pedido.periodo.modo === "ano") return [curto ? nomeDoMes(c.ini).slice(0, 3) : nomeDoMes(c.ini), c.total && cada > 46 ? milhar(c.r) : ""];
       if (tipo === "mes") return [curto ? nomeDoMes(c.ini).slice(0, 3) : nomeDoMes(c.ini), (i === 0 || c.ini.slice(5, 7) === "01") ? c.ini.slice(0, 4) : ""];
       return [c.ini.slice(0, 4), ""];
     };
@@ -274,7 +281,7 @@ function criarGrafico({ escolheu, abrir }) {
     grade.replaceChildren(...[...sites].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "pt-BR")).map(([site, ns]) =>
       h("div", { class: "fileira" }, h("p", {}, h("b", {}, site), h("small", {}, plural(ns.length, "notícia", "notícias"))),
         h("div", { class: "pecas" }, ns.sort((a, b) => ordem.indexOf(sigla(a.classe)) - ordem.indexOf(sigla(b.classe))).map((n) =>
-          h("a", { href: hrefNoticia(n.rodada, n.id), class: `q ${sigla(n.classe)}${n.revisao ? " feita" : ""}`, "aria-label": n.titulo, onclick: () => { filtro.volta = n.id; },
+          h("a", { href: hrefNoticia(n.rodada, n.id), class: `q ${sigla(n.classe)}${n.revisao ? " feita" : ""}`, "aria-label": n.titulo, onclick: () => { filtro.volta = n.id; veioDe = null; },
             onpointerenter: (e) => dicaDaNoticia(e.currentTarget, n), onpointerleave: esconderDica }))))));
     if (!sites.size) vazio("Nenhuma notícia com esses filtros neste dia.");
   }
@@ -282,9 +289,12 @@ function criarGrafico({ escolheu, abrir }) {
   // --- Escolha de dias ---
 
   function marcar() {
-    const { dias } = filtro, passam = FILTROS.find((f) => f[0] === filtro.classe)[2];
+    const { dias } = filtro, passam = classesDe(filtro.classe);
     for (const s of PILHA) grade.classList.toggle("sem-" + s, !passam.includes(s));
+    grade.classList.toggle("so-uma", passam.length === 1);
     grade.classList.toggle("so-feitas", filtro.classe === "feitas");
+    grade.classList.toggle("por-fazer", filtro.classe === "rev");
+    grade.classList.toggle("so-todas", filtro.classe === "todas");
     grade.classList.toggle("escolhendo", Boolean(dias));
     const escolhidas = colunas.filter((c, i) => {
       const sim = Boolean(dias) && c.ini >= dias.de && c.fim <= dias.ate;
@@ -301,6 +311,17 @@ function criarGrafico({ escolheu, abrir }) {
     ] : [h("span", {}, (vale > 1 ? `Cada quadrado vale até ${milhar(vale)} notícias` : "Cada quadrado é uma notícia") + (pedido.noticias.some((n) => n.revisao) ? "; os vazados já foram revisados. " : ". ")
       + (mosaico ? "Passe o mouse para ler o título e clique para abrir."
         : toque ? `Toque em ${um} para ver só as notícias ${dela}.` : `Clique em ${um} para ver só as notícias ${dela} ou arraste para escolher mais de ${um.split(" ")[0]}.`))]).filter(Boolean));
+  }
+
+  /** Trocou de aba: os quadrados dela acendem de baixo para cima, como os de um dia escolhido. */
+  let apagar = null;
+  function acender() {
+    marcar();
+    clearTimeout(apagar);
+    grade.classList.remove("acendendo");
+    grade.getBoundingClientRect(); // para a animação recomeçar
+    grade.classList.add("acendendo");
+    apagar = setTimeout(() => grade.classList.remove("acendendo"), 700);
   }
 
   function escolher(dias) {
@@ -331,7 +352,7 @@ function criarGrafico({ escolheu, abrir }) {
   for (const fim of ["pointerup", "pointercancel"]) grade.addEventListener(fim, () => { inicio = null; });
 
   function aoClicar(e) {
-    if (arrastou) { arrastou = false; return; } // o clique que termina o arraste
+    if (arrastou) { arrastou = false; e.stopPropagation(); return; } // o clique que termina o arraste
     const i = indice(e);
     if (i < 0) {
       if (filtro.dias && !e.target.closest("button, a, h1, .flutuante")) escolher(null);
@@ -360,13 +381,13 @@ function criarGrafico({ escolheu, abrir }) {
     h("p", {}, partes(colunas[i]).map(([s, texto]) => h("span", { class: "parte" }, quadrado(s), texto))));
   const dicaDaNoticia = (alvo, n) => mostrarDica(alvo, manchete(n.titulo, "p"), h("p", {}, h("span", { class: "parte" }, quadrado(sigla(n.classe)), ROTULO[sigla(n.classe)] + (n.revisao ? ", já revisada" : ""))));
 
-  return { palco, legenda, desenhar, marcar, aoApertar, aoClicar, aoTeclar };
+  return { palco, legenda, desenhar, acender, aoApertar, aoClicar, aoTeclar };
 }
 
 // ---- Cartão da lista --------------------------------------------------------
 
 function cartaoDaLista({ noticias: todas, sem_noticia, sem_analise, simulada }, { noTempo, mudou, mudouClasse, verTudo }) {
-  let noticias = [], emOutrasDatas = []; // as outras só contam durante uma busca
+  let noticias = [], emOutrasDatas = []; // as outras só contam em uma busca ou nas revisadas
   const semData = todas.filter((n) => !n.dia).length, contagem = new Map();
   for (const n of todas) if (n.fonte) contagem.set(n.fonte, (contagem.get(n.fonte) || 0) + 1);
   const sites = [...contagem].sort((a, b) => a[0].localeCompare(b[0], "pt-BR"));
@@ -375,10 +396,17 @@ function cartaoDaLista({ noticias: todas, sem_noticia, sem_analise, simulada }, 
   // --- Abas das classes
   const abas = FILTROS.map(([chave, rotulo, acesos]) => {
     const quantas = h("b", {});
-    const el = h("button", { type: "button", class: "aba " + chave, onclick: () => { filtro.classe = chave; filtro.limite = LIMITE; mostrar(noticias); mudouClasse(); } },
+    const el = h("button", { type: "button", class: "aba " + chave, onclick: () => escolher(filtro.classe === chave ? "" : chave) },
       simbolo(acesos), h("span", {}, quantas, rotulo));
     return { chave, acesos, quantas, el };
   });
+  /** Escolhe uma aba ou, com "", nenhuma: aparecem todas e nada brilha. */
+  function escolher(chave) {
+    filtro.classe = chave;
+    filtro.limite = LIMITE;
+    mostrar(noticias);
+    mudouClasse();
+  }
   const trilho = h("div", { class: "trilho abas", role: "group", "aria-label": "Filtrar por classe" }, abas.map((a) => a.el));
   const mover = comPilula(trilho);
 
@@ -432,7 +460,7 @@ function cartaoDaLista({ noticias: todas, sem_noticia, sem_analise, simulada }, 
     const visiveis = dosDias.filter((n) => passa(n))
       .sort((a, b) => (b.dia || "").localeCompare(a.dia || "") || ordem.indexOf(sigla(a.classe)) - ordem.indexOf(sigla(b.classe)));
     filtro.fila = visiveis.map(({ rodada, id }) => ({ rodada, id }));
-    const qual = { rev: " para revisar", feitas: [" revisada", " revisadas"], r: [" relevante", " relevantes"], i: [" inconclusiva", " inconclusivas"], n: [" não relevante", " não relevantes"], todas: "" }[filtro.classe];
+    const qual = { rev: " para revisar", feitas: [" revisada", " revisadas"], r: [" relevante", " relevantes"], i: [" inconclusiva", " inconclusivas"], n: [" não relevante", " não relevantes"] }[filtro.classe] ?? "";
     total.textContent = plural(visiveis.length, "notícia", "notícias") + (Array.isArray(qual) ? qual[visiveis.length === 1 ? 0 : 1] : qual)
       + (dias ? noPeriodo({ modo: "livre", ...dias }) : periodo ? noPeriodo(periodo) : "");
 
@@ -443,7 +471,7 @@ function cartaoDaLista({ noticias: todas, sem_noticia, sem_analise, simulada }, 
       h("h3", {}, dia ? [h("b", {}, diaCurto(dia)), SEMANA[diaDaSemana(dia)] + (a1 === a2 ? "" : `, ${dia.slice(0, 4)}`)] : h("b", {}, "Sem data")), h("ul", {}, ns.map(linhaDaNoticia)))));
     titulos.hidden = !visiveis.length;
 
-    const fora = emOutrasDatas.filter((n) => passa(n)).length;
+    const fora = filtro.busca.trim() || filtro.classe === "feitas" ? emOutrasDatas.filter((n) => passa(n)).length : 0;
     outras.textContent = `Há mais ${milhar(fora)} em outras datas: ver todas`;
     outras.classList.toggle("some", !fora);
     lembrar();
@@ -471,7 +499,7 @@ function cartaoDaLista({ noticias: todas, sem_noticia, sem_analise, simulada }, 
     h("div", { class: "lista-topo" }, total, h("div", { class: "lista-acoes" }, outras, limpar),
       simulada && h("p", { class: "nota" }, "Análise simulada: ainda não vale como resultado.")),
     titulos, linhas, rodape);
-  return { el, mostrar };
+  return { el, mostrar, soltar: () => { if (filtro.classe || filtro.dias) { filtro.dias = null; escolher(""); } } };
 }
 
 /** " em dezembro de 2026", " de 3 a 10 de dezembro de 2026", " nos últimos 30 dias". */
@@ -486,7 +514,7 @@ const resumir = (vs) => (vs.length > 3 ? `${vs.slice(0, 2).join(", ")} e mais ${
 
 function linhaDaNoticia(n) {
   const s = sigla(n.classe), dado = (rotulo, valor) => h("span", { class: "dado", "data-rotulo": rotulo }, valor || h("i", {}, "–"));
-  return h("li", {}, h("a", { class: "noticia", id: "n-" + n.id, href: hrefNoticia(n.rodada, n.id), onclick: () => { filtro.volta = n.id; } }, quadrado(s, n.revisao ? "feita" : ""),
+  return h("li", {}, h("a", { class: "noticia", id: "n-" + n.id, href: hrefNoticia(n.rodada, n.id), onclick: () => { filtro.volta = n.id; veioDe = null; } }, quadrado(s, n.revisao ? "feita" : ""),
     h("span", { class: "chamada" }, manchete(n.titulo), h("span", { class: "so-leitor" }, ROTULO[s])),
     dado("Assunto", maiuscula(resumir(n.doenca.length ? n.doenca : n.categorias))), dado("Local", resumir(n.local)), dado("Site", n.fonte), n.revisao ? selo(true) : icone("direita")));
 }

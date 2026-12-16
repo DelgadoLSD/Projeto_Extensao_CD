@@ -20,6 +20,7 @@ ARQUIVOS = {  # só estes são servidos
     "/periodo.js": ("periodo.js", "text/javascript; charset=utf-8"),
     "/noticias.js": ("noticias.js", "text/javascript; charset=utf-8"),
     "/noticia.js": ("noticia.js", "text/javascript; charset=utf-8"),
+    "/desempenho.js": ("desempenho.js", "text/javascript; charset=utf-8"),
     "/estilo.css": ("estilo.css", "text/css; charset=utf-8"),
 }
 CORPO_MAXIMO = 1_000_000  # bytes
@@ -49,6 +50,7 @@ class Pedido(BaseHTTPRequestHandler):
             "/api/rodadas": lambda: d.rodadas(),
             "/api/noticias": lambda: d.lista(q.get("rodada")),
             "/api/noticia": lambda: d.noticia(q["rodada"], q["id"]),
+            "/api/desempenho": lambda: d.desempenho(),
             "/api/avaliacao": lambda: d.avaliacao(q["rodada"]),
             "/api/eventos": lambda: d.eventos(q["rodada"]),
             "/api/anotacoes": lambda: d.anotacoes(),

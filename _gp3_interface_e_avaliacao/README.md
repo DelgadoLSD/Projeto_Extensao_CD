@@ -93,12 +93,9 @@ Abre em `http://localhost:8000`. Antes, é preciso gerar pelo menos uma rodada c
 
 | Tela | O que faz |
 |---|---|
-| Notícias | As notícias analisadas de um dia, uma semana, um mês, um ano ou das datas escolhidas, com filtros de classe, site e busca. Abre no mês mais recente, com as que faltam revisar |
+| Notícias | As notícias analisadas de um dia, uma semana, um mês, um ano ou das datas escolhidas, com filtros de classe, site e busca. Abre no mês mais recente, com todas |
 | Detalhe | Mostra a análise ao lado do texto, com os trechos citados destacados, e passa para a notícia anterior ou a próxima da lista. Quem lê confirma a análise ou corrige os campos, e a notícia passa a constar como revisada |
-| Analisar link | Busca uma notícia e pede a análise. Se o site bloquear, dá para colar o texto |
-| Avaliação | Q1, Q2 e Q3 da rodada. As notas de classe e extração precisam de gabarito: `--referencias` ou a tela Anotar |
-| Comparação | Q4, entre duas rodadas: métricas, acerto por tipo de notícia e onde discordam |
-| Anotar | Cria o gabarito: quem lê a notícia marca a classe e os dados do evento |
+| Desempenho | Compara o que a IA disse com o que foi respondido nas revisões: acertos por classe, precisão, revocação e F1, acertos por período, informações mais corrigidas e a lista de erros |
 
 - **Opções:** `--referencias` (gabarito), `--noticias` (arquivo ou pasta do G1), `--analisador gp2 --alvo modulo:funcao` (quem analisa os links), `--porta`, `--sem-navegador`.
 - **De onde vêm as notícias:** sem `--noticias`, das amostras do G1 e de tudo o que há em `dados/rss`, `dados/api_wordpress` e `dados/sitemap`. Coletas e rodadas novas aparecem ao recarregar a página. O rodapé da lista diz quantas notícias ainda não foram analisadas.
@@ -107,7 +104,9 @@ Abre em `http://localhost:8000`. Antes, é preciso gerar pelo menos uma rodada c
 - **Gráfico:** clicar em um dia mostra só as notícias dele; arrastar escolhe vários; clicar no vazio ou apertar Esc desfaz. O número de colunas é limitado (dias até 45 dias, depois semanas, meses e anos), para as datas nunca se sobreporem.
 - **Lista de anotação:** sem `--noticias`, é a da amostra `rss_g1_zona_da_mata_2026-11-25.json`, para ser a mesma em todos os computadores.
 - **No celular:** abrir com `--rede`, que mostra o endereço. O celular precisa estar na mesma rede. Não há senha: quem estiver na rede também consegue abrir, então só usar em rede de confiança.
-- **Revisões:** a confirmação ou a correção feita na tela da notícia fica em `dados/gp3/revisoes.csv`, com a resposta certa, o que foi corrigido, a rodada e o modelo. O que a pessoa corrigiu vale na lista. Não entra no gabarito, porque quem responde ali já viu a resposta do modelo; a tela Avaliação mostra essas respostas à parte. O arquivo tem as colunas do gabarito e também serve em `--referencias`.
+- **Revisões:** a confirmação ou a correção feita na tela da notícia fica em `dados/gp3/revisoes.csv`, com a resposta certa, o que foi corrigido, a rodada e o modelo. O que a pessoa corrigiu vale na lista. Não entra no gabarito, porque quem responde ali já viu a resposta do modelo; a tela Desempenho usa só essas respostas. O arquivo tem as colunas do gabarito e também serve em `--referencias`.
+- **Desempenho:** a conta usa todas as notícias revisadas, de qualquer data. A revocação só aparece depois que alguém revisar notícias que a IA deu como não relevantes: sem elas, não dá para saber o que a IA deixou passar.
+- **Telas fora do menu:** Analisar link, Avaliação, Comparação e Anotar saíram do menu, e o código delas continua no projeto. As métricas por gabarito seguem disponíveis nos comandos `avaliar`, `comparar` e `relatorio`.
 - **Julgamentos:** o que a revisão diz da explicação do modelo fica em `dados/gp3/julgamentos/<rodada>.csv`, que o `avaliar.py` aceita em `--julgamentos`.
 - **Eventos:** o link "Julgar os eventos", na Avaliação, mostra lado a lado o evento do gabarito e o do modelo. As respostas ficam em `dados/gp3/julgamentos_eventos/<rodada>__<gabarito>.csv`, que o `avaliar.py` aceita em `--julgamentos-eventos`. Se o gabarito ou a resposta do modelo mudar, o julgamento antigo deixa de valer.
 - **Anotações:** ficam em `dados/gp3/anotacoes.csv`, no [formato do G3](#referências-gabarito). A tela de Avaliação as usa quando a interface é aberta sem `--referencias`; nos outros comandos, usar `--referencias dados/gp3/anotacoes.csv`.
