@@ -7,7 +7,7 @@ Agendador de Tarefas do Windows (0h, 4h, 8h, 12h, 16h e 20h)
         │
         ▼
 _gp1_coleta/agendamento/coleta_agendada.py
-  ├── 1. Coleta (G1)    RSS e API do WordPress
+  ├── 1. Coleta (G1)    RSS, API do WordPress e sitemap
   │                     → dados/<método>/<fonte>/AAAA-MM-DD_HHMMSS.json
   │
   └── 2. Análise (G2)   assim que a coleta termina: _gp2_analise_llm/modulo/pendentes.py
