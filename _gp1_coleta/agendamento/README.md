@@ -2,7 +2,7 @@
 
 Roda a coleta do Grupo 1 de 4 em 4 horas pelo Agendador de Tarefas do Windows. Cada rodada executa os métodos RSS, API do WordPress e sitemap, um depois do outro, e, assim que a coleta termina, a **análise do Grupo 2** sobre as notícias coletadas no dia. Tudo o que as etapas mostrariam no terminal vai para um registro em `dados/logs/`. O fluxo completo está em [`docs/funcionamento_do_pipeline.md`](../../docs/funcionamento_do_pipeline.md).
 
-A primeira rodada com o sitemap é mais demorada: ela traz tudo o que está nos sitemaps (mais de 1.000 notícias, a maioria do O Tempo e do Estado de Minas), e a análise dessas notícias se espalha pelas rodadas seguintes. Depois, o sitemap traz cerca de 120 notícias novas por rodada.
+O sitemap guarda até 2 dias de notícias. Na primeira coleta de cada site, só entram as das últimas 4 horas. Depois de muito tempo com o computador desligado, a rodada seguinte traz tudo o que saiu nesse intervalo (até umas 400 notícias) e demora mais.
 
 ## O que cada rodada faz
 

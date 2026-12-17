@@ -9,6 +9,7 @@ Uso, na raiz do repositório:
 
 import argparse
 from collections import Counter
+from datetime import timedelta
 from xml.etree.ElementTree import ParseError
 
 import requests
@@ -29,6 +30,10 @@ from _gp1_coleta.sitemap.sitemap import ler_sitemap
 
 METODO = "sitemap"
 
+# O sitemap guarda até 2 dias de notícias. Na primeira coleta de um site, só entra o que saiu nestas
+# últimas horas, o mesmo que uma rodada normal traz; o resto é marcado como já visto.
+PRIMEIRA_COLETA = timedelta(hours=4)
+
 
 def coletar_fonte(fonte, limite=None):
     nome = fonte["nome"]
@@ -45,6 +50,10 @@ def coletar_fonte(fonte, limite=None):
     #    Não é preciso filtrar pela data da última coleta: o sitemap guarda só 1 a 2 dias de
     #    notícias, e o registro de vistas já descarta as que vieram em rodadas anteriores.
     itens = ler_sitemap(fonte["sitemap"], secao_pelo_link=fonte.get("secao_pelo_link", True))
+    itens = [i for i in itens if i["secao"] not in fonte.get("excluir_secoes", ())]
+    if not vistos:
+        vistos = {gerar_id(i["link"]) for i in itens
+                  if i["data_publicacao"] and i["data_publicacao"] < quando - PRIMEIRA_COLETA}
     novas, conhecidas = [], vistos | ids_entregues
     for item in itens:
         if gerar_id(item["link"]) not in conhecidas:

@@ -16,8 +16,8 @@ python -m _gp1_coleta.sitemap.coletar --limite 3      no máximo 3 notícias nov
 
 Para cada site de `fontes.py`, segue o mesmo fluxo do método RSS:
 
-1. Lê o sitemap de notícias (link, título, data e, quando o link traz, a seção) e tira o que não é notícia (`eh_noticia()` em `sitemap.py`).
-2. Separa as notícias novas: as que não estão no registro de vistas do site nem já foram entregues por outro método.
+1. Lê o sitemap de notícias (link, título, data e, quando o link traz, a seção) e tira o que não é notícia (`eh_noticia()` em `sitemap.py`) e as seções que não interessam (`excluir_secoes` em `fontes.py`).
+2. Separa as notícias novas: as que não estão no registro de vistas do site nem já foram entregues por outro método. Na primeira coleta de um site, só entram as das últimas 4 horas, e as mais antigas são marcadas como vistas.
 3. Baixa a página de cada notícia nova e extrai o texto com a trafilatura, esperando 1 segundo entre os acessos ao mesmo site.
 4. Salva em `dados/sitemap/<site>/AAAA-MM-DD_HHMMSS.json` só as notícias com texto e que não são cópia de outra já entregue. As falhas vão para `descartadas_<site>.jsonl` e são tentadas de novo na rodada seguinte, enquanto estiverem no sitemap.
 
@@ -64,7 +64,15 @@ Regras por trecho do link, cada uma vinda de um caso visto na coleta:
 - `/vaga-`, `/vagas-` e `/falecimento-` (Correio Sudoeste): anúncios de emprego (13 de 50 itens do sitemap) e avisos fúnebres (4 de 50). Os avisos fúnebres saíram por decisão nossa, por não serem matéria nem informarem causa da morte; dá para voltar atrás tirando a regra.
 - `otempo.com.br/tempo/` (O Tempo): alertas automáticos do Inmet para cidades do Brasil inteiro, com texto padrão (303 de 1.000 itens do sitemap). Clima e o que é de fora de Minas estão fora do escopo nos critérios do Grupo 2, e o RSS já descarta as previsões automáticas do G1 do mesmo jeito.
 
+## Seções que ficam de fora
+
+O Estado de Minas e o O Tempo publicam centenas de notícias por dia, e a análise leva cerca de 22 s por notícia. Por isso, as seções da lista `SEM_INTERESSE`, em `fontes.py`, não são coletadas: publicidade, opinião, esporte, entretenimento, política, economia e o que é de fora do estado. Em 17/12/2026, isso tirava quase três quartos dos dois sitemaps. Uma seção nova, que não esteja na lista, continua entrando.
+
+Uma notícia de interesse que saia em uma dessas seções se perde. Para voltar a coletar uma seção, basta tirá-la da lista.
+
 ## Resultados
+
+As rodadas abaixo são anteriores ao corte das seções e ao limite da primeira coleta.
 
 | Rodada | Quando | Sites | No sitemap | Novas | Entregues / ok | Problemas |
 |---|---|---|---|---|---|---|
@@ -95,7 +103,7 @@ Extração: na rodada 1, a mediana do texto foi de 3.433 caracteres, e o texto c
 
 ## O que falta
 
-- Acompanhar as primeiras rodadas da coleta agendada, em que o sitemap entrou em 17/12/2026. A primeira traz mais de 1.000 notícias, e a análise do Grupo 2 (cerca de 25 s por notícia) se espalha pelas rodadas seguintes. Depois, são cerca de 120 notícias novas por rodada.
+- Acompanhar as primeiras rodadas da coleta agendada, em que o sitemap entrou em 17/12/2026. Num teste em 17/12/2026, a primeira coleta trouxe 50 notícias; depois, devem vir cerca de 30 por rodada.
 - Tirar as duas linhas fixas do texto do Estado de Minas.
 - Colocar uma amostra pequena em `../amostras/`.
 - Testar o Patos Hoje como possível site de Patos de Minas.
