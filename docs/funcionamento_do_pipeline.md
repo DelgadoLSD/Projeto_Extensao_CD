@@ -83,7 +83,7 @@ Quando a coleta termina, a mesma rodada roda a análise, mesmo que algum método
 
 O arquivo do dia (`dados/gp2/analises_diarias/2026-12-16.json`, por exemplo) vai acumulando ao longo das seis rodadas. O dia é o da coleta, tirado do nome do arquivo do G1. Como o arquivo é salvo a cada notícia, uma rodada interrompida não perde o que já foi feito, e a seguinte continua de onde parou. Cada análise traz a classe, a categoria, as evidências, a justificativa e os metadados (modelo, prompt e tempo). O formato está em [`_gp2_analise_llm/modulo/documentacao_modulo_gp2.md`](../_gp2_analise_llm/modulo/documentacao_modulo_gp2.md).
 
-Por padrão, a análise cobre só as coletas do dia. Para recuperar dias que ficaram com notícias sem análise (por exemplo, com o computador desligado), aumentar `DIAS_PARA_TRAS` em `_gp2_analise_llm/modulo/config.py`. Com `1`, a rodada também completa o dia anterior. Para rodar só a coleta, sem análise, trocar `ANALISAR_DEPOIS_DA_COLETA` para `False` no início do `coleta_agendada.py`.
+Por padrão, a análise cobre só as coletas do dia. Para recuperar dias que ficaram com notícias sem análise (por exemplo, com o computador desligado), aumentar `DIAS_PARA_TRAS` em `_gp2_analise_llm/modulo/config.py`. Com `1`, a rodada também completa o dia anterior; é o que a rodada agendada usa, para o caso de o computador ser desligado antes do fim. Para rodar só a coleta, sem análise, trocar `ANALISAR_DEPOIS_DA_COLETA` para `False` no início do `coleta_agendada.py`.
 
 `_gp2_analise_llm/experimentos/` não faz parte do pipeline: guarda só os testes usados para escolher o modelo e o prompt.
 
@@ -106,7 +106,7 @@ Detalhes em [`_gp3_interface_e_avaliacao/README.md`](../_gp3_interface_e_avaliac
 ## Cuidados
 
 - **Coleta e análise rodam no mesmo computador.** A pasta `dados/` não vai para o git, e a análise precisa do Ollama com o modelo. O computador precisa estar ligado e com o usuário conectado nos horários das rodadas.
-- **O Ollama precisa estar aberto.** Se não estiver, a coleta roda normalmente e as notícias do dia são analisadas numa rodada seguinte, no mesmo dia.
+- **O Ollama precisa estar aberto.** Se não estiver, a coleta roda normalmente e as notícias são analisadas numa rodada seguinte.
 - **Tempo de análise.** São cerca de 25 segundos por notícia numa GPU como a GTX 1060. Sem GPU, fica bem mais lento. A tarefa interrompe uma rodada que passe de 3h30, e o que sobrar é analisado na rodada seguinte.
-- **Duas rodadas não se sobrepõem.** Uma trava em `dados\logs\rodada_em_andamento.trava` impede isso. A trava de uma rodada interrompida é ignorada depois de 4 horas.
-- **Os registros e as análises não são apagados sozinhos.** Dá para apagar os arquivos antigos de `dados\logs\` e `dados\gp2\analises_diarias\` quando quiser.
+- **Duas rodadas não se sobrepõem.** Uma trava em `dados\logs\rodada_em_andamento.trava` impede isso. Se uma rodada for interrompida, a seguinte pode começar logo depois e continua de onde ela parou.
+- **Nada é apagado sozinho.** Dá para apagar os registros antigos de `dados\logs\` quando quiser. As notícias, as análises e as revisões precisam ficar: sem elas, as notícias somem da interface, e as respostas de quem revisou perdem o uso para avaliar ou treinar o modelo.

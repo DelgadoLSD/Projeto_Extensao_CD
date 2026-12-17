@@ -97,5 +97,5 @@ Abrir o Agendador de Tarefas e clicar em "Criar Tarefa..." (e não em "Criar Tar
 
 - **Só um computador roda a coleta.** A pasta `dados/` não vai para o git e cada computador tem o seu próprio registro de notícias já coletadas. Com a coleta agendada em dois computadores, as mesmas notícias seriam coletadas nos dois.
 - **O computador precisa estar ligado e com o usuário conectado** nos horários da coleta. Se uma rodada for perdida (computador desligado ou dormindo), ela roda assim que o computador voltar. O WordPress recupera tudo o que foi publicado desde a última coleta; o RSS recupera o que ainda estiver no feed (no G1, cerca de 11 dias; em outros feeds, bem menos).
-- **Uma rodada interrompida** (ex.: computador desligado no meio) deixa a trava em `dados\logs\`. Ela é ignorada depois de 4 horas, então a rodada seguinte já roda normalmente.
+- **Uma rodada interrompida** (ex.: computador desligado no meio) não atrapalha a seguinte, que pode ser iniciada logo depois e analisa também o que tinha faltado.
 - **O registro não é apagado sozinho.** São seis arquivos pequenos por dia; dá para apagar os antigos quando quiser.

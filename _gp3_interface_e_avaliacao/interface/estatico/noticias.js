@@ -459,7 +459,7 @@ function cartaoDaLista({ noticias: todas, sem_noticia, sem_analise, simulada }, 
 
     const visiveis = dosDias.filter((n) => passa(n))
       .sort((a, b) => (b.dia || "").localeCompare(a.dia || "") || ordem.indexOf(sigla(a.classe)) - ordem.indexOf(sigla(b.classe)));
-    filtro.fila = visiveis.map(({ rodada, id }) => ({ rodada, id }));
+    filtro.fila = visiveis.map(({ rodada, id, revisao }) => ({ rodada, id, revisada: Boolean(revisao) }));
     const qual = { rev: " para revisar", feitas: [" revisada", " revisadas"], r: [" relevante", " relevantes"], i: [" inconclusiva", " inconclusivas"], n: [" não relevante", " não relevantes"] }[filtro.classe] ?? "";
     total.textContent = plural(visiveis.length, "notícia", "notícias") + (Array.isArray(qual) ? qual[visiveis.length === 1 ? 0 : 1] : qual)
       + (dias ? noPeriodo({ modo: "livre", ...dias }) : periodo ? noPeriodo(periodo) : "");

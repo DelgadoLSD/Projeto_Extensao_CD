@@ -1,3 +1,4 @@
+import csv
 import http.client
 import json
 import os
@@ -106,6 +107,8 @@ class TestDados(Base):
                            raiz / "_gp1_coleta/amostras/x.json"):
             d = Dados(Config(AnalisadorMock(), pasta=self.pasta))
             self.assertEqual({n.id for n in d._noticias}, set("abcd"))
+            # "b" só existe na amostra do repositório: não é uma coleta à espera do modelo
+            self.assertEqual((d.rodadas()["coletadas"], d.lista()["sem_analise"]), (3, 2))
             self.assertEqual({x["id"] for x in d.anotacoes()["itens"]}, set("ab"))
 
     def test_nome_da_rodada_diz_o_site_e_as_datas(self):
@@ -216,6 +219,15 @@ class TestRevisao(Base):
         self.dados.desfazer_revisao("a")
         self.assertEqual(self.julgamento(), "")
 
+    def test_o_arquivo_nao_deixa_campo_em_duvida(self):
+        self.revisar(**self.certo(classificacao=c.NAO_RELEVANTE, localidade="", categorias="desastre"))
+        with open(self.pasta / "revisoes.csv", encoding="utf-8-sig", newline="") as f:
+            linha, = csv.DictReader(f, delimiter=";")
+        self.assertEqual((linha["localidade"], linha["explicacao"]), ("NENHUM", "nao_avaliada"))
+        self.assertEqual(linha["categorias"], "desastre")  # não relevante pode ter categoria
+        relido = self.criar().noticia("r1", "a")["revisao"]
+        self.assertEqual((relido["localidade"], relido["explicacao"]), ("NENHUM", ""))
+
     def test_corrigir_sem_mudar_nada_confirma(self):
         self.assertEqual(self.revisar(**self.certo())["acertou"], "sim")
 
@@ -277,10 +289,39 @@ class TestDesempenho(Base):
         feitas = {x["id"] for x in self.dados.lista()["noticias"] if x["revisao"]}
         self.assertEqual(feitas, {x["id"] for x in self.dados.desempenho()["revisadas"]})
 
-    def test_rodada_ou_noticia_que_sumiu_nao_derruba(self):
-        self.revisar(acertou="sim")
+    def test_rodada_que_sumiu_compara_com_a_analise_que_existe(self):
+        self.revisar(acertou="sim")  # em r1, a IA disse relevante; em r2, não relevante
         (self.pasta / "analises/r1.json").unlink()
-        self.assertEqual(self.dados.desempenho()["revisadas"], [])
+        x, = self.dados.desempenho()["revisadas"]
+        self.assertEqual((x["rodada"], x["ia"], x["certo"]), ("r2", c.NAO_RELEVANTE, c.RELEVANTE))
+        self.assertEqual(x["corrigidos"], ["classificacao", "localidade"])
+        (self.pasta / "analises/r2.json").unlink()  # sem análise nenhuma, some também da lista
+        self.assertEqual((self.dados.desempenho()["revisadas"], self.dados.lista()["noticias"]), ([], []))
+
+    def test_revisao_feita_em_outra_pasta_de_analises_continua_contando(self):
+        self.revisar(acertou="sim")  # em analises/r1.json
+        diarias = self.pasta / "diarias"
+        diarias.mkdir()
+        (diarias / "2026-12-16.json").write_text(
+            json.dumps([analise("a", c.RELEVANTE), analise("b", c.RELEVANTE)]), encoding="utf-8")
+        d = Dados(Config(AnalisadorMock(), self.pasta / "noticias.json", None, self.pasta, diarias))
+        for classe in (c.NAO_RELEVANTE, c.INCONCLUSIVA):  # corrige, desfaz e corrige de novo
+            d.desfazer_revisao("b")
+            d.revisar("2026-12-16", "b", {"acertou": "nao", "classificacao": classe})
+        self.assertEqual({x["id"] for x in d.lista()["noticias"] if x["revisao"]}, {"a", "b"})
+        self.assertEqual({x["id"]: x["certo"] for x in d.desempenho()["revisadas"]},
+                         {"a": c.RELEVANTE, "b": c.INCONCLUSIVA})
+
+    def test_antes_da_primeira_coleta_abre_vazia(self):
+        raiz = self.pasta / "nova"
+        (raiz / "_gp1_coleta/amostras").mkdir(parents=True)
+        amostra = raiz / "_gp1_coleta/amostras/x.json"
+        amostra.write_text(json.dumps([noticia("a")]), encoding="utf-8")
+        with mock.patch("_gp3_interface_e_avaliacao.interface.dados.RAIZ", raiz), \
+                mock.patch("_gp3_interface_e_avaliacao.interface.dados.NOTICIAS_PADRAO", amostra):
+            d = Dados(Config(AnalisadorMock(), pasta=raiz / "dados/gp3", analises=raiz / "dados/gp2/analises_diarias"))
+            self.assertEqual((d.rodadas()["rodadas"], d.rodadas()["coletadas"]), ([], 0))
+            self.assertEqual((d.lista()["noticias"], d.desempenho()["revisadas"]), ([], []))
 
 
 class TestConta(Base):

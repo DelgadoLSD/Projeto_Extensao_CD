@@ -177,11 +177,12 @@ function seletor(id, rotulo, rodadas, atual, mudar) {
 
 /** Rodadas do servidor e a escolhida, ou null se ainda não há nenhuma (e mostra como criar). */
 async function carregarRodadas() {
-  const { rodadas, com_erro } = await pedir("rodadas");
-  if (!rodadas.length) {
-    return { vazio: [cartao({}, cabeca("Nenhuma análise ainda", "Gere a primeira rodada. No terminal, na raiz do projeto:"),
-      h("p", { class: "codigo" }, h("code", {}, "python -m _gp3_interface_e_avaliacao.executar")),
-      ...avisosDeErro(com_erro))] };
+  const { rodadas, com_erro, coletadas } = await pedir("rodadas");
+  if (!rodadas.length) { // a primeira vez que alguém abre o site
+    const aviso = coletadas
+      ? cabeca(plural(coletadas, "notícia coletada", "notícias coletadas"), "Agora falta a IA ler cada uma. Elas aparecem aqui conforme ficam prontas: atualize a página para ver as novas.")
+      : cabeca("Ainda não há notícias", "Elas aparecem aqui depois da primeira coleta, assim que a IA ler cada uma.");
+    return { vazio: [cartao({ class: "cartao abertura vazia" }, aviso, simbolo("rixn")), ...avisosDeErro(com_erro)] };
   }
   const atual = rodadas.find((r) => r.id === guardado.ler("rodada")) || rodadas[0];
   return { rodadas, atual, com_erro };

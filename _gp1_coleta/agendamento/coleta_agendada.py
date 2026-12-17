@@ -17,7 +17,6 @@ pasta começar: ele mesmo descobre a raiz do repositório e roda cada método a 
 import os
 import subprocess
 import sys
-import time
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo  # no Windows, precisa do pacote tzdata (está no requirements.txt)
@@ -38,12 +37,10 @@ RAIZ_REPO = Path(__file__).resolve().parents[2]
 PASTA_DADOS = Path(os.environ.get("GP1_DADOS", RAIZ_REPO / "dados"))
 PASTA_LOGS = PASTA_DADOS / "logs"
 
-# Arquivo que existe enquanto uma rodada está em andamento, para duas rodadas não rodarem ao
-# mesmo tempo (ex.: uma manual e uma do Agendador). Uma trava com mais de 4 horas sobrou de uma
-# rodada interrompida e é ignorada. São 4 horas, e não 3, porque a análise do G2 deixa a rodada
-# mais longa (o Agendador a interrompe com 3h30).
+# Arquivo que fica aberto enquanto uma rodada está em andamento, para duas rodadas não rodarem ao
+# mesmo tempo (ex.: uma manual e uma do Agendador). O Windows não deixa apagar um arquivo em uso:
+# se der para apagar a trava, ela sobrou de uma rodada interrompida (ex.: computador desligado).
 TRAVA = PASTA_LOGS / "rodada_em_andamento.trava"
-TRAVA_ABANDONADA = 4 * 60 * 60  # segundos
 
 
 def agora():
@@ -57,43 +54,39 @@ def escrever(registro, mensagem):
 
 
 def pegar_trava():
-    """Cria o arquivo de trava. Devolve False se outra rodada estiver em andamento."""
-    if TRAVA.exists():
-        idade = time.time() - TRAVA.stat().st_mtime
-        if idade < TRAVA_ABANDONADA:
-            return False
-        TRAVA.unlink()  # sobrou de uma rodada interrompida
+    """Abre a trava, que precisa ficar aberta até o fim. Devolve None se outra rodada estiver em andamento."""
     try:
-        arquivo = open(TRAVA, "x")  # "x": dá erro se o arquivo já existir
-    except FileExistsError:
-        return False  # outra rodada criou a trava neste mesmo instante
-    arquivo.write(str(os.getpid()) + "\n")
-    arquivo.close()
-    return True
+        TRAVA.unlink(missing_ok=True)  # dá erro se outra rodada estiver com ela aberta
+        return open(TRAVA, "x+")  # "x": dá erro se outra rodada a criou neste mesmo instante
+    except OSError:
+        return None
 
 
-def rodar_metodo(metodo, argumentos, registro):
+def rodar_metodo(metodo, argumentos, registro, trava):
     """Roda um método de coleta como programa separado e devolve o código de saída."""
-    return rodar_modulo("_gp1_coleta." + metodo + ".coletar", argumentos, registro)
+    return rodar_modulo("_gp1_coleta." + metodo + ".coletar", argumentos, registro, trava)
 
 
-def rodar_modulo(modulo, argumentos, registro):
+def rodar_modulo(modulo, argumentos, registro, trava):
     """Roda um módulo como um programa separado e devolve o código de saída (0 = sem erro).
 
     Como cada etapa é um programa separado, se uma quebrar, as outras rodam normalmente.
-    Tudo o que ela mostraria no terminal vai para o registro.
+    Tudo o que ela mostraria no terminal vai para o registro. Ela também fica com a trava aberta
+    (no lugar do teclado, que não usa): se este programa for fechado e ela continuar, a trava vale.
     """
     comando = [sys.executable, "-m", modulo] + argumentos
 
     ambiente = dict(os.environ)
     ambiente["PYTHONIOENCODING"] = "utf-8"  # acentos no registro
     ambiente["PYTHONUNBUFFERED"] = "1"  # mensagens gravadas na ordem em que acontecem
+    # A análise lê também o que sobrou de ontem, se uma rodada foi interrompida antes da meia-noite.
+    ambiente.setdefault("GP2_DIAS_PARA_TRAS", "1")
 
     opcoes = 0
     if os.name == "nt":
         opcoes = subprocess.CREATE_NO_WINDOW  # no Windows, sem abrir janela de terminal
 
-    resultado = subprocess.run(comando, cwd=RAIZ_REPO, env=ambiente, stdout=registro,
+    resultado = subprocess.run(comando, cwd=RAIZ_REPO, env=ambiente, stdin=trava, stdout=registro,
                                stderr=subprocess.STDOUT, creationflags=opcoes)
     return resultado.returncode
 
@@ -104,7 +97,8 @@ def main():
     caminho_registro = PASTA_LOGS / (agora().strftime("%Y-%m-%d_%H%M%S") + ".log")
 
     with open(caminho_registro, "a", encoding="utf-8") as registro:
-        if not pegar_trava():
+        trava = pegar_trava()
+        if trava is None:
             escrever(registro, "outra rodada ainda está em andamento; esta não foi feita")
             return 0
 
@@ -112,7 +106,7 @@ def main():
         try:
             for metodo in METODOS:
                 escrever(registro, "===== " + metodo + ": início")
-                codigo = rodar_metodo(metodo, argumentos, registro)
+                codigo = rodar_metodo(metodo, argumentos, registro, trava)
                 escrever(registro, "===== " + metodo + ": fim (código de saída " + str(codigo) + ")")
                 if codigo != 0:
                     falhas += 1
@@ -120,13 +114,14 @@ def main():
             # Análise do G2: roda mesmo que algum método tenha falhado, sobre o que foi coletado.
             if ANALISAR_DEPOIS_DA_COLETA:
                 escrever(registro, "===== análise (G2): início")
-                codigo = rodar_modulo(MODULO_ANALISE, [], registro)
+                codigo = rodar_modulo(MODULO_ANALISE, [], registro, trava)
                 escrever(registro, "===== análise (G2): fim (código de saída " + str(codigo) + ")")
                 if codigo != 0:
                     falhas += 1
             escrever(registro, "===== rodada terminada: " + str(falhas) + " etapa(s) com erro")
         finally:
-            TRAVA.unlink()  # libera a trava mesmo se algo der errado no meio
+            trava.close()  # libera a trava mesmo se algo der errado no meio
+            TRAVA.unlink(missing_ok=True)
 
     # O código de saída aparece no Agendador como "Resultado da última execução" (0 = tudo certo;
     # senão, o número de etapas com erro, contando a análise).

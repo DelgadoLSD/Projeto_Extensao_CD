@@ -51,6 +51,7 @@ OPCOES_CATEGORIA = [[k, c.ROTULOS_CATEGORIA[k], SOBRE_CATEGORIA[k]] for k in c.C
 # As colunas do gabarito vêm primeiro, para o arquivo também servir em --referencias.
 COLUNAS_REVISAO = (*referencias.COLUNAS_G3, "acertou", "corrigidos", "explicacao", "rodada", "modelo",
                    "versao_prompt", "revisada_em")
+NAO_AVALIADA = "nao_avaliada"  # no arquivo, a justificativa que a pessoa não julgou; no programa, ""
 
 
 class NaoEncontrado(Exception):
@@ -76,6 +77,7 @@ class Dados:
         self._revisoes_lidas: tuple[int, dict[str, dict[str, str]]] = (0, {})  # (quando mudou, linhas)
         self._noticias: list[Noticia] = []
         self._por_id: dict[str, Noticia] = {}
+        self._coletadas: set[str] = set()  # ids, sem as amostras do repositório
         self._coletas: dict[Path, tuple[int, list[Noticia]]] = {}  # arquivo: (quando mudou, notícias)
         self._atualizar_noticias()
         # Sem --noticias, a lista de anotação é a da amostra: a mesma em todos os computadores.
@@ -106,6 +108,8 @@ class Dados:
             # A mesma notícia pode estar na amostra e em dados/: conta uma vez.
             self._por_id = {n.id: n for _, ns in lidas.values() for n in ns}
             self._noticias = list(self._por_id.values())
+            amostras = None if self.cfg.noticias else NOTICIAS_PADRAO.parent
+            self._coletadas = {n.id for arq, (_, ns) in lidas.items() if amostras not in arq.parents for n in ns}
 
     # --- Rodadas -----------------------------------------------------------
 
@@ -125,7 +129,8 @@ class Dados:
         for r in validas:
             if nomes.count(r["nome"]) > 1:  # mesmo site, datas e modelo: só o arquivo diferencia
                 r["nome"] += f", {r['id']}"
-        return {"rodadas": validas, "com_erro": com_erro, "analisador": self.cfg.analisador.nome}
+        return {"rodadas": validas, "com_erro": com_erro, "analisador": self.cfg.analisador.nome,
+                "coletadas": len(self._coletadas)}
 
     def _nome_da_rodada(self, stem: str, analises: list[Analise]) -> str:
         """Nome para as pessoas: o site e as datas das notícias ou, sem isso, quando rodou."""
@@ -195,7 +200,7 @@ class Dados:
         ordem = {c.RELEVANTE: 0, c.INCONCLUSIVA: 1, None: 2, c.NAO_RELEVANTE: 3}
         itens.sort(key=lambda x: ordem[x["classe"]])
         return {"noticias": itens, "sem_noticia": len(analises) - len(itens),
-                "sem_analise": len(self._por_id.keys() - analises.keys()),
+                "sem_analise": len(self._coletadas - analises.keys()),
                 "simulada": _simulada([a for _, a in analises.values()])}
 
     def _noticia_e_analise(self, rodada: str, id_: str) -> tuple[Noticia, Analise]:
@@ -246,13 +251,15 @@ class Dados:
         mudou = self._arquivo_revisoes.stat().st_mtime_ns
         if self._revisoes_lidas[0] != mudou:
             linhas = [{k: (x.get(k) or "").strip() for k in COLUNAS_REVISAO} for x in ler_csv(self._arquivo_revisoes)]
+            for x in linhas:
+                x["explicacao"] = x["explicacao"].replace(NAO_AVALIADA, "")
             self._revisoes_lidas = (mudou, {x["id_noticia"]: x for x in linhas if x["id_noticia"]})
         return self._revisoes_lidas[1]
 
     def _gravar_revisoes(self, todas: dict[str, dict[str, str]]) -> None:
         self._arquivo_revisoes.parent.mkdir(parents=True, exist_ok=True)
         novo = self._arquivo_revisoes.with_suffix(".tmp")
-        gravar_csv(novo, COLUNAS_REVISAO, list(todas.values()))
+        gravar_csv(novo, COLUNAS_REVISAO, [{**x, "explicacao": x["explicacao"] or NAO_AVALIADA} for x in todas.values()])
         novo.replace(self._arquivo_revisoes)  # troca de uma vez: o arquivo nunca fica pela metade
         self._revisoes_lidas = (self._arquivo_revisoes.stat().st_mtime_ns, todas)
         self._mudancas += 1
@@ -278,6 +285,8 @@ class Dados:
             linha.update(do_modelo, explicacao="sustentada")
         if not linha["classificacao"]:
             raise ErroDeFormato("Falta marcar a classe.")
+        for k in (*CAMPOS_EVENTO, "categorias"):  # quem apaga o que o modelo disse responde que não há nenhum
+            linha[k] = linha[k] or referencias.NENHUM
         corrigidos = [k for k in CAMPOS_RESPOSTA if not _iguais(linha[k], do_modelo[k])]
         if linha["explicacao"] in ("parcial", "nao_sustentada"):
             corrigidos.append("explicacao")
@@ -506,19 +515,26 @@ class Dados:
 
     def desempenho(self) -> dict:
         """Cada notícia revisada, com a classe que a IA deu e a que a pessoa confirmou ou corrigiu."""
-        arquivos, analises, revisadas = self._arquivos(), {}, []
+        lista, arquivos, analises, revisadas = self.lista(), self._arquivos(), {}, []
+        na_lista = {n["id"]: n["rodada"] for n in lista["noticias"]}
         for x in self._revisoes().values():
-            rodada, noticia = x["rodada"], self._por_id.get(x["id_noticia"])
-            if not x["acertou"] or rodada not in arquivos or noticia is None:
+            noticia = self._por_id.get(x["id_noticia"])
+            if not x["acertou"] or noticia is None:
                 continue
-            if rodada not in analises:
-                analises[rodada] = {a.id_noticia: a for a in self._analises(rodada)}
-            a = analises[rodada].get(noticia.id)
+            # A análise que a pessoa viu. Se o arquivo dela não está mais aqui, a que a lista mostra.
+            for rodada in (x["rodada"], na_lista.get(noticia.id)):
+                if rodada in arquivos and rodada not in analises:
+                    analises[rodada] = {a.id_noticia: a for a in self._analises(rodada)}
+                a = analises.get(rodada, {}).get(noticia.id)
+                if a:
+                    break
             if a:
+                corrigidos = _valores(x["corrigidos"])
+                if rodada != x["rodada"]:
+                    corrigidos = [k for k, v in _resposta(a).items() if not _iguais(x[k], v)]
                 revisadas.append({"id": noticia.id, "rodada": rodada, "titulo": noticia.titulo, "dia": _dia(noticia),
                                   "ia": a.classificacao, "certo": x["classificacao"],
-                                  "corrigidos": _valores(x["corrigidos"]), "justificativa": bool(x["explicacao"])})
-        lista = self.lista()
+                                  "corrigidos": corrigidos, "justificativa": bool(x["explicacao"])})
         dias = sorted(n["dia"] for n in lista["noticias"] if n["dia"])
         return {"revisadas": revisadas, "total": len(lista["noticias"]), "simulada": lista["simulada"],
                 "de": dias[0] if dias else None, "ate": dias[-1] if dias else None}

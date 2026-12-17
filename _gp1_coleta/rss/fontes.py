@@ -14,6 +14,10 @@ Os outros feeds regionais do G1 seguem o mesmo padrão de endereço:
     https://g1.globo.com/rss/g1/mg/grande-minas/
 """
 
+# Desde 16/12/2026 o G1 publica, toda madrugada, uma previsão do tempo automática por cidade:
+# eram 182 dos 197 itens dos dois feeds. Notícias sobre chuva e temporal continuam entrando.
+PREVISAO_AUTOMATICA = "/previsao-do-tempo-hoje-para-"
+
 FONTES = [
     {
         "nome": "G1 Zona da Mata",
@@ -21,7 +25,7 @@ FONTES = [
         # O feed do G1 também traz páginas que não são matéria (ex.: "ao vivo" da TV).
         "filtro_link": "/noticia/",
         # Conteúdo pago por empresas, não jornalístico (4 das 99 notícias na coleta de 25/11/2026).
-        "excluir_links": ["/especial-publicitario/"],
+        "excluir_links": ["/especial-publicitario/", PREVISAO_AUTOMATICA],
         # No G1 a única categoria dos itens é "G1", que não indica a seção.
         "secao_das_tags": False,
     },
@@ -31,7 +35,7 @@ FONTES = [
         "nome": "G1 Sul de Minas",
         "feed": "https://g1.globo.com/rss/g1/mg/sul-de-minas/",
         "filtro_link": "/noticia/",
-        "excluir_links": ["/especial-publicitario/"],
+        "excluir_links": ["/especial-publicitario/", PREVISAO_AUTOMATICA],
         "secao_das_tags": False,
     },
     {
