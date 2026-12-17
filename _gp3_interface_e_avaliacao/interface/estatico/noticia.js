@@ -133,7 +133,7 @@ function barraDoTrecho(texto, usar) {
 
 const SOBRE_TRECHO = { no_titulo: "está no título", aproximada: "parecido com o texto, não idêntico", nao_encontrada: "não está no texto" };
 const JUSTIFICATIVA = [["sustentada", "Correta"], ["parcial", "Em parte"], ["nao_sustentada", "Errada"]];
-let veioDe = null; // a tela Desempenho, quando foi ela que abriu a notícia
+let veioDe = null; // quem abriu a notícia, quando não foi a lista: o Desempenho ou uma coleta, que traz o endereço e a fila dela
 // Id da notícia: a correção começada e ainda não salva. Resiste a recarregar a página.
 let rascunhos = new Map();
 try { rascunhos = new Map(JSON.parse(sessionStorage.getItem("cris-rascunhos"))); } catch { /* começa sem nenhum */ }
@@ -278,24 +278,24 @@ async function telaNoticia(rodada, id) {
 
 /** A barra de cima: volta para a lista, passa para as vizinhas na mesma ordem e diz se já foi revisada. */
 function passosDaNoticia(rodada, id, revisao) {
-  const avulsa = rodada === "avulsas", i = avulsa || veioDe ? -1 : filtro.fila.findIndex((n) => n.id === id);
-  const esta = filtro.fila[i], minha = vez; // a vez desta tela: se mudou, a pessoa já foi para outra
-  const vizinha = (passo) => (i < 0 ? undefined : filtro.fila[i + passo]);
-  const abrir = (n, lado) => { sentido = lado; filtro.volta = n.id; location.hash = hrefNoticia(n.rodada, n.id); };
+  const avulsa = rodada === "avulsas", fila = veioDe ? veioDe.fila || [] : filtro.fila, i = avulsa ? -1 : fila.findIndex((n) => n.id === id);
+  const esta = fila[i], minha = vez; // a vez desta tela: se mudou, a pessoa já foi para outra
+  const vizinha = (passo) => (i < 0 ? undefined : fila[i + passo]);
+  const abrir = (n, lado) => { sentido = lado; (veioDe || filtro).volta = n.id; location.hash = hrefNoticia(n.rodada, n.id); };
   const ir = (passo) => { const n = vizinha(passo); if (n) abrir(n, passo); };
   aoTecla = (e) => { if (e.key === "ArrowLeft") ir(-1); if (e.key === "ArrowRight") ir(1); };
   const botaoDe = (passo, nome, conteudo) => h("button", { type: "button", class: "botao leve", disabled: !vizinha(passo), onclick: () => ir(passo) }, conteudo, h("span", { class: "so-leitor" }, nome));
-  const quais = { rev: "para revisar", feitas: "revisadas", r: "relevantes", i: "inconclusivas", n: "não relevantes" }[filtro.classe] ?? "notícias";
+  const quais = { rev: "para revisar", feitas: "revisadas", r: "relevantes", i: "inconclusivas", n: "não relevantes" }[(veioDe || filtro).classe] ?? "notícias";
   const situacao = h("span", { class: "situacao" }, selo(revisao));
   return {
     el: h("div", { class: "passos" },
-      h("a", { class: "botao leve", href: veioDe ? "#/desempenho" : avulsa ? "#/analisar" : "#/" }, icone("esquerda"), h("span", {}, veioDe ? "Voltar para o desempenho" : avulsa ? "Analisar outra" : ["Voltar", h("span", { class: "so-largo" }, " para a lista")])),
+      h("a", { class: "botao leve", href: veioDe ? veioDe.href || "#/desempenho" : avulsa ? "#/analisar" : "#/" }, icone("esquerda"), h("span", {}, veioDe ? veioDe.nome || "Voltar para o desempenho" : avulsa ? "Analisar outra" : ["Voltar", h("span", { class: "so-largo" }, " para a lista")])),
       i >= 0 && h("div", { class: "passos-fila" }, botaoDe(-1, "Notícia anterior", [icone("esquerda"), h("span", { class: "so-largo" }, "Anterior")]),
-        h("span", {}, `${milhar(i + 1)} de ${milhar(filtro.fila.length)}`, h("span", { class: "so-largo" }, " " + quais)),
+        h("span", {}, `${milhar(i + 1)} de ${milhar(fila.length)}`, h("span", { class: "so-largo" }, " " + quais)),
         botaoDe(1, "Próxima notícia", [h("span", { class: "so-largo" }, "Próxima"), icone("direita")])), situacao),
     revisada: (r) => { situacao.replaceChildren(selo(r)); situacao.classList.toggle("agora", Boolean(r)); if (esta) esta.revisada = Boolean(r); },
     seguir: (recado) => {
-      const proxima = esta && minha === vez && filtro.fila.slice(i + 1).find((n) => !n.revisada);
+      const proxima = esta && minha === vez && fila.slice(i + 1).find((n) => !n.revisada);
       if (!proxima) return false;
       abrir(proxima, 1);
       addEventListener("hashchange", () => avisar(recado, () => abrir(esta, -1), "Voltar"), { once: true }); // depois que a troca de tela apaga o recado antigo

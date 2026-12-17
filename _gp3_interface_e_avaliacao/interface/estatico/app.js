@@ -533,7 +533,7 @@ document.addEventListener("keydown", (e) => {
 // ---- Navegação --------------------------------------------------------------
 
 const TELAS = { "": ["noticias", telaNoticias, "Notícias"], noticia: ["noticias", telaNoticia, "Notícia"],
-  desempenho: ["desempenho", telaDesempenho, "Desempenho"] };
+  desempenho: ["desempenho", telaDesempenho, "Desempenho"], coletas: ["coletas", telaColetas, "Coletas"] };
 const moverMenu = comPilula(document.querySelector(".menu"));
 let vez = 0;
 let lugar = null; // posição da tela no menu, para saber de que lado a próxima entra

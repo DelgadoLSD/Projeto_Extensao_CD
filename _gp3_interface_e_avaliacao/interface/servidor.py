@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from ..integracao import ErroDeFormato
 from ..integracao.coleta import ColetaFalhou
+from .coletas import COLETAS
 from .dados import Dados, NaoEncontrado
 
 ESTATICO = Path(__file__).parent / "estatico"
@@ -21,7 +22,9 @@ ARQUIVOS = {  # só estes são servidos
     "/noticias.js": ("noticias.js", "text/javascript; charset=utf-8"),
     "/noticia.js": ("noticia.js", "text/javascript; charset=utf-8"),
     "/desempenho.js": ("desempenho.js", "text/javascript; charset=utf-8"),
+    "/coletas.js": ("coletas.js", "text/javascript; charset=utf-8"),
     "/estilo.css": ("estilo.css", "text/css; charset=utf-8"),
+    "/coletas.css": ("coletas.css", "text/css; charset=utf-8"),
 }
 CORPO_MAXIMO = 1_000_000  # bytes
 CSP = ("default-src 'self'; style-src 'self' https://fonts.googleapis.com; "
@@ -51,6 +54,9 @@ class Pedido(BaseHTTPRequestHandler):
             "/api/noticias": lambda: d.lista(q.get("rodada")),
             "/api/noticia": lambda: d.noticia(q["rodada"], q["id"]),
             "/api/desempenho": lambda: d.desempenho(),
+            "/api/coletas": lambda: COLETAS.estado(),
+            "/api/coletas/dias": lambda: COLETAS.dias(d.lista()["noticias"]),
+            "/api/coleta": lambda: COLETAS.uma(q["id"], d.lista()["noticias"]),
             "/api/avaliacao": lambda: d.avaliacao(q["rodada"]),
             "/api/eventos": lambda: d.eventos(q["rodada"]),
             "/api/anotacoes": lambda: d.anotacoes(),

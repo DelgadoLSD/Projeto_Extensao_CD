@@ -80,6 +80,7 @@ Tudo é salvo em `dados/gp3/` (fora do git), e nada sobrescreve uma execução a
 | **Mostrar** | |
 | `interface/servidor.py` | O servidor web |
 | `interface/dados.py` | O que cada tela mostra |
+| `interface/coletas.py` | O que a tela Coletas mostra, tirado dos registros da coleta agendada |
 | `interface/estatico/` | As telas (HTML, CSS e JavaScript) |
 | `integracao/coleta.py` | Busca a notícia de um link, com o código do G1 |
 
@@ -96,6 +97,7 @@ Abre em `http://localhost:8000`. Antes, é preciso gerar pelo menos uma rodada c
 | Notícias | As notícias analisadas de um dia, uma semana, um mês, um ano ou das datas escolhidas, com filtros de classe, site e busca. Abre no mês mais recente, com todas |
 | Detalhe | Mostra a análise ao lado do texto, com os trechos citados destacados, e passa para a notícia anterior ou a próxima da lista. Quem lê confirma a análise ou corrige os campos, e a notícia passa a constar como revisada |
 | Desempenho | Compara o que a IA disse com o que foi respondido nas revisões: acertos por classe, precisão, revocação e F1, acertos por período, informações mais corrigidas e a lista de erros |
+| Coletas | Quanto falta para a próxima coleta automática, as coletas do dia em uma linha (feitas, perdidas e programadas) e, para cada uma dos últimos 14 dias, quantas notícias vieram, quantas são relevantes e quantas faltam revisar. Clicar em uma mostra as notícias dela. Durante uma coleta, acompanha a leitura da IA e estima quanto falta |
 
 - **Opções:** `--analises` (pasta das análises; padrão: `dados/gp2/analises_diarias`, as análises diárias do pipeline), `--referencias` (gabarito), `--noticias` (arquivo ou pasta do G1), `--analisador gp2 --alvo modulo:funcao` (quem analisa os links), `--porta`, `--sem-navegador`.
 - **De onde vêm as notícias:** sem `--noticias`, das amostras do G1 e de tudo o que há em `dados/rss`, `dados/api_wordpress` e `dados/sitemap`. Coletas e rodadas novas aparecem ao recarregar a página. O rodapé da lista diz quantas notícias ainda não foram analisadas.
@@ -106,6 +108,7 @@ Abre em `http://localhost:8000`. Antes, é preciso gerar pelo menos uma rodada c
 - **No celular:** abrir com `--rede`, que mostra o endereço. O celular precisa estar na mesma rede. Não há senha: quem estiver na rede também consegue abrir, então só usar em rede de confiança.
 - **Revisões:** a confirmação ou a correção feita na tela da notícia fica em `dados/gp3/revisoes.csv`, com a resposta certa, o que foi corrigido, a rodada e o modelo. O que a pessoa corrigiu vale na lista. Não entra no gabarito, porque quem responde ali já viu a resposta do modelo; a tela Desempenho usa só essas respostas. O arquivo tem as colunas do gabarito e também serve em `--referencias`.
 - **Desempenho:** a conta usa todas as notícias revisadas, de qualquer data. A revocação só aparece depois que alguém revisar notícias que a IA deu como não relevantes: sem elas, não dá para saber o que a IA deixou passar.
+- **Coletas:** a tela só lê o que a coleta agendada já grava em `dados/logs/` e pergunta ao Agendador de Tarefas do Windows o horário da próxima. Por isso, só mostra tudo no computador em que a coleta roda. Apagar um registro de `dados/logs/` tira aquela coleta da tela, mas não apaga as notícias dela.
 - **Telas fora do menu:** Analisar link, Avaliação, Comparação e Anotar saíram do menu, e o código delas continua no projeto. As métricas por gabarito seguem disponíveis nos comandos `avaliar`, `comparar` e `relatorio`.
 - **Julgamentos:** o que a revisão diz da explicação do modelo fica em `dados/gp3/julgamentos/<rodada>.csv`, que o `avaliar.py` aceita em `--julgamentos`.
 - **Eventos:** o link "Julgar os eventos", na Avaliação, mostra lado a lado o evento do gabarito e o do modelo. As respostas ficam em `dados/gp3/julgamentos_eventos/<rodada>__<gabarito>.csv`, que o `avaliar.py` aceita em `--julgamentos-eventos`. Se o gabarito ou a resposta do modelo mudar, o julgamento antigo deixa de valer.

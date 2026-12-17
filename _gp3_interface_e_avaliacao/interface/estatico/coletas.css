@@ -1,0 +1,76 @@
+/* A tela Coletas. Cores, linhas, colunas e abas são as da tela Notícias, no estilo.css: aqui só o que é desta. */
+
+/* ---- Hoje ----------------------------------------------------------------- */
+.hoje { gap: 20px; padding-block: 28px 24px; }
+.hoje-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; }
+.hoje h1, .nome-da-coleta { max-width: none; font-size: clamp(27px, 2.9vw, 40px); line-height: 44px; font-variant-numeric: tabular-nums; }
+
+/* O dia em uma linha. Cada coleta é um quadrado, como no logo: verde, a que rodou; laranja, a próxima; vazio, o resto. */
+.linha-do-dia { position: relative; height: 92px; margin: 8px 40px 0; }
+.linha-do-dia::before, .passou { content: ""; position: absolute; top: 14px; left: 0; width: 100%; height: 4px; border-radius: 2px; background: var(--ln); }
+.passou { background: var(--ok); transform-origin: left; }
+.marca { position: absolute; left: var(--em); translate: -50%; }
+.marca > * { display: grid; justify-items: center; text-align: center; white-space: nowrap; text-decoration: none; }
+.marca i { position: relative; display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 9px; border: 2px solid var(--ln2); border-radius: 8px; background: var(--carta); box-shadow: 0 0 0 6px var(--carta); transition: transform .15s; }
+.marca b { font-size: 19px; font-weight: 700; line-height: 1.25; }
+.marca small { font-size: 15px; font-weight: 400; line-height: 1.35; color: var(--mu); }
+.marca.concluida i { border-color: var(--ok); background: var(--ok); color: var(--carta); }
+.marca .icone { width: 22px; height: 22px; stroke-width: 3; }
+.marca a:hover { color: inherit; }
+.marca a:hover i { transform: scale(1.12); }
+.marca.perdida i { border-style: dashed; }
+.marca.perdida b { color: var(--mu); }
+.marca:is(.proxima, .andamento) i { border-color: var(--r); background: var(--r); }
+.marca:is(.erro, .interrompida) i { border-color: var(--r); }
+.marca:is(.proxima, .andamento, .erro, .interrompida) small { color: var(--r-t); font-weight: 600; }
+ol:has(> .andamento) > .proxima i { background: var(--carta); } /* durante uma coleta, o destaque é dela */
+
+/* Durante uma coleta */
+.progresso-da-coleta { display: grid; gap: 8px; }
+.progresso-da-coleta p { display: flex; justify-content: space-between; gap: 24px; min-height: 26px; font-size: 17px; color: var(--mu); }
+.barra-da-leitura { height: 14px; overflow: hidden; border-radius: 5px; background: var(--poco); box-shadow: inset 0 0 0 1px var(--ln); }
+.barra-da-leitura::before { content: ""; display: block; width: var(--feito); height: 100%; border-radius: 5px; background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / .38) 50%, transparent 65%) -240px 0 / 240px 100% no-repeat, var(--r); transition: width 1s linear; }
+.barra-da-leitura.buscando::before { width: 22%; }
+
+/* ---- As coletas ----------------------------------------------------------- */
+.lista-coletas .titulos div, .lista-coletas .noticia { grid-template-columns: 96px minmax(0, 1fr) 140px 140px 20px; }
+.lista-coletas .titulos div > :first-child { padding: 0; }
+.lista-coletas .titulos div > :nth-child(2) { text-align: left; }
+.lista-coletas .noticia { min-height: 68px; }
+.lista-coletas .noticia.viva { background: var(--realce); }
+.cores { display: flex; gap: 20px; font-size: 15px; color: var(--mu); }
+.cores span { display: inline-flex; align-items: center; gap: 8px; }
+.hora { font-size: 19px; font-weight: 700; text-align: center; }
+.quantas { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.quantas b { flex: none; min-width: 48px; font-size: 25px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+.quantas > span { flex: 1; display: grid; gap: 3px; min-width: 0; }
+.quantas small { color: var(--r-t); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.fita { display: flex; gap: 2px; width: var(--largura); min-width: 10px; height: 16px; overflow: hidden; border-radius: 5px; transform-origin: left; }
+.fita:empty { display: none; }
+.fita i { flex: var(--parte) 1 0; min-width: 5px; border-radius: 1px; background: var(--n); }
+.fita .r { background: var(--r); }
+.fita .i { background: var(--i); }
+.fita .x { background: var(--mu); }
+.fita .por-ler { background: color-mix(in srgb, var(--ln2) 50%, transparent); }
+.lista-coletas .dado { display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; }
+.lista-coletas .dado .selo { width: 25px; height: 25px; }
+.tem-relevante { display: grid; grid-template-columns: 15px auto; align-items: center; gap: 10px; min-width: 46px; } /* os quadrados, um embaixo do outro */
+.tem-relevante .q { width: 15px; height: 15px; }
+.sem-coleta { padding: 15px 20px 15px 34px; font-size: 16px; color: var(--mu); }
+
+/* O ponto no menu e na linha, enquanto uma coleta acontece */
+.menu .ao-vivo::after, .viva .hora::after { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--r); }
+.viva .hora::after { margin-left: 8px; }
+.menu .ao-vivo[aria-current]::after { background: currentColor; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chegando .fita, .passou { animation: esticar .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .barra-da-leitura::before { animation: brilhar 1.9s linear infinite; }
+  @keyframes brilhar { to { background-position: calc(100% + 240px) 0, 0 0; } }
+  .barra-da-leitura.buscando::before { animation: buscar 1.5s ease-in-out infinite alternate; }
+  @keyframes buscar { from { transform: translateX(-30%); } to { transform: translateX(385%); } }
+  .marca.andamento i::after { content: ""; position: absolute; inset: -2px; border: 2px solid var(--r); border-radius: 8px; animation: onda 1.5s ease-out infinite; }
+  @keyframes onda { from { opacity: .9; } to { opacity: 0; transform: scale(1.75); } }
+  .menu .ao-vivo::after, .viva .hora::after { animation: piscar .8s ease-in-out infinite alternate; }
+  @keyframes piscar { to { opacity: .2; } }
+}
