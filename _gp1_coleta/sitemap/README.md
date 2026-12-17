@@ -6,6 +6,12 @@ Responsáveis: Mari e Fernando. O código usado por todos os métodos (acesso ao
 
 Na raiz do repositório:
 
+```
+python -m _gp1_coleta.sitemap.sitemap                 teste rápido: lê o sitemap do Estado de Minas e mostra 5 notícias
+python -m _gp1_coleta.sitemap.coletar                 coleta completa dos sites de fontes.py
+python -m _gp1_coleta.sitemap.coletar --limite 3      no máximo 3 notícias novas por site (para testar)
+```
+
 ## O que cada rodada faz
 
 Para cada site de `fontes.py`, segue o mesmo fluxo do método RSS:
