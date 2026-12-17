@@ -42,11 +42,20 @@ def secao_do_link(link):
     return partes[0] if partes else None
 
 
+# Trechos de link de páginas que não são notícia. Cada regra veio de um caso visto na coleta.
+LINKS_EXCLUIDOS = [
+    # Estado de Minas: atalho para uma matéria que já está no sitemap com o link verdadeiro.
+    # O link dá erro 404 (visto na coleta de 16/12/2026).
+    "/redirect/",
+]
+
+
 def eh_noticia(link, titulo):
-    """Filtro para tirar o que não é notícia (ex.: vagas de emprego no Correio Sudoeste)."""
-    # TODO: começar simples (retornar True) e ir adicionando regras
-    # conforme aparecerem casos nos outros sites.
-    return True
+    """Filtro para tirar o que não é notícia (ex.: vagas de emprego no Correio Sudoeste).
+
+    As regras ficam em LINKS_EXCLUIDOS, e cada site novo pode trazer casos novos.
+    """
+    return not any(trecho in link for trecho in LINKS_EXCLUIDOS)
 
 
 def _baixar_xml(url):
