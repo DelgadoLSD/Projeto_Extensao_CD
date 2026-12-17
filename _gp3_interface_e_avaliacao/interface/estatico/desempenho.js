@@ -58,7 +58,7 @@ function aberturaDoDesempenho({ revisadas: ns, total, simulada, de, ate }) {
       h("h1", {}, titulo),
       h("p", { class: "guia" }, frase),
       simulada && h("p", { class: "nota" }, "Análise simulada: ainda não vale como resultado."),
-      h("div", { class: "progresso" }, h("p", {}, "Ao todo, você já revisou ", h("b", {}, milhar(ns.length)), ` das ${milhar(total)} notícias que a IA leu`, de && `, publicadas de ${deAte(de, ate)}`, "."),
+      h("div", { class: "progresso" }, h("p", {}, "Ao todo, você já revisou ", h("b", {}, milhar(ns.length)), ` das ${milhar(total)} notícias que a IA leu`, de && `, publicadas ${de === ate ? "em" : "de"} ${deAte(de, ate)}`, "."),
         h("span", { class: "medidor", vars: { "--feito": Math.min(1, ns.length / total) } }),
         h("p", { class: "nota" }, ns.length < POUCAS && "Com mais revisões, o resultado fica mais confiável. ", "Nesta fase inicial, vale revisar todas, inclusive as não relevantes: no futuro, essas respostas podem servir para treinar a IA."),
         h("a", { class: "botao leve", href: "#/", onclick: () => { filtro.classe = "rev"; } }, "Revisar mais notícias"))),
