@@ -275,7 +275,14 @@ async function telaAnalisar() {
 async function telaAvaliacao() {
   const base = await carregarRodadas();
   if (base.vazio) return base.vazio;
-  const a = await pedir("avaliacao", { rodada: base.atual.id });
+  let a;
+  try {
+    a = await pedir("avaliacao", { rodada: base.atual.id });
+  } catch (e) {
+    // Sem isto, a tela de erro some com o seletor e não dá para trocar de rodada.
+    console.error(e);
+    return [barraDaRodada(base), cabeca("Não dá para avaliar esta rodada", e.message)];
+  }
   const cl = a.classificacao;
   const partes = [barraDaRodada(base)];
 
@@ -289,6 +296,7 @@ async function telaAvaliacao() {
           : achou === 0 ? (total === 1 ? "Não achou a única notícia relevante" : `Não achou nenhuma das ${total} notícias relevantes`)
             : `Achou ${achou} das ${total} notícias relevantes`,
       (alarmes ? `Deu ${plural(alarmes, "alarme falso", "alarmes falsos")}. ` : "Não deu alarme falso. ")
+      + (a.sem_texto ? `${plural(a.sem_texto, "notícia ficou", "notícias ficaram")} de fora por falha na extração do texto. ` : "")
       + `A conta usa ${plural(cl.total, "notícia que tem", "notícias que têm")} gabarito, de ${a.analisadas} analisadas.`
       + (a.gabarito_da_interface ? " O gabarito são as anotações feitas aqui." : "")));
     partes.push(h("dl", { class: "numeros" }, [[rel.recall, "recall das relevantes"], [rel.precisao, "precisão das relevantes"], [cl.f1_macro, "F1 macro"]]

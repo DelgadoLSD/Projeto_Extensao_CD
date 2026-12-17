@@ -37,6 +37,8 @@ class Analise:
     modelo: str | None = None
     versao_prompt: str | None = None
     tempo_inferencia_s: float | None = None
+    data_hora: str | None = None
+    erro_formato: bool | None = None  # None: o G2 não informou
     erro_execucao: str | None = None
     problemas: tuple[str, ...] = ()  # o que veio fora do formato
     bruto: dict = field(default_factory=dict, repr=False, compare=False)

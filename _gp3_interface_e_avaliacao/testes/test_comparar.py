@@ -47,6 +47,19 @@ class TestComparar(unittest.TestCase):
         self.assertEqual(r["contra_a_base"]["v2"]["passou_a_errar"], 1)
         self.assertEqual(r["rodadas"]["v2"]["execucao"]["sem_classe_valida"], 1)
 
+    def test_conta_erro_de_formato(self):
+        v2 = Rodada("v2", [Analise("a", REL, erro_formato=True), Analise("b", REL, erro_formato=False),
+                           Analise("c", NAO)])
+        r = comparar(NOTICIAS, [rodada("v1", a=REL, b=REL, c=NAO), v2], REFS)
+        self.assertEqual(r["rodadas"]["v1"]["execucao"]["erros_de_formato"], 0)
+        self.assertEqual(r["rodadas"]["v2"]["execucao"]["erros_de_formato"], 1)
+
+    def test_noticia_sem_texto_fica_fora_do_gabarito_da_comparacao(self):
+        noticias = [Noticia("a", texto="texto"), Noticia("b", texto="", extraida=False)]
+        refs = [Referencia("a", classificacao=REL), Referencia("b", classificacao=REL)]
+        r = comparar(noticias, [rodada("v1", a=REL, b=INC), rodada("v2", a=REL, b=NAO)], refs)
+        self.assertEqual([x["noticias"] for x in r["contra_a_base"].values()], [1] * len(r["contra_a_base"]))  # só a notícia a
+
     def test_tempo_ignora_noticia_sem_texto(self):
         noticias = [Noticia("a", texto="t"), Noticia("b", texto="t"), Noticia("s", extraida=False)]
         analises = [Analise("a", REL, tempo_inferencia_s=2.0), Analise("b", REL, tempo_inferencia_s=4.0),

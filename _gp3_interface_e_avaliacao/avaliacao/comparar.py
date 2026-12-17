@@ -26,7 +26,7 @@ from .. import contrato as c
 from ..integracao import Analise, ErroDeFormato, Noticia, Referencia, grupo1, grupo2, referencias
 from . import extracao, fundamentacao
 from .alinhamento import alinhar
-from .avaliar import (NOTICIAS_PADRAO, RAIZ, _pct, avaliar_com_referencias, gravar_csv,
+from .avaliar import (NOTICIAS_PADRAO, RAIZ, _pct, avaliar_com_referencias, gravar_csv, tem_texto,
                       nova_pasta, rotulos_modelo)
 
 SAIDA_PADRAO = RAIZ / "dados/gp3/comparacao"
@@ -72,6 +72,7 @@ METRICAS = (
     ("Justificativas julgadas", "fundamentacao.justificativas.julgadas", _numero, None),
     ("Com problema de formato", "execucao.com_problema_de_formato", _numero, min),
     ("Sem classe válida", "execucao.sem_classe_valida", _numero, min),
+    ("Erros de formato (JSON inválido)", "execucao.erros_de_formato", _numero, min),
     ("Erros de execução", "execucao.erros_de_execucao", _numero, min),
     ("Tempo por notícia (mediana)", "execucao.tempo_mediano_s", _segundos, min),
 )
@@ -133,6 +134,7 @@ def _execucao(analises: list[Analise], com_texto: set[str]) -> dict:
     return {
         "com_problema_de_formato": sum(bool(a.problemas) for a in analises),
         "sem_classe_valida": sum(a.classificacao is None for a in analises),
+        "erros_de_formato": sum(a.erro_formato is True for a in analises),
         "erros_de_execucao": sum(bool(a.erro_execucao) for a in analises),
         "tempo_mediano_s": statistics.median(tempos) if tempos else None,
     }
@@ -141,7 +143,8 @@ def _execucao(analises: list[Analise], com_texto: set[str]) -> dict:
 def _gabarito(noticias, comuns, refs) -> dict[str, Referencia]:
     """{id da notícia: referência}, só das comparadas que têm classe anotada."""
     al = alinhar(noticias, [Analise(i) for i in comuns], refs)
-    return {p.noticia.id: p.referencia for p in al.pares if p.referencia.classificacao is not None}
+    return {p.noticia.id: p.referencia for p in al.pares
+            if p.referencia.classificacao is not None and tem_texto(p.noticia)}
 
 
 def _por_categoria(gabarito, por_rodada) -> dict:
