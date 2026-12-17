@@ -1,6 +1,6 @@
-"""Leitura genérica de sitemaps de notícias (pessoa A).
+"""Leitura genérica de sitemaps de notícias.
 
-Meta: uma função que sirva para os 10 sites do método, tratando:
+Meta: uma função que sirva para todos os sites do método, tratando:
 - sitemap simples (<urlset>) e arquivo de índice (<sitemapindex>);
 - datas com e sem fuso horário;
 - links que não são notícia.
@@ -47,6 +47,14 @@ LINKS_EXCLUIDOS = [
     # Estado de Minas: atalho para uma matéria que já está no sitemap com o link verdadeiro.
     # O link dá erro 404 (visto na coleta de 16/12/2026).
     "/redirect/",
+    # Estado de Minas: a charge do dia é uma imagem, sem texto para analisar (1 por dia).
+    # Sem barra no começo: no link, antes do nome vem o número da matéria (.../7555784-charge-...).
+    "charge-do-jornal-estado-de-minas",
+    # Correio Sudoeste: anúncios de vaga de emprego (13 de 50 itens do sitemap em 17/12/2026)
+    # e avisos de falecimento (4 de 50).
+    "/vaga-",
+    "/vagas-",
+    "/falecimento-",
 ]
 
 
@@ -66,12 +74,14 @@ def _baixar_xml(url):
     return ET.fromstring(baixar(url).content)
 
 
-def ler_sitemap(url, desde=None, profundidade=0):
+def ler_sitemap(url, desde=None, profundidade=0, secao_pelo_link=True):
     """Lê um sitemap de notícias e devolve uma lista de dicts:
         {"link", "titulo", "data_publicacao" (datetime com fuso), "secao"}
 
     desde: datetime com fuso; só devolve notícias publicadas depois dele.
            (Quem chama deve passar a última coleta menos ~1 h de margem.)
+    secao_pelo_link: usar o primeiro trecho do caminho do link como seção. Desligar nos
+           sites em que o link não traz a seção (ex.: /noticia/283115/...).
     """
     raiz = _baixar_xml(url)
     tag = raiz.tag.split("}")[-1]  # remove o namespace
@@ -85,7 +95,7 @@ def ler_sitemap(url, desde=None, profundidade=0):
             loc = filho.findtext("sm:loc", namespaces=NS)
             # TODO: em índices grandes, pegar só os filhos recentes / com "news" no nome
             if loc:
-                noticias += ler_sitemap(loc.strip(), desde, profundidade + 1)
+                noticias += ler_sitemap(loc.strip(), desde, profundidade + 1, secao_pelo_link)
         return noticias
 
     # Caso 2: sitemap com as notícias.
@@ -106,7 +116,7 @@ def ler_sitemap(url, desde=None, profundidade=0):
                 "link": link,
                 "titulo": titulo,
                 "data_publicacao": data,
-                "secao": secao_do_link(link),
+                "secao": secao_do_link(link) if secao_pelo_link else None,
             }
         )
     return noticias
