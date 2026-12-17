@@ -48,11 +48,21 @@ Abrir o PowerShell **na raiz do projeto** e colar:
 ```powershell
 $repo = (Get-Location).Path
 $acao = New-ScheduledTaskAction -Execute "$repo\.venv\Scripts\pythonw.exe" -Argument "`"$repo\_gp1_coleta\agendamento\coleta_agendada.py`""
-$gatilho = New-ScheduledTaskTrigger -Daily -At "00:00"
-$gatilho.Repetition = (New-ScheduledTaskTrigger -Once -At "00:00" -RepetitionInterval (New-TimeSpan -Hours 4) -RepetitionDuration (New-TimeSpan -Days 1)).Repetition
+$gatilhos = 0, 4, 8, 12, 16, 20 | ForEach-Object { New-ScheduledTaskTrigger -Daily -At "$($_):00" }
 $opcoes = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 3 -Minutes 30)
-Register-ScheduledTask -TaskName "Coleta e analise de noticias - CRIS" -Action $acao -Trigger $gatilho -Settings $opcoes
+Register-ScheduledTask -TaskName "Coleta e analise de noticias - CRIS" -Action $acao -Trigger $gatilhos -Settings $opcoes
 ```
+
+São seis horários fixos, e não um só que se repete a cada 4 horas. Com um só, uma coleta perdida (computador dormindo) que roda atrasada passa a contar as 4 horas a partir dela, e o Windows continua informando a hora marcada: em 17/12/2026, ele dizia 16h e rodou às 15:48. Com os seis, a atrasada roda assim que o computador volta, e as seguintes ficam nas horas certas.
+
+Uma tarefa criada antes, com um horário só, pode ser trocada sem apagar, com o PowerShell na raiz do projeto:
+
+```powershell
+$gatilhos = 0, 4, 8, 12, 16, 20 | ForEach-Object { $h = (Get-Date).Date.AddHours($_); if ($h -le (Get-Date)) { $h = $h.AddDays(1) }; New-ScheduledTaskTrigger -Daily -At $h }
+Set-ScheduledTask -TaskName "Coleta e analise de noticias - CRIS" -Trigger $gatilhos
+```
+
+As horas que já passaram hoje começam amanhã: assim o Windows não as toma por perdidas e não roda uma coleta na hora.
 
 A tarefa aparece na Biblioteca do Agendador com o nome "Coleta e analise de noticias - CRIS". Se a tarefa antiga, só de coleta, estiver registrada no mesmo computador, ela deve ser removida, senão a coleta roda duas vezes:
 
@@ -71,7 +81,7 @@ Unregister-ScheduledTask -TaskName "Coleta e analise de noticias - CRIS" -Confir
 Abrir o Agendador de Tarefas e clicar em "Criar Tarefa..." (e não em "Criar Tarefa Básica", que não tem todas as opções):
 
 - **Geral:** nome "Coleta e analise de noticias - CRIS". Manter "Executar somente quando o usuário estiver conectado".
-- **Disparadores:** Novo, "Diariamente", início às 00:00:00. Em "Configurações avançadas", marcar "Repetir a tarefa a cada: 4 horas" e "por: 1 dia".
+- **Disparadores:** seis disparadores "Diariamente", um para cada horário: 00:00, 04:00, 08:00, 12:00, 16:00 e 20:00. Não marcar "Repetir a tarefa a cada" (ver acima por quê).
 - **Ações:** Novo, "Iniciar um programa".
   - Programa/script: `C:\caminho\do\Projeto_Extensao_CD\.venv\Scripts\pythonw.exe`
   - Adicionar argumentos: `"C:\caminho\do\Projeto_Extensao_CD\_gp1_coleta\agendamento\coleta_agendada.py"`, com as aspas

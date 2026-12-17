@@ -38,9 +38,9 @@ _LETRA = {"potencialmente_relevante": "r", "inconclusiva": "i", "nao_relevante":
 _PERGUNTA = f"""
 $t = Get-ScheduledTask -TaskName '{TAREFA}' -ErrorAction SilentlyContinue | Select-Object -First 1
 if (!$t) {{ '{{}}'; exit }}
-$p = ($t | Get-ScheduledTaskInfo).NextRunTime; $g = @($t.Triggers)[0]
-@{{ ligada = "$($t.State)" -ne 'Disabled'; proxima = $(if ($p) {{ $p.ToString('s') }}); inicio = $g.StartBoundary
-    intervalo = $g.Repetition.Interval }} | ConvertTo-Json -Compress
+$p = ($t | Get-ScheduledTaskInfo).NextRunTime; $g = @($t.Triggers)
+@{{ ligada = "$($t.State)" -ne 'Disabled'; proxima = $(if ($p) {{ $p.ToString('s') }}); inicios = @($g | ForEach-Object {{ $_.StartBoundary }})
+    intervalo = $g[0].Repetition.Interval }} | ConvertTo-Json -Compress
 """
 
 
@@ -53,11 +53,16 @@ def perguntar_ao_windows() -> dict | None:
         t = json.loads(r.stdout)
         if not t:
             return {}
+        # Um gatilho diário para cada hora (0h, 4h, 8h...) ou um só, que se repete a cada tantas horas
+        na_hora = lambda i: timedelta(hours=i.hour, minutes=i.minute)
+        inicios = sorted((datetime.fromisoformat(i).replace(tzinfo=BRASILIA) for i in t["inicios"]), key=na_hora)
         horas, minutos = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?", t["intervalo"] or "PT24H").groups()
-        return {"ligada": t["ligada"], "inicio": datetime.fromisoformat(t["inicio"]).replace(tzinfo=BRASILIA),
-                "cada": timedelta(hours=int(horas or 0), minutes=int(minutos or 0)),
+        cada = timedelta(hours=int(horas or 0), minutes=int(minutos or 0))
+        if len(inicios) > 1 and not t["intervalo"]:
+            cada = min(na_hora(b) - na_hora(a) for a, b in zip(inicios, inicios[1:])) or cada
+        return {"ligada": t["ligada"], "inicio": inicios[0], "cada": cada,
                 "proxima": datetime.fromisoformat(t["proxima"]).replace(tzinfo=BRASILIA) if t["proxima"] else None}
-    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, AttributeError):
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, AttributeError, IndexError):
         return None
 
 
@@ -206,25 +211,13 @@ def _andamento(r: dict, anteriores: list[dict], agora: datetime) -> dict:
 # ---- O horário ------------------------------------------------------------------
 
 def _proxima(agenda: dict, rodadas: list[dict], agora: datetime) -> datetime | None:
-    """Quando a coleta deve rodar. A hora que acabou de passar continua valendo até a rodada começar ou por ESPERA.
-
-    O Windows informa a hora marcada. Mas, quando o dia vira com o computador dormindo, ele roda a atrasada assim que
-    volta e conta as seguintes a partir dela: em 17/12/2026, depois de uma às 11:48 veio a das 15:48, e não a das 16h.
-    """
+    """A próxima coleta, como o Agendador do Windows informa. A hora que acabou de passar continua valendo até a
+    rodada começar ou por ESPERA, porque o Windows já informa a seguinte assim que ela chega."""
     marcada, cada = agenda["proxima"], agenda["cada"]
-    if not marcada or not cada:
-        return marcada
-    comecou = lambda m: any(abs(r["inicio"] - m) < PERTO for r in rodadas)
-    virada = datetime.combine(agora.date(), agenda["inicio"].timetz())
-    primeira = next((r["inicio"] for r in rodadas if r["inicio"] >= virada), None)
-    if primeira and primeira - virada > PERTO and rodadas[0]["inicio"] < virada:
-        seguinte = primeira + cada
-        while comecou(seguinte):
-            seguinte += cada
-        if agora - ESPERA < seguinte < virada + timedelta(days=1):
-            return seguinte
-    if agora - (marcada - cada) < ESPERA and not comecou(marcada - cada):
-        return marcada - cada
+    if marcada and cada and agora - (marcada - cada) < ESPERA:
+        passou = marcada - cada
+        if not any(passou - cada / 2 < r["inicio"] < passou + PERTO for r in rodadas):  # a que rodou um pouco antes também vale
+            return passou
     return marcada
 
 

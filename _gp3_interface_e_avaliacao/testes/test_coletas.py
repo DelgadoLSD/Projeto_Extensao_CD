@@ -159,27 +159,15 @@ class TestHorario(Base):
         hoje = self.coletas.estado()["hoje"]
         self.assertEqual((hoje[-1]["quando"][:16], hoje[-1]["tipo"]), ("2026-12-18T00:00", "proxima"))
 
-    def test_computador_dormindo_quando_o_dia_vira(self):
-        """O que aconteceu em 17/12/2026: a atrasada saiu às 11:48, e as seguintes, de 4 em 4 horas a partir dela."""
+    def test_a_proxima_e_a_que_o_windows_informa(self):
+        """Em 17/12/2026, com o computador dormindo de madrugada, a atrasada saiu às 11:48 e a seguinte às 15:48."""
         self.rodada(em(16, 20), "a", "n")
         self.rodada(em(17, 11, 48, 19), "b", "n")
-        self.agora, self.agenda["proxima"] = em(17, 14), em(17, 16)  # o Windows ainda diz 16h
-        self.assertEqual(self.proxima(), "12-17T15:48")
         self.rodada(em(17, 15, 48, 18), "c", "n")
-        self.agora = em(17, 15, 55)
+        self.agora = em(17, 16, 0, 30)  # o Windows já diz 20h
+        self.assertEqual(self.proxima(), "12-17T20:00")  # a das 15:48 valeu pela das 16h: não fica "começando"
         self.assertEqual(self.hoje(), [("00:00", "perdida"), ("04:00", "perdida"), ("08:00", "perdida"), ("11:48", "concluida"),
-                                       ("15:48", "concluida"), ("19:48", "proxima"), ("23:48", "programada")])
-        self.agora, self.agenda["proxima"] = em(17, 19, 55), em(17, 20)  # a das 19:48 não veio: volta a valer o que o Windows diz
-        self.coletas._agenda = (0, None)
-        self.assertEqual(self.proxima(), "12-17T20:00")
-
-    def test_atrasada_nao_vira_hora_perdida(self):
-        self.rodada(em(16, 20), "a", "n")
-        self.rodada(em(17, 13), "b", "n")  # as seguintes: 17h e 21h
-        self.rodada(em(17, 17), "c", "n")
-        self.agora, self.agenda["proxima"] = em(17, 20, 30), em(18, 0)
-        self.assertEqual(self.hoje(), [("00:00", "perdida"), ("04:00", "perdida"), ("08:00", "perdida"), ("13:00", "concluida"),
-                                       ("17:00", "concluida"), ("21:00", "proxima")])
+                                       ("15:48", "concluida"), ("20:00", "proxima")])
 
     def test_rodada_a_mao_nao_muda_o_horario(self):
         self.rodada(em(17, 13), "a", "n")  # a primeira de todas: não há coleta perdida antes dela
@@ -228,13 +216,17 @@ class TestWindows(unittest.TestCase):
             return perguntar_ao_windows()
 
     def test_tarefa(self):
-        t = self.perguntar('{"ligada":true,"proxima":"2026-12-17T20:00:00","inicio":"2026-12-16T00:00:00-03:00","intervalo":"PT4H"}')
+        t = self.perguntar('{"ligada":true,"proxima":"2026-12-17T20:00:00","inicios":["2026-12-16T00:00:00-03:00"],"intervalo":"PT4H"}')
         self.assertEqual(t, {"ligada": True, "inicio": em(16, 0), "cada": timedelta(hours=4), "proxima": em(17, 20)})
-        self.assertIsNone(self.perguntar('{"ligada":false,"proxima":null,"inicio":"2026-12-16T00:00:00","intervalo":"PT4H30M"}')["proxima"])
+        self.assertIsNone(self.perguntar('{"ligada":false,"proxima":null,"inicios":["2026-12-16T00:00:00"],"intervalo":"PT4H30M"}')["proxima"])
+        # Um gatilho para cada hora, sem repetição. Os de horas que já passaram começam no dia seguinte.
+        seis = ",".join(f'"2026-12-{17 if h == 20 else 18}T{h:02}:00:00-03:00"' for h in (0, 4, 8, 12, 16, 20))
+        t = self.perguntar(f'{{"ligada":true,"proxima":"2026-12-17T20:00:00","inicios":[{seis}],"intervalo":null}}')
+        self.assertEqual((t["inicio"].hour, t["cada"]), (0, timedelta(hours=4)))
 
     def test_sem_tarefa_ou_sem_resposta(self):
         self.assertEqual(self.perguntar("{}"), {})
-        for ruim in ("", "erro", '{"ligada":true}', "[1]"):
+        for ruim in ("", "erro", '{"ligada":true}', "[1]", '{"ligada":true,"proxima":null,"inicios":[],"intervalo":null}'):
             self.assertIsNone(self.perguntar(ruim))
         with mock.patch.object(subprocess, "run", side_effect=FileNotFoundError):  # fora do Windows
             self.assertIsNone(perguntar_ao_windows())
