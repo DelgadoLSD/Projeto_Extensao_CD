@@ -62,6 +62,7 @@ Regras por trecho do link, cada uma vinda de um caso visto na coleta:
 - `/redirect/` (Estado de Minas): atalho para uma matéria que já está no sitemap com o link verdadeiro; dá erro 404;
 - `charge-do-jornal-estado-de-minas`: a charge do dia é uma imagem, sem texto;
 - `/vaga-`, `/vagas-` e `/falecimento-` (Correio Sudoeste): anúncios de emprego (13 de 50 itens do sitemap) e avisos fúnebres (4 de 50). Os avisos fúnebres saíram por decisão nossa, por não serem matéria nem informarem causa da morte; dá para voltar atrás tirando a regra.
+- `otempo.com.br/tempo/` (O Tempo): alertas automáticos do Inmet para cidades do Brasil inteiro, com texto padrão (303 de 1.000 itens do sitemap). Clima e o que é de fora de Minas estão fora do escopo nos critérios do Grupo 2, e o RSS já descarta as previsões automáticas do G1 do mesmo jeito.
 
 ## Resultados
 
@@ -94,8 +95,7 @@ Extração: na rodada 1, a mediana do texto foi de 3.433 caracteres, e o texto c
 
 ## O que falta
 
-- **Entrar na coleta agendada:** basta acrescentar `"sitemap"` em `METODOS`, no `agendamento/coleta_agendada.py`. Fica para o grupo decidir por causa do volume: O Tempo e Estado de Minas somam umas 700 notícias novas por dia, e a análise do Grupo 2 leva cerca de 25 s por notícia. A primeira rodada no computador da coleta traria umas 1.000 notícias do O Tempo.
-- **Decidir o que fazer com os alertas do Inmet do O Tempo** (`/tempo/`): descartar já na coleta (como o RSS faz com o conteúdo publicitário) ou deixar para o filtro de saúde.
+- Acompanhar as primeiras rodadas da coleta agendada, em que o sitemap entrou em 17/12/2026. A primeira traz mais de 1.000 notícias, e a análise do Grupo 2 (cerca de 25 s por notícia) se espalha pelas rodadas seguintes. Depois, são cerca de 120 notícias novas por rodada.
 - Tirar as duas linhas fixas do texto do Estado de Minas.
 - Colocar uma amostra pequena em `../amostras/`.
 - Testar o Patos Hoje como possível site de Patos de Minas.

@@ -21,8 +21,8 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo  # no Windows, precisa do pacote tzdata (está no requirements.txt)
 
-# Métodos coletados, na ordem. O sitemap entra quando a Mari e o Fernando confirmarem.
-METODOS = ["rss", "wordpress"]
+# Métodos coletados, na ordem.
+METODOS = ["rss", "wordpress", "sitemap"]
 
 # Depois da coleta, a análise do Grupo 2 (_gp2_analise_llm/modulo/pendentes.py) classifica as
 # notícias coletadas no dia e grava em dados/gp2/analises_diarias/AAAA-MM-DD.json.

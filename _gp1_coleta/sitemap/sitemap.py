@@ -55,6 +55,10 @@ LINKS_EXCLUIDOS = [
     "/vaga-",
     "/vagas-",
     "/falecimento-",
+    # O Tempo: alertas automáticos do Inmet para cidades do Brasil inteiro, com texto padrão
+    # (303 de 1.000 itens do sitemap em 17/12/2026). Clima e o que é de fora de Minas estão fora
+    # do escopo nos critérios do Grupo 2; o RSS faz o mesmo com as previsões automáticas do G1.
+    "otempo.com.br/tempo/",
 ]
 
 

@@ -1,8 +1,8 @@
 # Coleta agendada (com a análise do Grupo 2)
 
-Roda a coleta do Grupo 1 de 4 em 4 horas pelo Agendador de Tarefas do Windows. Cada rodada executa os métodos RSS e API do WordPress, um depois do outro, e, assim que a coleta termina, a **análise do Grupo 2** sobre as notícias coletadas no dia. Tudo o que as etapas mostrariam no terminal vai para um registro em `dados/logs/`. O fluxo completo está em [`docs/funcionamento_do_pipeline.md`](../../docs/funcionamento_do_pipeline.md).
+Roda a coleta do Grupo 1 de 4 em 4 horas pelo Agendador de Tarefas do Windows. Cada rodada executa os métodos RSS, API do WordPress e sitemap, um depois do outro, e, assim que a coleta termina, a **análise do Grupo 2** sobre as notícias coletadas no dia. Tudo o que as etapas mostrariam no terminal vai para um registro em `dados/logs/`. O fluxo completo está em [`docs/funcionamento_do_pipeline.md`](../../docs/funcionamento_do_pipeline.md).
 
-O sitemap fica de fora por enquanto. Para incluí-lo, basta acrescentar `"sitemap"` na lista `METODOS`, no início do `coleta_agendada.py`.
+A primeira rodada com o sitemap é mais demorada: ela traz tudo o que está nos sitemaps (mais de 1.000 notícias, a maioria do O Tempo e do Estado de Minas), e a análise dessas notícias se espalha pelas rodadas seguintes. Depois, o sitemap traz cerca de 120 notícias novas por rodada.
 
 ## O que cada rodada faz
 
@@ -35,7 +35,7 @@ Depois, rode uma vez à mão para conferir que tudo funciona. Essa já é a prim
 .venv\Scripts\python.exe _gp1_coleta\agendamento\coleta_agendada.py
 ```
 
-O resultado fica no registro mais recente em `dados\logs\`, as notícias em `dados\rss\` e `dados\api_wordpress\`, e as análises em `dados\gp2\analises_diarias\`.
+O resultado fica no registro mais recente em `dados\logs\`, as notícias em `dados\rss\`, `dados\api_wordpress\` e `dados\sitemap\`, e as análises em `dados\gp2\analises_diarias\`.
 
 ## Configurar o Agendador de Tarefas
 
