@@ -15,7 +15,10 @@ Endereços conferidos em 16 e 17/12/2026. Ficaram de fora dos 10 sites previstos
   não permite o acesso;
 - Aki.uai: não tem sitemap de notícias, só os sitemaps comuns do WordPress (post-sitemap*.xml);
 - Portal VDL: o sitemap de notícias (portalvdl.com.br/sitemap-news.xml) responde 403 Forbidden
-  ao nosso robô (17/12/2026).
+  ao nosso robô (17/12/2026);
+- Patos Online: a planilha de fontes do professor indica Patos de Minas, mas o site
+  patosonline.com cobre Patos, na Paraíba (as notícias da coleta de 17/12/2026 são de cidades
+  como Cabedelo e Pombal). Fica fora do escopo, que é Minas Gerais.
 """
 
 FONTES = [
@@ -30,13 +33,6 @@ FONTES = [
         "sitemap": "https://www.otempo.com.br/sitemap-api/otempo/sitemap_news.xml",
     },
     {
-        "nome": "Patos Online",
-        # Filho do índice patosonline.com/sitemap.xml.
-        "sitemap": "https://patosonline.com/sitemap-news.xml",
-        # Links no formato /noticia/283115/...: não trazem a seção.
-        "secao_pelo_link": False,
-    },
-    {
         "nome": "Correio Sudoeste",
         "sitemap": "https://correiosudoeste.com.br/sitemap-news.xml",
         # O link é só o nome da matéria (correiosudoeste.com.br/titulo-da-noticia).
@@ -46,6 +42,7 @@ FONTES = [
         "nome": "Diário de Uberlândia",
         # O sitemap_gn.php do robots.txt traz as mesmas notícias.
         "sitemap": "https://diariodeuberlandia.com.br/sitemap-news.xml",
+        # Links no formato /noticia/42138/...: não trazem a seção.
         "secao_pelo_link": False,
     },
     {
